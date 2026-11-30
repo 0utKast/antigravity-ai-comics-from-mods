@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>De Mod de Videojuego a Cómic 4K con IA Local • Lector Web &amp; Pipeline Nivel B</title>
+  <style>
+    :root {
+      --bg: #080d14;
+      --panel: #0f1724;
+      --panel-alt: #131e30;
+      --border: #23324d;
+      --text: #e6eef9;
+      --muted: #93a7c3;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --amber: #eab308;
+      --magenta: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #16233d 0%, var(--bg) 56%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, rgba(16, 28, 46, 0.96), rgba(9, 14, 22, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 26px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+    }
+    .pill.green {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #86efac;
+    }
+    .pill.amber {
+      background: rgba(234, 179, 8, 0.12);
+      border-color: rgba(234, 179, 8, 0.38);
+      color: #fde047;
+    }
+    .pill.pink {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.38);
+      color: #fda4af;
+    }
+    h1 { font-size: 30px; line-height: 1.22; color: #f8fafc; margin-bottom: 12px; }
+    .subtitle { color: var(--muted); font-size: 15.5px; max-width: 960px; margin-bottom: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { border-color: var(--cyan); text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.48); color: #7dd3fc; }
+    .btn.green { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+    .btn.amber { background: rgba(234, 179, 8, 0.14); border-color: rgba(234, 179, 8, 0.45); color: #fde047; }
+    .btn.small { padding: 6px 11px; font-size: 12.5px; }
+
+    .section-title {
+      font-size: 20px;
+      color: #f8fafc;
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi .num { font-size: 26px; font-weight: 800; color: var(--cyan); line-height: 1.15; }
+    .kpi .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .comics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .comic-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    .comic-cover-wrap {
+      position: relative;
+      height: 360px;
+      background: #06090e;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .comic-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .issue-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 13, 20, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .comic-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .comic-body h3 { font-size: 19px; color: #f8fafc; }
+    .comic-meta { font-size: 12.5px; color: #7dd3fc; font-weight: 600; }
+    .comic-body p { font-size: 13.8px; color: var(--muted); flex: 1; }
+    .comic-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .card h3 { font-size: 16px; color: #f8fafc; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .gallery-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .gallery-item img { width: 100%; height: auto; display: block; }
+    .gallery-cap { padding: 10px 14px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badges">
+        <span class="pill">Antigravity Orchestrator · Gemini 4 Neon High</span>
+        <span class="pill pink">SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA</span>
+        <span class="pill green">OpenCV Telea · Proyección Afín Anti-HUD</span>
+        <span class="pill amber">100% Open Permissions · Bilingüe ES + EN</span>
+      </div>
+      <h1>De Mod de Videojuego a Cómic 4K con IA Local (Pipeline Nivel B)</h1>
+      <p class="subtitle">
+        Flujo completo de estudio para transformar mods reales de <strong>Cyberpunk 2077 (REDengine 4)</strong> en novelas gráficas bilingües de 38 páginas por tomo: diseño y voces ElevenLabs + JALI, captura maestra Bandicam 4K, limpieza quirúrgica Anti-HUD con OpenCV Telea, entintado local en RTX 5070 Ti y compilación vectorial HTML/CSS + PDF + CBZ.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#lector-comics">📖 Leer los 6 Cómics en HTML</a>
+        <a class="btn green" href="visualizador_pipeline_comic_nivel_b.html">🔬 Visualizador Interactivo Code Spotlight</a>
+        <a class="btn amber" href="tutorial_comics_ia_desde_mods_4k.pdf">📄 Guía Técnica PDF (A4)</a>
+        <a class="btn" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/tag/v1.0.0" target="_blank" rel="noopener">📦 Descargar Pack Completo PDF &amp; CBZ (v1.0.0)</a>
+        <a class="btn" href="https://github.com/0utKast/antigravity-ai-comics-from-mods" target="_blank" rel="noopener">💻 Repositorio GitHub</a>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div class="num">3 Tomos</div><div class="lbl">Trilogía <em>Archivos de Night City · 2077</em> (#01, #02 y #03)</div></div>
+      <div class="kpi"><div class="num">114 / 228</div><div class="lbl">Páginas únicas compiladas en español e inglés</div></div>
+      <div class="kpi"><div class="num">429 Viñetas</div><div class="lbl">Entintadas en local con SDXL 1.0 + ControlNet Canny + LoRA</div></div>
+      <div class="kpi"><div class="num">14 Plantillas</div><div class="lbl">Maquetaciones vectoriales no repetidas y 24 láminas QA</div></div>
+    </section>
+
+    <h2 class="section-title" id="lector-comics">📖 Lector Web Rápido — Trilogía <em>Archivos de Night City (2077)</em></h2>
+    <p class="section-sub">
+      Pulsa <strong>Leer ES</strong> o <strong>Read EN</strong> para abrir cada novela gráfica completa directamente en el navegador con navegación por teclado (<code>←</code> / <code>→</code>), cambio instantáneo de idioma y descarga directa en PDF y CBZ.
+    </p>
+
+    <section class="comics-grid">
+      <article class="comic-card">
+        <div class="comic-cover-wrap">
+          <img src="comics/01_proyecto_icaro/panels/p01_cover_p0.jpg" alt="Portada Proyecto Ícaro — Archivos de Night City #01" />
+          <span class="issue-tag">NÚMERO #01 · ISSUE #01</span>
+        </div>
+        <div class="comic-body">
+          <h3>Proyecto Ícaro · Project Icarus</h3>
+          <div class="comic-meta">El Fantasma de 2022 · 38 páginas · 140 viñetas · v1.0.0</div>
+          <p>Desde las alcantarillas Faraday de Arroyo hasta los 4 segundos imposibles frente a Alt Cunningham en el Muro Negro: el despertar de la baliza gravimétrica y el vuelo antigravedad silencioso en Night City.</p>
+          <div class="comic-links">
+            <a class="btn primary small" href="comics/01_proyecto_icaro/Proyecto_Icaro_Comic_Completo_ES.html">📖 Leer HTML (ES)</a>
+            <a class="btn primary small" href="comics/01_proyecto_icaro/Project_Icarus_Full_Comic_EN.html">📖 Read HTML (EN)</a>
+            <a class="btn amber small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Proyecto_Icaro_Comic_Completo_ES.pdf" target="_blank" rel="noopener">PDF ES</a>
+            <a class="btn amber small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Project_Icarus_Full_Comic_EN.pdf" target="_blank" rel="noopener">PDF EN</a>
+            <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Proyecto_Icaro_Comic_Completo_ES.cbz" target="_blank" rel="noopener">CBZ ES</a>
+            <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Project_Icarus_Full_Comic_EN.cbz" target="_blank" rel="noopener">CBZ EN</a>
+            <a class="btn small" href="https://github.com/0utKast/cyberpunk2077-project-icarus" target="_blank" rel="noopener">Mod Repo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="comic-card">
+        <div class="comic-cover-wrap">
+          <img src="comics/02_canal_muerto/panels/p01_cover_p0.jpg" alt="Portada Canal Muerto — Archivos de Night City #02" />
+          <span class="issue-tag">NÚMERO #02 · ISSUE #02</span>
+        </div>
+        <div class="comic-body">
+          <h3>Canal Muerto · Dead Channel</h3>
+          <div class="comic-meta">La Cinta de 1984 · 38 páginas · 144 viñetas · v2.1.2</div>
+          <p>Enlace táctico SimStim 440×440, archivo CRT de 1984, misiones cableadas bajo el distrito Watson y los muros de Hielo Negro a menos 480 metros recopilados con limpieza quirúrgica de HUD en tiempo real.</p>
+          <div class="comic-links">
+            <a class="btn primary small" href="comics/02_canal_muerto/Canal_Muerto_Comic_Completo_ES.html">📖 Leer HTML (ES)</a>
+            <a class="btn primary small" href="comics/02_canal_muerto/Dead_Channel_Full_Comic_EN.html">📖 Read HTML (EN)</a>
+            <a class="btn amber small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Canal_Muerto_Comic_Completo_ES.pdf" target="_blank" rel="noopener">PDF ES</a>
+            <a class="btn amber small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Dead_Channel_Full_Comic_EN.pdf" target="_blank" rel="noopener">PDF EN</a>
+            <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Canal_Muerto_Comic_Completo_ES.cbz" target="_blank" rel="noopener">CBZ ES</a>
+            <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Dead_Channel_Full_Comic_EN.cbz" target="_blank" rel="noopener">CBZ EN</a>
+            <a class="btn small" href="https://github.com/0utKast/cyberpunk2077-dead-channel" target="_blank" rel="noopener">Mod Repo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="comic-card">
+        <div class="comic-cover-wrap">
+          <img src="comics/03_velo_carmesi/panels/p01_cover_p0.jpg" alt="Portada Velo Carmesí — Archivos de Night City #03" />
+          <span class="issue-tag">NÚMERO #03 · ISSUE #03</span>
+        </div>
+        <div class="comic-body">
+          <h3>Velo Carmesí · Crimson Veil</h3>
+          <div class="comic-meta">Sangre Bajo el Neón · 38 páginas · 145 viñetas · v0.9.1</div>
+          <p>Trama tecno-ocultista protagonizada por Misty Olszewski y V frente al Coro Pálido: retrato noir bajo lluvia en Watson, estudio NOX-9B, tarot arcano y preservación facial exacta sin alucinaciones.</p>
+          <div class="comic-links">
+            <a class="btn primary small" href="comics/03_velo_carmesi/Velo_Carmesi_Comic_Completo_ES.html">📖 Leer HTML (ES)</a>
+            <a class="btn primary small" href="comics/03_velo_carmesi/Crimson_Veil_Full_Comic_EN.html">📖 Read HTML (EN)</a>
+            <a class="btn amber small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Velo_Carmesi_Comic_Completo_ES.pdf" target="_blank" rel="noopener">PDF ES</a>
+            <a class="btn amber small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Crimson_Veil_Full_Comic_EN.pdf" target="_blank" rel="noopener">PDF EN</a>
+            <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Velo_Carmesi_Comic_Completo_ES.cbz" target="_blank" rel="noopener">CBZ ES</a>
+            <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Crimson_Veil_Full_Comic_EN.cbz" target="_blank" rel="noopener">CBZ EN</a>
+            <a class="btn small" href="https://github.com/0utKast/cyberpunk2077-crimson-veil" target="_blank" rel="noopener">Mod Repo</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">🧰 Material Técnico del Curso y Código de Referencia</h2>
+    <section class="cards-grid">
+      <div class="card">
+        <h3>🔬 Visualizador Code Spotlight (6 Etapas)</h3>
+        <p>Recorre interactivamente el motor real: extracción FFmpeg multi-vídeo, proyección afín + OpenCV Telea, calibración SDXL + ControlNet + LoRA, caché incremental y 14 plantillas SVG/HTML.</p>
+        <a class="btn green small" href="visualizador_pipeline_comic_nivel_b.html">Abrir Visualizador HTML</a>
+      </div>
+      <div class="card">
+        <h3>📄 Guía Técnica Typst (PDF A4) &amp; Markdown</h3>
+        <p>Referencia completa en español con arquitectura Planificador/Ejecutor, memoria persistente L0–L3, parámetros reales de GPU y bibliografía técnica de O'Reilly Learning.</p>
+        <div class="comic-links">
+          <a class="btn amber small" href="tutorial_comics_ia_desde_mods_4k.pdf">Abrir PDF</a>
+          <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/blob/main/tutorial_comics_ia_desde_mods_4k.md" target="_blank" rel="noopener">Ver Markdown</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>⚙️ Pipeline Real + Laboratorio Python</h3>
+        <p>Accede a los scripts de producción reales de los tres álbumes (<code>comic_engine.py</code>, <code>stylize_level_b.py</code>, <code>generate_storyboard.py</code>) y al laboratorio ejecutable de telemetría.</p>
+        <div class="comic-links">
+          <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/tree/main/pipeline_referencia" target="_blank" rel="noopener">pipeline_referencia/</a>
+          <a class="btn small" href="https://github.com/0utKast/antigravity-ai-comics-from-mods/blob/main/laboratorio_pipeline_comic_nivel_b.py" target="_blank" rel="noopener">laboratorio_pipeline_comic_nivel_b.py</a>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">🎨 Del Fotograma 4K de Bandicam al Cómic Nivel B</h2>
+    <section class="gallery-grid">
+      <div class="gallery-item">
+        <img src="docs/previews/02_conversion_icaro.jpg" alt="Conversión real Proyecto Ícaro: 4K -> Canny/Telea -> Nivel B" />
+        <div class="gallery-cap">Issue #01 — Fotograma 4K de vuelo → mapa de bordes Canny + Telea → portada entintada con SDXL + ControlNet + LoRA.</div>
+      </div>
+      <div class="gallery-item">
+        <img src="docs/previews/03_conversion_canal_muerto.jpg" alt="Conversión real Canal Muerto: borrado quirúrgico de HUD" />
+        <div class="gallery-cap">Issue #02 — Proyección afín y borrado exacto de avisos HUD flotantes antes del detector Canny.</div>
+      </div>
+      <div class="gallery-item">
+        <img src="docs/previews/04_conversion_velo_carmesi.jpg" alt="Conversión real Velo Carmesí: preservación facial" />
+        <div class="gallery-cap">Issue #03 — Preservación facial de Misty Olszewski con fuerza 0.42 y ControlNet 0.75 en RTX 5070 Ti.</div>
+      </div>
+      <div class="gallery-item">
+        <img src="docs/previews/09_mosaico_14_maquetaciones.jpg" alt="Mosaico de 14 maquetaciones vectoriales no repetidas" />
+        <div class="gallery-cap">14 maquetaciones vectoriales maestras + auditoría visual en hojas de contacto QA de 8 láminas por tomo.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Autor: <strong>Jesús Conde (0utKast)</strong> · <a href="https://www.nexusmods.com/profile/jesusconde/mods" target="_blank" rel="noopener">Perfil Nexus Mods</a> · <a href="https://github.com/0utKast/antigravity-persistent-memory" target="_blank" rel="noopener">Plugin Memoria L0–L3</a></span>
+      <span>Código: MIT · Cómics y Documentación: CC BY 4.0 (Open Permissions)</span>
+    </footer>
+  </div>
+</body>
+</html>

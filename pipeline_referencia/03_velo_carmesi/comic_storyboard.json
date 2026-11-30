@@ -1,0 +1,5194 @@
+{
+  "title_es": "Velo Carmesí — Sangre Bajo el Neón (#03)",
+  "title_en": "Crimson Veil — Blood Beneath the Neon (#03)",
+  "pages": [
+    {
+      "id": "p01_cover",
+      "layout": "cover_full_bleed",
+      "hide_page_num": true,
+      "chrome": {
+        "kind": "front_cover",
+        "issue": {
+          "es": "NÚMERO #03 • NOVELA GRÁFICA",
+          "en": "ISSUE #03 • GRAPHIC NOVEL"
+        },
+        "series": {
+          "es": "ARCHIVOS DE NIGHT CITY • 2077",
+          "en": "NIGHT CITY ARCHIVES • 2077"
+        },
+        "title": {
+          "es": "VELO CARMESÍ",
+          "en": "CRIMSON VEIL"
+        },
+        "subtitle": {
+          "es": "SANGRE BAJO EL NEÓN",
+          "en": "BLOOD BENEATH THE NEON"
+        },
+        "tagline": {
+          "es": "La Luna significaba lo mismo en ambos lados de Watson: estoy despierta en la oscuridad, pero no puedo salir a la luz.",
+          "en": "The Moon carried one secret code: I am awake in the darkness, yet I cannot step into the light."
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "cov_alley_shrine",
+          "src": "V1",
+          "ts": 156.0,
+          "crop": [
+            0.2,
+            0.02,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "moody gothic noir cyberpunk mystic woman beside candlelit crimson Tarot alley shrine at night",
+          "preset": "cover_heroic",
+          "balloons": [],
+          "anchor": [
+            0.46,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02_dossier",
+      "layout": "dossier_cast",
+      "page_num": 2,
+      "running_head": {
+        "es": "EXPEDIENTE CONFIDENCIAL // NOX-9",
+        "en": "CLASSIFIED DOSSIER // NOX-9"
+      },
+      "chrome": {
+        "kind": "dossier",
+        "title": {
+          "es": "DRAMATIS PERSONAE",
+          "en": "DRAMATIS PERSONAE"
+        },
+        "subtitle": {
+          "es": "Cirios en el callejón, hemoglobina sintética NOX-9 y el culto nocturno de Watson.",
+          "en": "Rain-soaked votives, synthetic NOX-9 hemoglobin, and Watson's nocturnal cult."
+        },
+        "cards": [
+          {
+            "name": {
+              "es": "MISTY OLSZEWSKI",
+              "en": "MISTY OLSZEWSKI"
+            },
+            "role": {
+              "es": "Dueña de Esoterica • Código del Tarot",
+              "en": "Esoterica Owner • Tarot Lifeline"
+            }
+          },
+          {
+            "name": {
+              "es": "LUCÍA REYES (L-14)",
+              "en": "LUCÍA REYES (L-14)"
+            },
+            "role": {
+              "es": "Vecina de Kabuki • Sujeto fototóxico NOX-9",
+              "en": "Kabuki Local • NOX-9 Phototoxic Subject"
+            }
+          },
+          {
+            "name": {
+              "es": "DR. ADRIÁN VALDÉS",
+              "en": "DR. ADRIÁN VALDÉS"
+            },
+            "role": {
+              "es": "Ex hematólogo de BioTechnica • Creador NOX-9",
+              "en": "Ex-Biotechnica Hematologist • NOX-9 Creator"
+            }
+          },
+          {
+            "name": {
+              "es": "DRA. HELENA SOLÍS («LA CANTORA»)",
+              "en": "DR. HELENA SOLÍS ('THE CANTOR')"
+            },
+            "role": {
+              "es": "Directora del Coro Pálido • Estudio NOX-9B",
+              "en": "Pale Chorus Architect • Studio NOX-9B"
+            }
+          }
+        ]
+      },
+      "panels": [
+        {
+          "frame_id": "cv_cast_misty",
+          "src": "V1",
+          "ts": 312.0,
+          "crop": [
+            0.26,
+            0.14,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "cyberpunk mystic woman portrait illuminated by amber candles on neon rooftop",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "cv_cast_lucia",
+          "src": "V2",
+          "ts": 1308.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.68,
+            0.7
+          ],
+          "prompt_b": "young cyberpunk survivor woman with mohawk and red armbands outside night bunker",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.48,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "cv_cast_valdes",
+          "src": "V2",
+          "ts": 318.0,
+          "crop": [
+            0.42,
+            0.14,
+            0.68,
+            0.7
+          ],
+          "prompt_b": "gray-haired cyberpunk doctor in sleeveless vest and stethoscope inside rainy Little China court",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "cv_cast_solis",
+          "src": "V2",
+          "ts": 1590.0,
+          "crop": [
+            0.38,
+            0.08,
+            0.64,
+            0.68
+          ],
+          "prompt_b": "cold silver-haired corporate cult leader in black and crimson tailored suit inside underground lab",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.26
+          ]
+        },
+        {
+          "frame_id": "cv_dossier_teaser",
+          "src": "V2",
+          "ts": 180.0,
+          "crop": [
+            0.16,
+            0.14,
+            0.76,
+            0.7
+          ],
+          "prompt_b": "crimson glowing Tarot vigil candles and cryogenic canister along wet Kabuki canal",
+          "preset": "night_ink",
+          "balloons": []
+        }
+      ]
+    },
+    {
+      "id": "p03_p0_moon_opener",
+      "layout": "chapter_opener_3",
+      "page_num": 3,
+      "dark_paper": true,
+      "running_head": {
+        "es": "PRÓLOGO // LA LUNA MANCHADA",
+        "en": "PROLOGUE // THE STAINED MOON"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "PRÓLOGO",
+          "en": "PROLOGUE"
+        },
+        "title": {
+          "es": "LA LUNA MANCHADA",
+          "en": "THE STAINED MOON"
+        },
+        "location": {
+          "es": "BADLANDS Y CALLEJÓN DE ESOTERICA // 22:08",
+          "en": "BADLANDS & ESOTERICA ALLEY // 22:08"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "p0_badlands_dusk",
+          "src": "V1",
+          "ts": 12.0,
+          "crop": [
+            0.14,
+            0.1,
+            0.78,
+            0.72
+          ],
+          "prompt_b": "lonely desert road under sodium towers and dark evening clouds in cyberpunk Badlands",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.72
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "22:05 — Night City rara vez avisa antes de sangrar, pero esa holollamada de Misty rompió la estática del desierto.",
+                "en": "22:05 — Night City rarely asks before bleeding, yet Misty's urgent holo tore straight through Badlands static."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_misty_call",
+          "src": "V1",
+          "ts": 24.0,
+          "crop": [
+            0.02,
+            0.14,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "night highway holocall alert on cyberpunk visor beside lonely industrial lights",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "MISTY",
+              "pos": [
+                0.22,
+                0.08
+              ],
+              "max_w": 0.74,
+              "font_px": 11,
+              "text": {
+                "es": "¿V? Gracias al cielo contestas. Ven al callejón trasero de Esoterica ya: desaparece gente y dejaron un altar con una carta manchada.",
+                "en": "V? Thank God you picked up. Get to Esoterica's back alley fast—neighbors are vanishing and someone left a stained Tarot card."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_watson_arrival",
+          "src": "V1",
+          "ts": 96.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "steaming neon alleyways and skyscrapers of Watson Little China under midnight mist",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Los carroñeros roban cromo a voces; nadie deja cirios húmedos antes del alba.",
+                "en": "Scavengers hunt loud chrome; nobody arranges melted beeswax before sunrise."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04_p0_alley_shrine",
+      "layout": "dialogue_5_top_wide",
+      "page_num": 4,
+      "dark_paper": true,
+      "running_head": {
+        "es": "PRÓLOGO // EL ALTAR DE ESOTERICA",
+        "en": "PROLOGUE // ESOTERICA SHRINE"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_shrine_wide",
+          "src": "V1",
+          "ts": 120.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.76,
+            0.7
+          ],
+          "prompt_b": "flickering array of golden votive candles beneath brick overhang beside distressed woman in cyberpunk alley",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "No la toques todavía. Escanéala primero. La dejaron antes del alba sin que nadie viera quién fue.",
+                "en": "Don't touch it yet, V. Scan it first. They left it before dawn without anyone seeing who it was."
+              },
+              "tail": [
+                0.46,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.34
+          ]
+        },
+        {
+          "frame_id": "p0_kiroshi_scan",
+          "src": "V1",
+          "ts": 132.0,
+          "crop": [
+            0.2,
+            0.14,
+            0.76,
+            0.7
+          ],
+          "prompt_b": "glowing golden votive grid and Tarot card on narrow steel table under warm amber light",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.52,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 20,
+              "rot": -5,
+              "text": {
+                "es": "¡ZZZT-SCAN!",
+                "en": "ZZZT-SCAN!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Ópticas Kiroshi: lectura bioquímica sobre la carta.",
+                "en": "Kiroshi Optics: biochemical sweep active."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0123,
+              0.0,
+              1.0,
+              0.1788
+            ]
+          ]
+        },
+        {
+          "frame_id": "p0_porphyrin_find",
+          "src": "V1",
+          "ts": 144.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "candlelit table and solemn woman staring down at stained Tarot card in warm amber glow",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "No es sangre común: es hemoglobina sintética con porfirinas reactivas. Quien sangró sufriría quemaduras internas al sol.",
+                "en": "That's synthetic hemoglobin loaded with reactive porphyrins. Whoever bled here would suffer internal burns in direct sunlight."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "p0_misty_shock",
+          "src": "V1",
+          "ts": 158.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.68
+          ],
+          "prompt_b": "close portrait of worried misty woman illuminated warmly against brick wall graffiti",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Es de Lucía... la chica del abrigo verde que barre el escaparate.",
+                "en": "It belongs to Lucía... the girl in the green coat who sweeps my storefront."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "p0_moon_notches",
+          "src": "V1",
+          "ts": 168.0,
+          "crop": [
+            0.24,
+            0.14,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "two tall black pillar candles and dozens of flickering votives beside Tarot card",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.05,
+                0.6
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Dos muescas con la uña en La Luna: «Estoy despierta en la oscuridad, sin poder salir a la luz».",
+                "en": "Two fingernail notches on The Moon: 'Awake in the dark, unable to step into the light.'"
+              },
+              "tail": [
+                0.46,
+                0.4
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p05_p0_van_clue",
+      "layout": "grid_4_classic",
+      "page_num": 5,
+      "dark_paper": true,
+      "running_head": {
+        "es": "PRÓLOGO // EL CORO PÁLIDO",
+        "en": "PROLOGUE // THE PALE CHORUS"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_mateo_lead",
+          "src": "V1",
+          "ts": 180.0,
+          "crop": [
+            0.24,
+            0.14,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "cyberpunk woman explaining missing neighborhood friends beside glowing candlelight",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Tres noches sin volver a Kabuki. Y antes cayó Mateo, técnico nocturno de Northside.",
+                "en": "Missing three nights from Kabuki. Days earlier, Mateo vanished from Northside docks."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "p0_black_van",
+          "src": "V1",
+          "ts": 204.0,
+          "crop": [
+            0.24,
+            0.14,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "shadowy brick alley behind Esoterica illuminated by yellow votives at night",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Un furgón negro sin matrícula vigiló esta esquina dos madrugadas y apagaron las farolas.",
+                "en": "An unmarked black van idled opposite this corner two nights straight before the streetlights died."
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_night_clinic",
+          "src": "V1",
+          "ts": 216.0,
+          "crop": [
+            0.26,
+            0.14,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "dramatic shadowed portrait of anxious woman whispering beside Tarot table",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Aceptó un tratamiento nocturno gratuito contra el smog... llamado «El Coro Pálido».",
+                "en": "She signed up for a free night-shift smog clinic calling itself 'The Pale Chorus.'"
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "p0_rooftop_ask",
+          "src": "V1",
+          "ts": 240.0,
+          "crop": [
+            0.24,
+            0.14,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "warm amber candle shrine below brick awning at night",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Sube a la azotea cuando anochezca del todo. A las diez te muestro sus notas.",
+                "en": "Meet me up on the rooftop after full dark. At ten I'll show you everything she left."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p06_p0_nightfall_climb",
+      "layout": "cinema_widescreen_3",
+      "page_num": 6,
+      "running_head": {
+        "es": "PRÓLOGO // AZOTEA DE ESOTERICA",
+        "en": "PROLOGUE // ESOTERICA ROOFTOP"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_alley_wait",
+          "src": "V1",
+          "ts": 264.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.76,
+            0.7
+          ],
+          "prompt_b": "warm candlelit alleyway shrine waiting under darkening Watson sky",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "22:00 EN PUNTO — La lluvia limpia el hollín sobre Little China mientras V sube a la sexta planta.",
+                "en": "22:00 SHARP — Rain washes neon soot off Little China as V climbs to the sixth-floor cornice."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_littlechina_neon",
+          "src": "V1",
+          "ts": 612.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "rainy neon Little China street flanked by towering holograms and wet asphalt",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Donde las corporaciones cobran el oxígeno por minuto, la soledad recluta más rápido que la fuerza.",
+                "en": "Where corporations meter breath by the minute, loneliness recruits faster than handcuffs."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_rooftop_arrive",
+          "src": "V1",
+          "ts": 300.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.74,
+            0.72
+          ],
+          "prompt_b": "misty woman seated at rooftop Tarot table surrounded by yellow latticework and city neon glow",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Gracias por subir a las diez, V. Aquí arriba el tráfico no tapa lo que Lucía escribió.",
+                "en": "Thank you for coming at ten, V. Up here rain drowns out street noise and prying ears."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p07_p0_tarot_spread",
+      "layout": "dialogue_5_mid_wide",
+      "page_num": 7,
+      "running_head": {
+        "es": "PRÓLOGO // TRES ARCANOS BAJO LA LLUVIA",
+        "en": "PROLOGUE // THREE ARCANA IN THE RAIN"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_roof_cards",
+          "src": "V1",
+          "ts": 315.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "cyberpunk mystic woman leaning forward over illuminated Tarot deck against gold wall mural",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Me preguntó si uno puede entregar un trozo de sí mismo para no morir solo en esta ciudad.",
+                "en": "She asked if you could surrender part of yourself just to keep from dying alone here."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "p0_roof_chemistry",
+          "src": "V1",
+          "ts": 324.0,
+          "crop": [
+            0.24,
+            0.14,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "glowing Tarot cards and spiral notebook on dark brass-rimmed table under rooftop rain",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Misty, no es magia ni maldición: es química sucia y porfirinas que hierven bajo luz UV.",
+                "en": "It isn't a curse, Misty—it's dirty chemistry and porphyrins boiling under ultraviolet light."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_roof_cult_truth",
+          "src": "V1",
+          "ts": 336.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "wide rooftop sanctuary framing Misty beside luminous neon skyline behind yellow screens",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Quienes aceptan esa sangre no huyen solo de la enfermedad: buscan pertenecer a algo que no los descarte al amanecer.",
+                "en": "Kids accepting that serum aren't fleeing illness alone—they want someone who won't cast them aside at dawn."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "p0_roof_tower_card",
+          "src": "V1",
+          "ts": 348.0,
+          "crop": [
+            0.28,
+            0.14,
+            0.7,
+            0.68
+          ],
+          "prompt_b": "close view of third Tarot card held under candlelight over Esoterica rooftop table",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Espera... gira La Torre. Hay cera pegada con arena grasa.",
+                "en": "Wait—flip The Tower over. Oily grit pressed straight into the wax."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_roof_uv_lamp",
+          "src": "V1",
+          "ts": 360.0,
+          "crop": [
+            0.26,
+            0.14,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "golden ultraviolet inspection glow lighting card margin on Esoterica rooftop",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Residuo petroquímico bajo 365 nm: viene de los campos petrolíferos abandonados de Northside.",
+                "en": "Petrochemical residue glowing under 365 nm UV—straight from Northside's abandoned oilfields."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p08_p0_arcana_ui",
+      "layout": "asymmetric_4_hero_left",
+      "page_num": 8,
+      "dark_paper": true,
+      "running_head": {
+        "es": "PRÓLOGO // CARTA FORENSE UV",
+        "en": "PROLOGUE // UV FORENSIC TRACE"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_roof_misty_vow",
+          "src": "V1",
+          "ts": 372.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "solemn mystic woman beneath glowing skyline lattice urging nighttime rescue",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "La Luna, el Colgado invertido y la Torre apuntan al mismo sitio. Tráela de vuelta antes del relevo.",
+                "en": "The Moon, Inverted Hanged Man, and The Tower converge there. Reach Northside before shift change."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "p0_tarot_codeware_ui",
+          "src": "V1",
+          "ts": 408.0,
+          "crop": [
+            0.14,
+            0.14,
+            0.86,
+            0.76
+          ],
+          "prompt_b": "crisp dark cyberpunk forensic Codex Tarot Spread UI showing Moon Inverted Hanged Man and Tower cards",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.06
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "LENTE FORENSE // CÓDICE DE ARCANOS Y TRAZA NOX-9.",
+                "en": "FORENSIC LENS // ARCANA SPREAD & NOX-9 TRACE."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_codex_shards",
+          "src": "V1",
+          "ts": 456.0,
+          "crop": [
+            0.14,
+            0.14,
+            0.86,
+            0.78
+          ],
+          "prompt_b": "glowing holographic cyberpunk Arcana tactical dossier interface on dark crimson slate",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Lámpara 365 nm: fotólisis oxidativa apaga regeneración nocturna.",
+                "en": "365 nm UV triggers oxidative photolysis, shutting down regen."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_northside_approach",
+          "src": "V1",
+          "ts": 492.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "dark silhouetted industrial oil rigs and blinking lights across wet Northside mudflats",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Campos petrolíferos de Northside — medianoche cerrado.",
+                "en": "Northside Industrial Oilfields — deep past midnight."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p09_p0_northside_uv",
+      "layout": "action_diagonal_4",
+      "page_num": 9,
+      "dark_paper": true,
+      "running_head": {
+        "es": "PRÓLOGO // ULTRAVIOLETA SOBRE NORTHSIDE",
+        "en": "PROLOGUE // ULTRAVIOLET OVER NORTHSIDE"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_oil_yard_entry",
+          "src": "V1",
+          "ts": 504.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "rusted steel oilfield yard lit by amber votives and eerie industrial tripod lamp at night",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Un santuario clandestino bajo bombas oxidadas, protegido por un emisor UV de 365 nm.",
+                "en": "An improvised shrine beneath rusted pumpjacks—flooded by an industrial 365 nm UV tripod."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_acolyte_ambush",
+          "src": "V1",
+          "ts": 516.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "shadowy pale chorus cult guards opening fire around glowing oilfield candles",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "ACÓLITO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¡La noche pertenece al Coro! ¡Arrodíllate o sangra sobre el polvo!",
+                "en": "Night belongs to the Chorus! Bleed into the grit or kneel before the Veil!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_uv_overload_warn",
+          "src": "V1",
+          "ts": 528.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "fierce gunfight sparks beside glowing crimson altar and nanite regenerative cultist",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.12,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": -8,
+              "text": {
+                "es": "¡BLAMM!",
+                "en": "BLAMM!"
+              }
+            },
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¡Sus heridas se cierran solas! ¡Sobrecarga ese emisor UV!",
+                "en": "Chrome stitches their flesh shut! Overload that UV rig!"
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0593,
+              0.0168,
+              1.0,
+              0.2168
+            ]
+          ]
+        },
+        {
+          "frame_id": "p0_uv_detonation",
+          "src": "V1",
+          "ts": 552.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "heavy tactical shotgun firing crimson-violet electrical flash flooding Northside shrine",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.5,
+                0.14
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": 6,
+              "text": {
+                "es": "¡KKK-ZAP!",
+                "en": "KKK-ZAP!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.7
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Fotólisis UV 365 nm: cromo dérmico frito al instante.",
+                "en": "365 nm UV burst fries subdermal regen on impact."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p10_p0_closure",
+      "layout": "rapid_6_grid",
+      "page_num": 10,
+      "running_head": {
+        "es": "CIERRE PRÓLOGO // COLMILLO PÁLIDO",
+        "en": "PROLOGUE END // PALE FANG"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_shrine_loot",
+          "src": "V1",
+          "ts": 540.0,
+          "crop": [
+            0.18,
+            0.25,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "glowing altar table strewn with clinical plasma vials and candle trays beside oil barrels",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Vial vacío NOX-9 + albarán: «Sujeto L-14 — Lucía Reyes. Trasladar antes del relevo».",
+                "en": "Empty NOX-9 vial & torn slip: 'Subject L-14 — Lucía Reyes. Transfer before pier change.'"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_pale_fang_find",
+          "src": "V1",
+          "ts": 564.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "darkened industrial yard holding recovered iconic neurotoxin knife weapon stash",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Recuperada del alijo: hoja neurotóxica «Colmillo Pálido» (+1.200 €$).",
+                "en": "Recovered from shrine stash: Iconic neurotoxin blade 'Pale Fang' (+1,200 €$)."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_watson_return",
+          "src": "V1",
+          "ts": 576.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "illuminated night expressway leading back toward Watson district towers",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Sigue viva. Regreso bajo la lluvia a Little China.",
+                "en": "She is alive. Racing rain back toward Little China."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_debrief_hope",
+          "src": "V1",
+          "ts": 660.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "relieved Misty standing warmly beside Tarot altar on sixth-floor rooftop",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¿Sigue con vida? Gracias al cielo, V. Ese lote médico demuestra que aún llegamos a tiempo.",
+                "en": "Still alive? Thank heaven, V. That medical batch code proves we aren't too late."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "p0_debrief_batch",
+          "src": "V1",
+          "ts": 672.0,
+          "crop": [
+            0.26,
+            0.14,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "glowing Tarot candles and misty rooftop horizon gleaming warmly over Watson",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Vik y tus contactos pueden rastrear quién firmó este lote NOX-9.",
+                "en": "Vik and your clinic contacts can trace who signed off on Batch NOX-9."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "p0_debrief_oath",
+          "src": "V1",
+          "ts": 684.0,
+          "crop": [
+            0.26,
+            0.14,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "determined mystic nodding softly beside burning pillar candles on rooftop",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "En cuanto sepamos quién firma la fórmula, iremos a por Lucía.",
+                "en": "The second we know whose name sits on that compound, we go bring Lucía home."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p11_a1_nox9_opener",
+      "layout": "chapter_opener_3",
+      "page_num": 11,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO I // EL PULSO DEL LOTE NOX-9",
+        "en": "ACT I // PULSE OF BATCH NOX-9"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "ACTO I",
+          "en": "ACT I"
+        },
+        "title": {
+          "es": "EL PULSO DEL LOTE NOX-9",
+          "en": "PULSE OF BATCH NOX-9"
+        },
+        "location": {
+          "es": "CANAL DE KABUKI Y LITTLE CHINA // 22:45",
+          "en": "KABUKI CANAL & LITTLE CHINA // 22:45"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "a1_misty_ping",
+          "src": "V2",
+          "ts": 36.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "shadowy Watson concrete stairwell pulsing crimson warning beside distant neon doors",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Un viejo archivero de BioTechnica reconoció la firma NOX-9-K4: Dr. Adrián Valdés. Saltó una baliza en el canal de Kabuki.",
+                "en": "An old Biotechnica patent clerk matched Batch NOX-9-K4 to Dr. Adrián Valdés—a live relay just pinged Kabuki Canal."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_kabuki_sky",
+          "src": "V2",
+          "ts": 120.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.78,
+            0.72
+          ],
+          "prompt_b": "towering neon holographic buildings above foggy Watson Kabuki overpass at night",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Lote NOX-9-K4 — Rastro vivo hacia el muelle de drenaje.",
+                "en": "Batch NOX-9-K4 — Live telemetry down toward the drainage dock."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_canal_walk",
+          "src": "V2",
+          "ts": 132.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "wet nocturnal urban street leading down toward glowing crimson canal corridor",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Niebla negra sobre el hormigón húmedo de Kabuki.",
+                "en": "Mist curling off black canal concrete in Kabuki."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p12_a1_kabuki_canal",
+      "layout": "grid_4_classic",
+      "page_num": 12,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO I // ALTAR DEL CANAL DE KABUKI",
+        "en": "ACT I // KABUKI CANAL SHRINE"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_canal_beacon",
+          "src": "V2",
+          "ts": 144.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "glowing turquoise cryo box and crimson flickering flare lighting dark urban drainage walkway",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Muelle de drenaje: tres rastros abandonados a toda prisa bajo la neblina.",
+                "en": "Drainage dock: three pieces left in haste beside black canal water."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_cooler_blades",
+          "src": "V2",
+          "ts": 156.0,
+          "crop": [
+            0.18,
+            0.24,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "scarred white and blue biomedical cryogenic cooler glowing amber under dark concrete overhang",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Nevera criogénica de BioTechnica raspada a cuchillo: frascos NOX-9-K4 y fichas L-14 / M-09.",
+                "en": "Bladed Biotechnica cryo cooler holding empty NOX-9-K4 flasks for Lucía (L-14) and Mateo (M-09)."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_priestess_card",
+          "src": "V2",
+          "ts": 168.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "circle of burning golden votive candles pinning inverted High Priestess Tarot card on concrete",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "La Suma Sacerdotisa invertida — con la licencia médica revocada de Adrián Valdés grapada detrás.",
+                "en": "The High Priestess inverted—with Dr. Adrián Valdés's revoked license stapled across the back."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0002,
+              1.0,
+              0.2168
+            ]
+          ]
+        },
+        {
+          "frame_id": "a1_telemetry_lock",
+          "src": "V2",
+          "ts": 180.0,
+          "crop": [
+            0.16,
+            0.14,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "red lit microwave telemetry beacon glowing beside votive tray in shadowy Kabuki alley",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.52,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 20,
+              "rot": 5,
+              "text": {
+                "es": "¡PING-LOCK!",
+                "en": "PING-LOCK!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "No era culto: era una amenaza directa.",
+                "en": "Not worship: a warning to keep quiet."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p13_a1_littlechina_alley",
+      "layout": "cinema_widescreen_3",
+      "page_num": 13,
+      "running_head": {
+        "es": "ACTO I // PATIO SUR DE LITTLE CHINA",
+        "en": "ACT I // SOUTHERN LITTLE CHINA COURT"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_canal_exit",
+          "src": "V2",
+          "ts": 192.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "blinking microwave relay device beside rainy concrete bollards at night",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "La baliza de microondas tarda cinco segundos en triangular un patio cerrado al sur de Little China.",
+                "en": "Five seconds is all the microwave relay needs to triangulate a hidden pedestrian court south of Little China."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_city_pipes",
+          "src": "V2",
+          "ts": 228.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "massive overhead industrial utility pipes beneath twilight Night City megabuildings",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Lejos de las avenidas, detrás de puestos de fideos y tuberías muertas...",
+                "en": "Tucked behind shuttered noodle stalls and overhead utility mains..."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_cornered",
+          "src": "V2",
+          "ts": 240.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "gray-haired fugutive doctor standing beside metal table with coffee cups and shard inside concrete courtyard",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "¡Quietos—no des un paso más! Si te manda La Cantora a callarme, dispara de una vez.",
+                "en": "Stop—don't take another step! If The Cantor sent you to silence me, just pull the trigger."
+              },
+              "tail": [
+                0.66,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p14_a1_valdes_truth",
+      "layout": "dialogue_5_top_wide",
+      "page_num": 14,
+      "running_head": {
+        "es": "ACTO I // LA CONFESIÓN DE VALDÉS",
+        "en": "ACT I // VALDÉS'S CONFESSION"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_valdes_confront",
+          "src": "V2",
+          "ts": 252.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.76,
+            0.7
+          ],
+          "prompt_b": "older hematologist facing protagonist beside metal research table under rainy market neon",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Tranquilo, Adrián. No soy del Coro Pálido. Vengo por el lote NOX-9-K4, por Lucía Reyes y por Mateo.",
+                "en": "Easy, Dr. Valdés. Not Pale Chorus. I'm here about Batch NOX-9-K4, Lucía Reyes, and Mateo."
+              }
+            }
+          ],
+          "anchor": [
+            0.55,
+            0.32
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_smog",
+          "src": "V2",
+          "ts": 264.0,
+          "crop": [
+            0.34,
+            0.12,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "tired scientist wearing stethoscope explaining failed pulmonary medicine under dim strips",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Creé NOX-9 para salvar pulmones obreros sin cromo caro.",
+                "en": "I built NOX-9 to heal choked dockworker lungs without pricey chrome."
+              },
+              "tail": [
+                0.56,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.54,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_porphyrin",
+          "src": "V2",
+          "ts": 276.0,
+          "crop": [
+            0.3,
+            0.12,
+            0.75,
+            0.59
+          ],
+          "prompt_b": "dramatic closeup of cornered doctor confessing phototoxic disaster",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Las porfirinas saturaron la piel: el sol convertía cada capilar en ácido y BioTechnica me echó.",
+                "en": "Reactive porphyrins saturated skin until sunlight turned veins to acid—so Biotechnica purged my lab."
+              },
+              "tail": [
+                0.54,
+                0.4
+              ]
+            }
+          ],
+          "anchor": [
+            0.55,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_solis",
+          "src": "V2",
+          "ts": 288.0,
+          "crop": [
+            0.36,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "remorseful doctor looking down beside illuminated courtyard stalls",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Vendí las patentes a la Dra. Helena Solís creyendo que depuraría el compuesto.",
+                "en": "I sold my patents to Dr. Helena Solís, trusting she had funds to finish purifying it."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.52,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_cult",
+          "src": "V2",
+          "ts": 300.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.76,
+            0.7
+          ],
+          "prompt_b": "veteran scientist gesturing helplessly in neon-drenched back alley",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.05,
+                0.6
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Se autonombró «La Cantora» e hizo del miedo al alba una jaula química semanal.",
+                "en": "She renamed herself 'The Cantor' and weaponized fear of sunrise into a chemical leash."
+              },
+              "tail": [
+                0.56,
+                0.4
+              ]
+            }
+          ],
+          "anchor": [
+            0.55,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p15_a1_valdes_mercy",
+      "layout": "dialogue_5_mid_wide",
+      "page_num": 15,
+      "running_head": {
+        "es": "ACTO I // EL CORO EN LAS BADLANDS",
+        "en": "ACT I // BUNKER CHOIR"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_valdes_dialysis",
+          "src": "V2",
+          "ts": 306.0,
+          "crop": [
+            0.32,
+            0.12,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "quiet fugitive doctor speaking softly beside stacked courtyard crates",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Bajo diálisis profunda dibujan Arcanos y oyen un coro resonando desde un búnker en las Badlands.",
+                "en": "Under deep dialysis initiates sketch Arcana and hear a choir humming from a Badlands bunker."
+              },
+              "tail": [
+                0.52,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.54,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_esoterica",
+          "src": "V2",
+          "ts": 312.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.76,
+            0.7
+          ],
+          "prompt_b": "ambient rainy courtyard glowing under overhead market lamps",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Solís vigilaba Esoterica como si la tienda de Misty resonara con esa misma frecuencia.",
+                "en": "Solís fixated on Esoterica as if Misty's shop echoed that exact sub-audible carrier."
+              },
+              "tail": [
+                0.54,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.55,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_table",
+          "src": "V2",
+          "ts": 248.0,
+          "crop": [
+            0.2,
+            0.26,
+            0.56,
+            0.72
+          ],
+          "prompt_b": "steel research table scattered with encrypted shard cold coffee cups and hematology printouts",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Aún puedes deshacer parte de esto, Adrián. Dame tus códigos, el muelle oeste y los archivos NOX-9. Voy a sacar a Lucía y Mateo.",
+                "en": "You can still undo part of this ledger, Adrián. Hand over your codes, the pier coords, and NOX-9 files—I'm pulling them out."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_relief",
+          "src": "V2",
+          "ts": 318.0,
+          "crop": [
+            0.36,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "exhausted scientist exhaling in relief upon receiving compassion instead of execution",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Gracias por escuchar antes de juzgar. Coge el pincho de la mesa.",
+                "en": "Thank you for hearing me out before judging. Take the shard on the table."
+              },
+              "tail": [
+                0.5,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.52,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_valdes_phrase",
+          "src": "V2",
+          "ts": 324.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.75,
+            0.7
+          ],
+          "prompt_b": "doctor clasping hands beside neon-lit court pointing toward West Pier route",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VALDÉS",
+              "pos": [
+                0.05,
+                0.6
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Santo y seña nocturno: «La sombra bebe antes del alba». Y cuidado... dicen que terminó el suero NOX-9B sin porfirinas.",
+                "en": "Passphrase: 'The shadow drinks before dawn.' And hurry—Solís claims NOX-9B nearly beats UV burns."
+              },
+              "tail": [
+                0.54,
+                0.4
+              ]
+            }
+          ],
+          "anchor": [
+            0.55,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p16_a1_pier_transit",
+      "layout": "asymmetric_4_hero_right",
+      "page_num": 16,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO I // RUMBO AL MUELLE OESTE",
+        "en": "ACT I // BOUND FOR WEST PIER"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_pier_street1",
+          "src": "V2",
+          "ts": 444.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "rain-drenched neon avenue in Watson under midnight overcast sky",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Pincho cifrado cargado tras las ópticas.",
+                "en": "Valdés's cipher shard slotted behind optics."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_pier_alley_kiosk",
+          "src": "V2",
+          "ts": 456.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "glowing holographic kiosk and neon green sign along damp Watson crosswalk",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Sin desenfundar. Un farol limpio ahorra sangre.",
+                "en": "Holstered iron. A clean bluff saves bloodshed."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_pier_gate_approach",
+          "src": "V2",
+          "ts": 480.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "industrial harbor checkpoint lit by billboards and yellow dock security lamps",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Muelle Oeste de Watson — 23:26.",
+                "en": "Watson West Pier Cryo Checkpoint — 23:26."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_pier_checkpoint",
+          "src": "V2",
+          "ts": 492.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "armored cryo berth entrance framed by twin violet UV floodlamps and night sentries",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Torres UV de 365 nm flanqueando la pasarela y tres centinelas en puerta. Hora de probar el santo y seña.",
+                "en": "Twin 365 nm UV towers flanking the berth and three sentries watching. Time to test Valdés's cipher."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p17_a1_pier_stealth",
+      "layout": "asymmetric_4_hero_left",
+      "page_num": 17,
+      "running_head": {
+        "es": "ACTO I // LA SOMBRA BEBE ANTES DEL ALBA",
+        "en": "ACT I // SHADOW DRINKS BEFORE DAWN"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_pier_sentinel",
+          "src": "V2",
+          "ts": 516.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "tall tattooed Pale Chorus sentry blocking glowing cryogenic pier booth between UV lamps",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CENTINELA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Alto ahí, sangre tibia. Nadie pisa el muelle criogénico sin pronunciar el velo de La Cantora.",
+                "en": "Halt right there, warmblood. Nobody steps onto the cryo pier without speaking The Cantor's veil."
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_pier_bluff_speak",
+          "src": "V2",
+          "ts": 509.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.72,
+            0.68
+          ],
+          "prompt_b": "tense night sentry facing intruder under red and emerald pier lamps",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.05,
+                0.64
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "«La sombra bebe antes del alba». El doctor Valdés me envía a verificar el manifiesto nocturno.",
+                "en": "'The shadow drinks before dawn.' Dr. Valdés sent me to verify tonight's cryo manifest."
+              }
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.3
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.018,
+              1.0,
+              0.2322
+            ]
+          ]
+        },
+        {
+          "frame_id": "a1_pier_yield",
+          "src": "V2",
+          "ts": 522.0,
+          "crop": [
+            0.24,
+            0.14,
+            0.74,
+            0.7
+          ],
+          "prompt_b": "harbor sentry stepping aside respectfully before illuminated shipping container",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CENTINELA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Que el frío te guarde, iniciado. La terminal del fondo está abierta para el relevo.",
+                "en": "May the cold keep you, initiate. Far terminal's unlocked for handoff—don't linger near the vats."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_pier_terminal",
+          "src": "V2",
+          "ts": 528.0,
+          "crop": [
+            0.18,
+            0.14,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "glowing crimson cryogenic manifest terminal beside armored pier containment van",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "CERO DISPAROS. LEDGER COPIADO: Sujeto L-14 y M-09 rumbo a las Badlands...",
+                "en": "ZERO SHOTS FIRED. LEDGER PULLED: Subject L-14 & M-09 routed to the Badlands..."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.2242,
+              0.0,
+              0.8795,
+              0.1751
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p18_a1_nexus_return",
+      "layout": "grid_4_classic",
+      "page_num": 18,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO I // NEXO DE SILENCIO",
+        "en": "ACT I // NEXUS OF SILENCE"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_pier_red_alert",
+          "src": "V2",
+          "ts": 540.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "darkened Watson docks corner lit by glaring neon green billboard after stealth extraction",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "ÚLTIMA LÍNEA DEL REGISTRO: «ESOTERICA DE MISTY // DESIGNACIÓN: NEXO DE SILENCIO — VIGILANCIA PRIORITARIA».",
+                "en": "PRIORITY LOG FOOTER: 'MISTY'S ESOTERICA // DESIGNATION: NEXUS OF SILENCE — PRIORITY WATCH.'"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_tunnel_transit",
+          "src": "V2",
+          "ts": 564.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "narrow rainy cyberpunk canyon alley overhead cables glowing misty dawn haze",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Si Solís acaba el NOX-9B sin porfirinas, la luz UV dejará de frenar al Coro.",
+                "en": "Once Solís finishes NOX-9B, ultraviolet traps stop burning the Chorus forever."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_esoterica_stair",
+          "src": "V2",
+          "ts": 576.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "cyan-lit tenement stairwell leading back up to Misty's rooftop sanctuary",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Regreso urgente a Little China antes de que cierren la trampa.",
+                "en": "Racing back up to Esoterica before the Chorus seals Watson."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_misty_welcomes",
+          "src": "V2",
+          "ts": 588.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "relieved Misty raising both hands warmly behind rooftop Tarot altar",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¡Has vuelto intacto del Muelle Oeste! Dime qué encontraste en ese registro.",
+                "en": "You walked off West Pier clean! Tell me what showed up in that manifest."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0002,
+              1.0,
+              0.2243
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p19_a1_debrief_weapon",
+      "layout": "dialogue_5_top_wide",
+      "page_num": 19,
+      "running_head": {
+        "es": "CIERRE ACTO I // VELO SILENCIOSO",
+        "en": "ACT I END // SILENT VEIL"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_debrief_nox9b",
+          "src": "V2",
+          "ts": 600.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "serious Misty listening across burning candles on neon-ringed rooftop terrace",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "¿«Nexo de Silencio»? Si termina el suero NOX-9B, cerrará Esoterica como tapó cada puerta detrás de Lucía.",
+                "en": "'Nexus of Silence'? If she completes NOX-9B, she'll erase Esoterica just like every clue behind Lucía."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_debrief_vik",
+          "src": "V2",
+          "ts": 636.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "determined mystic gesturing beside golden wall emblem on Little China terrace",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Voy a bajar la verja con Vik y triangular los repetidores del desierto.",
+                "en": "Vik and I will bolt the shutters and cross-check those convoy beacons across the Badlands."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_debrief_gift",
+          "src": "V2",
+          "ts": 672.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "Misty sliding suppressed pistol and credchip forward beside glowing Tarot cards",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "CIERRE ACTO I: +2.500 €$ y pistola silenciada «Velo Silencioso» (Nue neurotóxica).",
+                "en": "ACT I END: +2,500 € & Iconic suppressed Nue pistol 'Silent Veil' (porphyrin rounds)."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_debrief_promise",
+          "src": "V2",
+          "ts": 684.0,
+          "crop": [
+            0.26,
+            0.14,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "steady protagonist oath exchanged across candlelit rooftop altar",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Baja las persianas y ten el holo cerca, Misty. En cuanto fijes ese búnker, voy a las Badlands.",
+                "en": "Keep the shutters locked and your holo close. The moment you ping that bunker, I ride south."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_codex_full",
+          "src": "V2",
+          "ts": 708.0,
+          "crop": [
+            0.12,
+            0.08,
+            0.88,
+            0.8
+          ],
+          "prompt_b": "crisp dark red cyberpunk quest journal UI summarizing West Pier and Badlands NOX-9B briefing",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.06
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "ARCHIVO DE MISIÓN: SEÑALES TRIANGULADAS AL SUR DE BIOTECHNICA FLATS.",
+                "en": "MISSION LOG: SOUTHERN REPEATERS LOCKED ONTO BIOTECHNICA FLATS."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p20_a2_badlands_opener",
+      "layout": "chapter_opener_3",
+      "page_num": 20,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // LITURGIA DE CENIZA",
+        "en": "ACT II // LITURGY OF ASH"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "ACTO II",
+          "en": "ACT II"
+        },
+        "title": {
+          "es": "LITURGIA DE CENIZA",
+          "en": "LITURGY OF ASH"
+        },
+        "location": {
+          "es": "LLANURAS DE BIOTECHNICA // NOCHE",
+          "en": "BIOTECHNICA FLATS // NIGHT"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "a2_misty_triang",
+          "src": "V2",
+          "ts": 732.0,
+          "crop": [
+            0.02,
+            0.14,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "darkened urban alley corridor receiving urgent Badlands holocall alert",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "MISTY",
+              "pos": [
+                0.22,
+                0.08
+              ],
+              "max_w": 0.74,
+              "font_px": 11,
+              "text": {
+                "es": "¡Triangulado! El convoy nocturno hizo parada en un patio de servicio de las Llanuras de BioTechnica antes de bajar al búnker.",
+                "en": "Locked on! The convoy paused at a deserted Biotechnica Flats service yard before dropping into Solís's bunker."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_edge_of_flats",
+          "src": "V2",
+          "ts": 816.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "dark desert highway border lit by solitary sodium lamps and distant factory haze",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Dejando atrás los neones de Night City hacia el viento rojo del sur.",
+                "en": "Leaving Watson's neon behind for scrub brush and desert sodium lamps."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_apollo_highway",
+          "src": "V2",
+          "ts": 840.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "cyberpunk off-road motorcycle racing down dark wet desert road at midnight",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Rumbo al sur en la Apollo — último rastro del convoy L-14.",
+                "en": "Throttling south on Scorpion's Apollo—last trace of Convoy L-14."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p21_a2_flats_ride",
+      "layout": "cinema_widescreen_3",
+      "page_num": 21,
+      "running_head": {
+        "es": "ACTO II // LLANURAS DE BIOTECHNICA",
+        "en": "ACT II // BIOTECHNICA FLATS"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_ride_dish",
+          "src": "V2",
+          "ts": 864.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "motorcycle silhouette riding past massive radio dishes against bruised Badlands night horizon",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "22:26 — Más allá de los invernaderos de proteína y las antenas ciegas...",
+                "en": "22:26 — Past protein farms and dead microwave dishes along the perimeter..."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_ride_flares",
+          "src": "V2",
+          "ts": 900.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "red signal flares burning beside abandoned cargo trailer in dark desert compound",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Bengalas rojas en un patio de servicio cerrado: un equipo de limpieza aún custodia la carga.",
+                "en": "Red floodlamps burning round a desert trailer drop—a Pale Chorus cleanup crew still holds the gravel."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_ambush_sight",
+          "src": "V2",
+          "ts": 912.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "armed night mercenaries illuminated by crimson flares near desert convoy trailer",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Aquí fuera nadie pide santo y seña.",
+                "en": "No passphrases work out here in red dirt."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p22_a2_flats_ambush",
+      "layout": "action_diagonal_4",
+      "page_num": 22,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // TIROTEO EN EL CONVOY",
+        "en": "ACT II // CONVOY DROP SKIRMISH"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_flats_shotgun1",
+          "src": "V2",
+          "ts": 924.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "heavy Carnage shotgun aimed through red flare smoke at desert cleanup squad",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.12,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 26,
+              "rot": -8,
+              "text": {
+                "es": "¡KA-BOOM!",
+                "en": "KA-BOOM!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_flats_flank",
+          "src": "V2",
+          "ts": 948.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "gunfire flashes erupting across wet dirt past crimson convoy barriers",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CORO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "¡Quemen las pruebas y cubran el remolque!",
+                "en": "Torch the manifest and cover the drop trailer!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_flats_blast",
+          "src": "V2",
+          "ts": 972.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "blazing shotgun muzzle blast illuminating nocturnal sentry behind cryo cables",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.52,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": 6,
+              "text": {
+                "es": "¡BLAM-BLAM!",
+                "en": "BLAM-BLAM!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_flats_finish",
+          "src": "V2",
+          "ts": 984.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "explosive close-quarters shotgun recoil lighting crimson desert compound",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.7
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Último centinela abatido junto al remolque.",
+                "en": "Last nocturnal sentry down beside the convoy."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p23_a2_yard_sweep",
+      "layout": "grid_4_classic",
+      "page_num": 23,
+      "running_head": {
+        "es": "ACTO II // REGISTRO DEL PATIO",
+        "en": "ACT II // SWEEPING THE YARD"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_yard_flash",
+          "src": "V2",
+          "ts": 996.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "sparks flying beneath floodlit desert trailer during final perimeter sweep",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.14,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": -6,
+              "text": {
+                "es": "¡KRAK!",
+                "en": "KRAK!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_yard_push",
+          "src": "V2",
+          "ts": 1008.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "merc crossing shadowy container corridor checking fallen sentries",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Olor a pólvora fría y cable criogénico roto.",
+                "en": "Cordite cooling over severed cryo umbilicals."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_yard_radar",
+          "src": "V2",
+          "ts": 1020.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "desert night compound quiet beneath towering microwave dish silhouette",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Silencio en la grava. Tres piezas cuentan qué ocurrió aquí hace dos noches.",
+                "en": "Silence over the gravel. Three fragments tell what happened here two nights back."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_cryopod_l14",
+          "src": "V2",
+          "ts": 1044.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "opened blue cryogenic transfer pod surrounded by vials marked NOX-9B on desert floor",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Crio-cápsula abierta: «Sujeto L-14 — Lucía Reyes» junto a muestras NOX-9B.",
+                "en": "Unsealed Cryo-Pod: 'Subject L-14 — Lucía Reyes' beside NOX-9B vials."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p24_a2_mateo_clue",
+      "layout": "dialogue_5_bot_wide",
+      "page_num": 24,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // EL SACRIFICIO DE MATEO",
+        "en": "ACT II // MATEO'S SACRIFICE"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_mateo_badge",
+          "src": "V2",
+          "ts": 1056.0,
+          "crop": [
+            0.18,
+            0.14,
+            0.76,
+            0.72
+          ],
+          "prompt_b": "severed cryo cables beside battered work crates and stained Tarot card in desert light",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Cables de alimentación cortados a propósito junto a otra carta de La Luna.",
+                "en": "Cut cryo umbilicals splayed beside another stained Moon Tarot card."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_mateo_truth",
+          "src": "V2",
+          "ts": 1068.0,
+          "crop": [
+            0.18,
+            0.25,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "blood-dusted identification tag of dock technician Mateo lying next to plastic chair",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Placa rota de Mateo (M-09): saboteó el transporte para dar a Lucía ocasión de huir. Solís lo ejecutó aquí.",
+                "en": "Mateo's (M-09) shattered dock badge: he cut pod power so Lucía could run—Solís executed him here."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_relay_box",
+          "src": "V2",
+          "ts": 1080.0,
+          "crop": [
+            0.18,
+            0.25,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "glowing red relay transmitter box emitting directional handshake beside UV spotlight",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.52,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 20,
+              "rot": -5,
+              "text": {
+                "es": "¡BEEP-PING!",
+                "en": "BEEP-PING!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.8,
+              "font_px": 11,
+              "text": {
+                "es": "Caja repetidora aún caliente.",
+                "en": "Relay still holds last handshake."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_relay_coords",
+          "src": "V2",
+          "ts": 1092.0,
+          "crop": [
+            0.18,
+            0.25,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "microwave transceiver pointing northeast across shadowy Badlands plateau",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "1 km al noreste: bajo la vieja planta geotérmica cerrada.",
+                "en": "1 km northeast: beneath Biotechnica's closed geothermal plant."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_misty_grief",
+          "src": "V2",
+          "ts": 1032.0,
+          "crop": [
+            0.22,
+            0.1,
+            0.74,
+            0.74
+          ],
+          "prompt_b": "menacing crimson-eyed Pale Chorus sentinel standing in red desert flare smoke",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Mateo no murió en vano. Vamos a por Lucía al pozo geotérmico y cerraremos ese búnker para siempre.",
+                "en": "Mateo didn't die in silence. Riding straight to the geothermal plant to pull Lucía out."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p25_a2_geothermal_ride",
+      "layout": "cinema_widescreen_3",
+      "page_num": 25,
+      "running_head": {
+        "es": "ACTO II // PLANTA GEOTÉRMICA",
+        "en": "ACT II // GEOTHERMAL PLANT"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_geo_night_ride",
+          "src": "V2",
+          "ts": 1140.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "midnight Badlands trail stretching beneath distant city orange skyglow",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "23:23 — Rumbo al noreste por terreno quebrado de ceniza y grava.",
+                "en": "23:23 — Cutting northeast across dark scrub toward the geothermal sink."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_geo_horizon",
+          "src": "V2",
+          "ts": 1164.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "corrugated industrial geothermal foundry looming darkly on desert horizon",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "La vieja central geotérmica se alza como una fundición dormida...",
+                "en": "Biotechnica's decommissioned geothermal plant rises like a sleeping foundry..."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_geo_gate",
+          "src": "V2",
+          "ts": 1188.0,
+          "crop": [
+            0.16,
+            0.18,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "fortified cargo container yard guarded by nocturnal riflemen beneath violet UV tower",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "...protegida fuera por otro emisor UV de 365 nm y escolta armada.",
+                "en": "...ringed by another 365 nm UV tower and nocturnal riflemen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p26_a2_geo_battle",
+      "layout": "action_diagonal_4",
+      "page_num": 26,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // ASALTO AL PERÍMETRO",
+        "en": "ACT II // PERIMETER BREACH"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_geo_burn",
+          "src": "V2",
+          "ts": 1200.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "cyberpunk sentinel engulfed in violet-orange thermal sparks beside container barrier",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.1,
+                0.14
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": -7,
+              "text": {
+                "es": "¡ZZZT-FUEGO!",
+                "en": "ZZZT-BURN!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Cae la regeneración bajo la descarga UV.",
+                "en": "365 nm burn breaks their dermal regen."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.2502,
+              0.0,
+              0.8835,
+              0.1706
+            ],
+            [
+              0.0668,
+              0.0,
+              0.3002,
+              0.346
+            ]
+          ]
+        },
+        {
+          "frame_id": "a2_geo_clash",
+          "src": "V2",
+          "ts": 1212.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "close shotgun combat exchange amid flying sparks beside stacked steel shipping crates",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.52,
+                0.18
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": 7,
+              "text": {
+                "es": "¡KRAAAK!",
+                "en": "KRAAAK!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_geo_detonate",
+          "src": "V2",
+          "ts": 1224.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "blinding golden explosive fireball illuminating entire industrial courtyard",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.14,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 26,
+              "rot": -6,
+              "text": {
+                "es": "¡KABOOOOM!",
+                "en": "KABOOOOM!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_geo_aim",
+          "src": "V2",
+          "ts": 1236.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "tactical shotgun barrel smoking beneath dark floodlamps after perimeter clear",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.7
+              ],
+              "max_w": 0.8,
+              "font_px": 11,
+              "text": {
+                "es": "Patio exterior asegurado.",
+                "en": "Outer courtyard swept clean."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p27_a2_hatch_approach",
+      "layout": "asymmetric_4_hero_right",
+      "page_num": 27,
+      "running_head": {
+        "es": "ACTO II // ACCESO AL BÚNKER",
+        "en": "ACT II // BUNKER ACCESS HATCH"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_hatch_clear1",
+          "src": "V2",
+          "ts": 1248.0,
+          "crop": [
+            0.16,
+            0.24,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "industrial geothermal container yard bathed in crisp blue floodlight beams",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Últimos centinelas neutralizados entre los contenedores.",
+                "en": "Final perimeter sentries cleared between cargo bays."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hatch_alley",
+          "src": "V2",
+          "ts": 1260.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "wet asphalt lane curving between steel cargo modules toward subterranean access",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Escotilla acorazada al fondo del patio.",
+                "en": "Heavy stairwell hatch at yard's far edge."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.3189,
+              0.4034,
+              1.0,
+              0.6615
+            ]
+          ]
+        },
+        {
+          "frame_id": "a2_hatch_sight",
+          "src": "V2",
+          "ts": 1272.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "protagonist aiming down dimly lit compound corridor toward lone survivor silhouette",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Alguien espera junto al acceso...",
+                "en": "Someone standing right beside the hatch..."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hatch_reveal",
+          "src": "V2",
+          "ts": 1284.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.74,
+            0.74
+          ],
+          "prompt_b": "defiant young woman with mohawk and red armbands leaning beside bunker gate",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "LUCÍA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¡¿V?! ¡Sabía que Misty leería las dos muescas de La Luna!",
+                "en": "V?! I knew Misty would read the two notches carved into The Moon!"
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p28_a2_lucia_reunion",
+      "layout": "dialogue_5_top_wide",
+      "page_num": 28,
+      "running_head": {
+        "es": "ACTO II // ENCUENTRO CON LUCÍA (L-14)",
+        "en": "ACT II // FINDING LUCÍA (L-14)"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_lucia_alive",
+          "src": "V2",
+          "ts": 1296.0,
+          "crop": [
+            0.2,
+            0.1,
+            0.74,
+            0.72
+          ],
+          "prompt_b": "exhausted relieved young woman wearing studded collar and vest outside subterranean facility",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Misty puso medio Watson patas arriba para encontrarte. Estás a salvo arriba; dime qué hay ahí abajo.",
+                "en": "Misty tore half of Watson apart finding you. You're clear up here—tell me what waits down that stairwell."
+              }
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a2_lucia_mateo",
+          "src": "V2",
+          "ts": 1308.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.7,
+            0.7
+          ],
+          "prompt_b": "close portrait of Lucia Reyes remembering Mateo's sacrifice in desert rain",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "LUCÍA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Mateo descubrió la trampa química y cortó la energía de mi cápsula para que huyera.",
+                "en": "Mateo realized the serum was chemical chains—he severed my cryo power lines so I could bolt."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.46,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a2_lucia_98pct",
+          "src": "V2",
+          "ts": 1332.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.7,
+            0.7
+          ],
+          "prompt_b": "urgent expression of survivor warning about sublevel bioreactor synthesis",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "LUCÍA",
+              "pos": [
+                0.05,
+                0.62
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "El biorreactor inferior lleva el NOX-9B sin porfirinas al 98 %. Ya ordenaron borrar Esoterica.",
+                "en": "Solís's lower bioreactor hit 98% synthesis on porphyrin-free NOX-9B—and she ordered Esoterica erased."
+              },
+              "tail": [
+                0.48,
+                0.4
+              ]
+            }
+          ],
+          "anchor": [
+            0.46,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a2_lucia_cover",
+          "src": "V2",
+          "ts": 1344.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.72,
+            0.7
+          ],
+          "prompt_b": "protective stance directing Lucia behind reinforced concrete barrier outside bunker",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Quédate cubierta detrás de la barrera exterior. Bajo a cerrar ese laboratorio.",
+                "en": "Stay low behind the perimeter barrier. I'm heading down to shut her core."
+              }
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a2_lucia_descent",
+          "src": "V2",
+          "ts": 1356.0,
+          "crop": [
+            0.2,
+            0.12,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "young survivor watching gravely as hero drops into subterranean geothermal bunker",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "LUCÍA",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Cuidado abajo: dos subniveles llenos de luz negra y escoltas de Solís.",
+                "en": "Watch yourself down there—two sublevels packed with UV guards and Solís's honor blades."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p29_a2_sub1_dialysis",
+      "layout": "asymmetric_4_hero_left",
+      "page_num": 29,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // SUBNIVEL -1: ALA DE DIÁLISIS",
+        "en": "ACT II // SUBLEVEL -1: DIALYSIS WING"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_sub1_lock",
+          "src": "V2",
+          "ts": 1380.0,
+          "crop": [
+            0.16,
+            0.25,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "crimson-violet underground clinical hall glowing with medical consoles and laser seals",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "SUBNIVEL -1 (ALA DE DIÁLISIS) — Olor a hierro, lejía e incienso rancio.",
+                "en": "SUBLEVEL -1 (DIALYSIS WING) — Iron, bleach, and stale incense underground."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub1_seal",
+          "src": "V2",
+          "ts": 1390.0,
+          "crop": [
+            0.16,
+            0.24,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "armored security doorway opening into deep pink-crimson underground laboratory chamber",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "1/4 — Relé de sellado criogénico purgado.",
+                "en": "1/4 — Cryogenic access seal relay bypassed."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub1_hall_glow",
+          "src": "V2",
+          "ts": 1400.0,
+          "crop": [
+            0.16,
+            0.14,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "vivid magenta and crimson illuminated subterranean medical wing under tension",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "2/4 — A la carga por el emisor UV del pasillo.",
+                "en": "2/4 — Sprinting across tile for the hall's 365 nm UV rig."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub1_uv_console",
+          "src": "V2",
+          "ts": 1410.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "violet ultraviolet surgical spotlight flaring over clinical dialysis consoles",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.14,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": -6,
+              "text": {
+                "es": "¡UV FLASH!",
+                "en": "UV FLASH!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p30_a2_sub1_battle",
+      "layout": "action_diagonal_4",
+      "page_num": 30,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // COMBATE EN DIÁLISIS",
+        "en": "ACT II // DIALYSIS SKIRMISH"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_sub1_breach",
+          "src": "V2",
+          "ts": 1420.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "advancing through doorway with weapon raised into smoke-filled red dialysis hall",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "3/4 — Cazando a los acosadores bajo el resplandor violeta.",
+                "en": "3/4 — Sweeping Pale Chorus stalkers in blinding violet haze."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub1_guard",
+          "src": "V2",
+          "ts": 1430.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "armored nocturnal cult enforcer rushing across dark red medical station",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.52,
+                0.18
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": 6,
+              "text": {
+                "es": "¡TAK-TAK!",
+                "en": "TAK-TAK!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub1_sparks",
+          "src": "V2",
+          "ts": 1440.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "explosive golden muzzle fire ripping through shadowy clinical hall",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.14,
+                0.18
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": -8,
+              "text": {
+                "es": "¡KRAKOOM!",
+                "en": "KRAKOOM!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub1_stair_open",
+          "src": "V2",
+          "ts": 1450.0,
+          "crop": [
+            0.16,
+            0.24,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "crimson graffitied clinic counter cleared beside stairwell hatch to Sublevel -2",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.7
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "4/4 — Escotilla abierta hacia Subnivel -2: El Santuario Carmesí.",
+                "en": "4/4 — Hatch unlocked down to Sublevel -2: The Crimson Sanctum."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p31_a2_sub2_sanctum",
+      "layout": "cinema_widescreen_3",
+      "page_num": 31,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // SUBNIVEL -2: SANTUARIO CARMESÍ",
+        "en": "ACT II // SUBLEVEL -2: CRIMSON SANCTUM"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_sub2_corridor",
+          "src": "V2",
+          "ts": 1470.0,
+          "crop": [
+            0.16,
+            0.24,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "cyan-lit underground utility stairwell vibrating with sub-audible resonant choir hum",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "SUBNIVEL -2 — Un zumbido grave hace vibrar las placas Kiroshi bajo el suelo.",
+                "en": "SUBLEVEL -2 — A sub-audible carrier hum vibrates behind V's temple plates."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub2_uv_arc",
+          "src": "V2",
+          "ts": 1490.0,
+          "crop": [
+            0.16,
+            0.24,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "violent electric 365 nm UV discharge flooding subterranean plastic strip corridor",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.52,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": 5,
+              "text": {
+                "es": "¡ZZZT-365NM!",
+                "en": "ZZZT-365NM!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Sobrecarga UV en el corredor: vanguardia cegada sin regeneración.",
+                "en": "Corridor UV discharge strips vanguard chrome of regen."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sub2_curtains",
+          "src": "V2",
+          "ts": 1510.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "violet-and-amber mist drifting past industrial strip curtains toward Studio NOX-9B core",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Al otro lado de las cortinas de plástico espera la terraza del reactor: Estudio NOX-9B.",
+                "en": "Past those plastic strip curtains lies the bioreactor terrace: Studio NOX-9B."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p32_a2_cantor_splash",
+      "layout": "splash_full",
+      "page_num": 32,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // ESTUDIO NOX-9B",
+        "en": "ACT II // STUDIO NOX-9B"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_solis_splash",
+          "src": "V2",
+          "ts": 1590.0,
+          "crop": [
+            0.36,
+            0.06,
+            0.68,
+            0.76
+          ],
+          "prompt_b": "dramatic cyberpunk villainess in black-and-crimson tailored suit standing among silent white mannequins inside neon laboratory",
+          "preset": "cover_heroic",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.72,
+              "font_px": 13,
+              "text": {
+                "es": "ESTUDIO NOX-9B — DRA. HELENA SOLÍS («LA CANTORA»).",
+                "en": "STUDIO NOX-9B — DR. HELENA SOLÍS ('THE CANTOR')."
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.8
+              ],
+              "max_w": 0.88,
+              "font_px": 13,
+              "text": {
+                "es": "Entre maniquíes mudos, servidores rojos y camillas de ensayo aguarda la arquitecta del Coro Pálido.",
+                "en": "Flanked by silent white mannequins and glowing crimson consoles stands The Pale Chorus's architect."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p33_a2_solis_debate",
+      "layout": "dialogue_5_mid_wide",
+      "page_num": 33,
+      "running_head": {
+        "es": "ACTO II // LA CANTORA Y EL SEGUNDO SUERO",
+        "en": "ACT II // THE CANTOR & SECOND SERUM"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_solis_greet",
+          "src": "V2",
+          "ts": 1550.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.7,
+            0.7
+          ],
+          "prompt_b": "composed antagonist leader in crimson lapels facing intruder calmly inside studio lab",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SOLÍS",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Así que eres el sabueso de Misty Olszewski. Esperaba limpieza de BioTechnica o pánico de Valdés, no sentimentalismos.",
+                "en": "So you're Misty's hound. Expected Biotechnica clean-up or Valdés panicking—not someone chasing sentimental rescues."
+              },
+              "tail": [
+                0.44,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.46,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a2_solis_mateo",
+          "src": "V2",
+          "ts": 1580.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.68,
+            0.7
+          ],
+          "prompt_b": "hero challenging poised corporate cult director across glowing medical mats",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.05,
+                0.64
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Valdés creó NOX-9 para curar pulmones. Tú lo convertiste en secta y ejecutaste a Mateo al marcharse.",
+                "en": "Valdés built NOX-9 to heal lungs. You twisted it into a cult and executed Mateo when he tried to walk."
+              }
+            }
+          ],
+          "anchor": [
+            0.46,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a2_solis_defense",
+          "src": "V2",
+          "ts": 1590.0,
+          "crop": [
+            0.28,
+            0.08,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "wide fluorescent sanctuary terrace framing Helena Solis defending her cult amidst white mannequins",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SOLÍS",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "BioTechnica dejó asfixiarse a los obreros de Watson sin cromo. Yo les di regeneración y pertenencia; Mateo rompió el juramento.",
+                "en": "Biotechnica left Watson workers choking because they lacked chrome. I gave them belonging and regeneration; Mateo broke oath."
+              },
+              "tail": [
+                0.46,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.54,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a2_solis_choice",
+          "src": "V2",
+          "ts": 1600.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.68,
+            0.7
+          ],
+          "prompt_b": "tense standoff over NOX-9B purifier core terminal inside crimson chamber",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Se acabó comerciar con venas ajenas. Me llevo NOX-9B vivo para Valdés y saco a Lucía.",
+                "en": "Done trading in other people's veins. I'm taking purified NOX-9B alive to Valdés and walking Lucía out."
+              }
+            }
+          ],
+          "anchor": [
+            0.46,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a2_solis_order",
+          "src": "V2",
+          "ts": 1610.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.68,
+            0.7
+          ],
+          "prompt_b": "furious armored leader raising gloved hand ordering honor guards to seal chamber",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SOLÍS",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¡Entonces arde bajo el Coro Pálido! ¡Sellen la terraza y manténganlo lejos del núcleo!",
+                "en": "Then burn beneath the Pale Chorus! Lock the reactor terrace and keep them off that core!"
+              },
+              "tail": [
+                0.46,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.46,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p34_a2_nox9b_showdown",
+      "layout": "action_diagonal_4",
+      "page_num": 34,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // DUELO POR EL NÚCLEO NOX-9B",
+        "en": "ACT II // STUDIO NOX-9B SHOWDOWN"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_boss_rush",
+          "src": "V2",
+          "ts": 1620.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "honor blades and reinforcement stalkers lunging across red chamber floor",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.12,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": -7,
+              "text": {
+                "es": "¡BRECHA!",
+                "en": "BREACH!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_boss_fire",
+          "src": "V2",
+          "ts": 1640.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "furious automatic gunfire sweeping laboratory consoles under flickering crimson glass",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SOLÍS",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¡Fase Dos en la puerta! ¡No dejaré que nos devuelvan a las sombras!",
+                "en": "Phase Two at the doorway! Nobody drags us back into Watson's gutter!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_boss_uv_tripod",
+          "src": "V2",
+          "ts": 1650.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "smashed tripod ultraviolet floodlight igniting blinding phototoxic arc behind console",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.5,
+                0.14
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": 6,
+              "text": {
+                "es": "¡ZZZT-ARCO!",
+                "en": "ZZZT-ARC!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Trípode UV destrozado: el arco violeta fríe el visor de La Cantora.",
+                "en": "Tripod UV overloaded—phototoxic glare shorts The Cantor's visor."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0729,
+              0.0163,
+              1.0,
+              0.2099
+            ]
+          ]
+        },
+        {
+          "frame_id": "a2_boss_overload",
+          "src": "V2",
+          "ts": 1670.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "violet flash exploding across Studio NOX-9B as Solis's barrier collapses",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.16,
+                0.18
+              ],
+              "max_w": 0.45,
+              "font_px": 26,
+              "rot": -6,
+              "text": {
+                "es": "¡KRAKOOM!",
+                "en": "KRAKOOM!"
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.2502,
+              0.0,
+              0.8835,
+              0.1995
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p35_a2_ending_a",
+      "layout": "grid_4_classic",
+      "page_num": 35,
+      "running_head": {
+        "es": "FINAL A // EL SEGUNDO SUERO",
+        "en": "ENDING A // THE SECOND SERUM"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_solis_down",
+          "src": "V2",
+          "ts": 1680.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "graffitied Studio NOX-9B wall smoke clearing after battle beside crimson reactor core",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Helena Solís cae junto al terminal del reactor.",
+                "en": "The Cantor collapses beside the NOX-9B core terminal."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0001,
+              1.0,
+              0.2099
+            ]
+          ]
+        },
+        {
+          "frame_id": "a2_final_sweeps",
+          "src": "V2",
+          "ts": 1690.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "scarlet laboratory corridor silenced beneath pulsing security strips",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Sin refuerzos. La cámara central queda abierta.",
+                "en": "Escort neutralised. Reactor core unlocked."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_core_extract",
+          "src": "V2",
+          "ts": 1700.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "protagonist moving across crimson floor toward gleaming NOX-9B bioreactor core",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "ELECCIÓN FINAL A — EL SEGUNDO SUERO: Fórmula NOX-9B depurada extraída intacta para Valdés y Vik.",
+                "en": "FINAL CHOICE A — THE SECOND SERUM: Purified NOX-9B extracted intact for Dr. Valdés & Viktor."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0001,
+              1.0,
+              0.2099
+            ]
+          ]
+        },
+        {
+          "frame_id": "a2_sub_exit",
+          "src": "V2",
+          "ts": 1710.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "recovered cryogenic formula cartridge carried past fallen mannequins toward bunker stairwell",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Lucía podrá volver a caminar bajo el sol.",
+                "en": "Lucía gets her shot at walking under sunlight again."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0001,
+              1.0,
+              0.2099
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p36_a2_extraction_home",
+      "layout": "rapid_6_grid",
+      "page_num": 36,
+      "running_head": {
+        "es": "RETORNO // HACIA LITTLE CHINA",
+        "en": "EXTRACTION // BACK TO LITTLE CHINA"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_lucia_safe",
+          "src": "V2",
+          "ts": 1730.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "Lucia Reyes exhaling safely outside desert geothermal bunker in cool night air",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Se acabó, Lucía. Tengo la fórmula NOX-9B intacta. Volvemos a Little China.",
+                "en": "It's over, Lucía. Got purified NOX-9B intact—we're taking you home to Watson."
+              }
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a2_badlands_leave",
+          "src": "V2",
+          "ts": 1750.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "dark industrial geothermal outpost fading behind desert perimeter fence",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "El culto del búnker queda enterrado en ceniza.",
+                "en": "The desert sanctuary burns out behind them."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_highway_dawn",
+          "src": "V2",
+          "ts": 1760.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "desert highway lights gleaming ahead toward Night City skyline before dawn",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "De regreso a Watson bajo la lluvia tibia.",
+                "en": "Riding back into Watson beneath clean rain."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_little_china_rain",
+          "src": "V2",
+          "ts": 1810.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.74
+          ],
+          "prompt_b": "quiet misty street corner outside Esoterica neon sign under pale dawn glow",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Ya no esperan furgones negros sin matrícula.",
+                "en": "No black vans wait outside Esoterica anymore."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_rooftop_altar_final",
+          "src": "V2",
+          "ts": 1820.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.72
+          ],
+          "prompt_b": "candlelit Tarot table glowing softly between two pillar candles above Watson rooftops",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "La Luna sigue sobre el paño, pero ya no es un grito de auxilio.",
+                "en": "The Moon still rests between candles—no longer an SOS."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_duo_greeting",
+          "src": "V2",
+          "ts": 1845.0,
+          "crop": [
+            0.22,
+            0.08,
+            0.7,
+            0.74
+          ],
+          "prompt_b": "Lucia Reyes and Misty Olszewski smiling side by side behind Esoterica Tarot table",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "LUCÍA",
+              "pos": [
+                0.05,
+                0.64
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "No sé cómo darte las gracias, V... oír la lluvia sin temer el alba parecía imposible.",
+                "en": "Don't know how to thank you, V—hearing rain without dreading dawn felt impossible until today."
+              },
+              "tail": [
+                0.32,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.48,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p37_epilogue_splash",
+      "layout": "splash_full",
+      "page_num": 37,
+      "dark_paper": true,
+      "running_head": {
+        "es": "EPÍLOGO // ALBA CARMESÍ",
+        "en": "EPILOGUE // CRIMSON DAWN"
+      },
+      "panels": [
+        {
+          "frame_id": "epi_reunion_splash",
+          "src": "V2",
+          "ts": 1865.0,
+          "crop": [
+            0.44,
+            0.08,
+            0.74,
+            0.76
+          ],
+          "prompt_b": "iconic cyberpunk graphic novel finale showing Misty Olszewski smiling warmly beside candlelit Tarot altar beneath golden mural",
+          "preset": "cover_heroic",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MISTY",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.82,
+              "font_px": 12,
+              "text": {
+                "es": "Vik y Valdés ya revisan tu fórmula NOX-9B. Toma «Alba Carmesí» y 4.000 €$: mañana abrimos la verja y Mateo no murió en vano.",
+                "en": "Vik & Valdés are already reviewing NOX-9B. Take 'Crimson Dawn' & 4,000 €—tomorrow Esoterica opens again, and Mateo won't be forgotten."
+              },
+              "tail": [
+                0.52,
+                0.44
+              ]
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.8
+              ],
+              "max_w": 0.88,
+              "font_px": 13,
+              "text": {
+                "es": "EPÍLOGO — En Night City casi nadie pregunta por qué desaparece la gente entre turnos. Esta noche, un escaparate de Little China cumplió su promesa.",
+                "en": "EPILOGUE — In Night City most people vanish between shifts and nobody asks why. Tonight, one storefront in Little China kept its promise."
+              }
+            }
+          ],
+          "anchor": [
+            0.52,
+            0.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p38_back_cover",
+      "layout": "back_cover",
+      "hide_page_num": true,
+      "chrome": {
+        "kind": "back_cover",
+        "title": {
+          "es": "NINGÚN CORO CALLARÁ ESTA NOCHE",
+          "en": "THE MOON IS NO LONGER AN SOS"
+        },
+        "blurb": {
+          "es": "Año 2077. Seis cirios húmedos y una carta del Tarot manchada con porfirinas reactivas en el callejón de Esoterica desatan una cacería nocturna desde los campos petrolíferos de Northside hasta el búnker geotérmico de las Badlands.\n\nVelo Carmesí retrata el rescate de Lucía Reyes, la caída de La Cantora en Estudio NOX-9B y las armas icónicas «Colmillo Pálido», «Velo Silencioso» y «Alba Carmesí».",
+          "en": "Year 2077. Six wet votive candles and a porphyrin-stained Tarot card outside Esoterica spark a nocturnal manhunt from Northside's oilfields and Kabuki Canal to a sealed Badlands geothermal bunker.\n\nCrimson Veil chronicles Lucía Reyes's rescue, The Cantor's stand in Studio NOX-9B, and the three iconic weapons Pale Fang, Silent Veil, and Crimson Dawn."
+        },
+        "credits": {
+          "es": "NÚMERO #03 DE LA COLECCIÓN «ARCHIVOS DE NIGHT CITY» • MOD «VELO CARMESÍ» v0.9.1 (CYBERPUNK 2077 BASE GAME 2.x)\nArte cómic Nivel B: SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA (local RTX 5070 Ti)\nMaquetación bilingüe ES/EN y vectorización: Comic Engine • Open Modding Policy",
+          "en": "ISSUE #03 IN THE 'NIGHT CITY ARCHIVES' COLLECTION • 'CRIMSON VEIL' MOD v0.9.1 (CYBERPUNK 2077 BASE GAME 2.x)\nLevel B comic ink art: SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA (local RTX 5070 Ti)\nBilingual ES/EN lettering & layout: Comic Engine • Open Modding Policy"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "back_watson_night",
+          "src": "V2",
+          "ts": 1880.0,
+          "crop": [
+            0.16,
+            0.08,
+            0.78,
+            0.76
+          ],
+          "prompt_b": "dark moody neon Watson night stairs glowing teal and crimson rain after clean storm",
+          "preset": "night_ink",
+          "balloons": []
+        }
+      ]
+    }
+  ]
+}

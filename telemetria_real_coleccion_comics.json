@@ -1,0 +1,99 @@
+{
+  "collection": "ARCHIVOS DE NIGHT CITY · 2077",
+  "total_issues": 3,
+  "total_unique_pages": 114,
+  "total_bilingual_pages": 228,
+  "total_inked_panels": 429,
+  "issues": [
+    {
+      "issue": "01",
+      "slug": "project_icarus",
+      "title": "Proyecto Ícaro / Project Icarus",
+      "mod_version": "1.0.0",
+      "pages": 38,
+      "panels": 140,
+      "unique_layouts": 14,
+      "consecutive_layout_repeats": 0,
+      "hud_inpainted_panels": 0,
+      "raw_4k_frames": 140,
+      "level_b_panels": 140,
+      "outputs_mb": {
+        "Project_Icarus_Full_Comic_EN.pdf": 40.37,
+        "Proyecto_Icaro_Comic_Completo_ES.pdf": 40.45,
+        "Project_Icarus_Full_Comic_EN.cbz": 119.49,
+        "Proyecto_Icaro_Comic_Completo_ES.cbz": 119.08
+      },
+      "audit_passed": true
+    },
+    {
+      "issue": "02",
+      "slug": "dead_channel",
+      "title": "Canal Muerto / Dead Channel",
+      "mod_version": "2.1.2",
+      "pages": 38,
+      "panels": 144,
+      "unique_layouts": 14,
+      "consecutive_layout_repeats": 0,
+      "hud_inpainted_panels": 10,
+      "raw_4k_frames": 144,
+      "level_b_panels": 144,
+      "outputs_mb": {
+        "Canal_Muerto_Comic_Completo_ES.pdf": 38.15,
+        "Dead_Channel_Full_Comic_EN.pdf": 38.07,
+        "Canal_Muerto_Comic_Completo_ES.cbz": 112.72,
+        "Dead_Channel_Full_Comic_EN.cbz": 113.07
+      },
+      "audit_passed": true
+    },
+    {
+      "issue": "03",
+      "slug": "crimson_veil",
+      "title": "Velo Carmesí / Crimson Veil",
+      "mod_version": "0.9.1",
+      "pages": 38,
+      "panels": 145,
+      "unique_layouts": 14,
+      "consecutive_layout_repeats": 0,
+      "hud_inpainted_panels": 13,
+      "raw_4k_frames": 145,
+      "level_b_panels": 145,
+      "outputs_mb": {
+        "Crimson_Veil_Full_Comic_EN.pdf": 39.89,
+        "Velo_Carmesi_Comic_Completo_ES.pdf": 39.95,
+        "Crimson_Veil_Full_Comic_EN.cbz": 119.37,
+        "Velo_Carmesi_Comic_Completo_ES.cbz": 119.38
+      },
+      "audit_passed": true
+    }
+  ],
+  "hud_projection_demo": {
+    "raw_4k_box": [
+      0.31,
+      0.16,
+      0.7,
+      0.28
+    ],
+    "projected_panel_box": [
+      0.0,
+      0.059,
+      1.0,
+      0.2354
+    ]
+  },
+  "opencv_stage_demo": {
+    "sample_frame": "a4_ice_gate1.png",
+    "raw_resolution": [
+      3840,
+      2160
+    ],
+    "sdxl_tensor_target": [
+      1152,
+      768
+    ],
+    "canny_thresholds": [
+      75,
+      190
+    ],
+    "canny_edge_density_pct": 0.85
+  }
+}

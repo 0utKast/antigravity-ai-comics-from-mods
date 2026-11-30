@@ -1,0 +1,80 @@
+GUION NARRATIVO: DE MOD DE VIDEOJUEGO A NOVELA GRÁFICA 4K CON IA LOCAL
+Proyecto: DesarrolloCursos — Colección «Archivos de Night City · 2077» (#01, #02 y #03)
+Orquestación: Antigravity Orchestrator (Gemini 4 Neon High) + GPU Local RTX 5070 Ti
+Duración estimada: ~17 minutos (8 bloques cronometrados, 28 párrafos narrativos)
+
+================================================================================
+
+[00:00:00] — BLOQUE 1: DEL CONCEPTO AL CÓMIC EN TU PROPIO ESTUDIO
+[En pantalla: Diapositiva NotebookLM introductoria mezclada con lámina 4K "01_coleccion_trilogia_portadas_4k.png" mostrando las portadas reales de Proyecto Ícaro #01, Canal Muerto #02 y Velo Carmesí #03.]
+
+«Déjalos con su ruido, los que estamos cambiando el mundo somos nosotros», le dijo Steve Jobs a Wozniak cuando estaban creando Apple. Pues lo mismo después del ruido de estas semanas: déjalos con sus cosas, los que estamos cambiando el mundo somos nosotros.
+
+Imagina terminar una aventura completa que tú mismo diseñaste para Cyberpunk 2077, jugarla de principio a fin y convertir esa misma partida grabada en una trilogía de novelas gráficas bilingües listas para publicar junto al propio mod. No hablamos de apilar capturas de pantalla con cuatro filtros rápidos, sino de álbumes entintados de treinta y ocho páginas por entrega, con catorce maquetaciones distintas, rotulación vectorial y doble salida en PDF y CBZ tanto en español como en inglés.
+
+Todo este flujo nace y se coordina dentro del orquestador de Antigravity impulsado por Gemini 4 Neon High. Aquí aplicamos una arquitectura en dos fases complementarias: un modelo planificador diseña la estructura completa, fija las reglas invariantes y evalúa riesgos de calidad, mientras un modelo ejecutor implementa el código, lanza compilaciones deterministas y verifica cada salida contra archivos reales en disco.
+
+Y para que el sistema no sufra amnesia al cambiar de sesión, el orquestador se apoya en nuestra memoria persistente local en cuatro capas, desde las reglas siempre activas hasta diarios técnicos versionados con Git e indexados en SQLite mediante nuestro servidor MCP. Así, cada hallazgo empírico descubierto creando el juego base alimenta directamente la fase editorial posterior.
+
+[00:02:15] — BLOQUE 2: EL ORIGEN — CREAR, SONORIZAR Y PUBLICAR EL MOD EN REDENGINE 4
+[En pantalla: Diapositiva NotebookLM del ciclo completo del mod + lámina 4K "05_doble_pagina_icaro_4k.png" (Dossier y vuelo antigravedad) y "07_doble_pagina_velo_carmesi_4k.png" (Estudio NOX-9B y epílogo).]
+
+Antes de dibujar una sola viñeta existe una obra interactiva sólida funcionando dentro de REDengine 4. Durante el desarrollo de Proyecto Ícaro, Canal Muerto y Velo Carmesí, el orquestador genera misiones abiertas mediante scripts de juego, ventanas de control, definiciones de armas icónicas y compilación binaria de archivos empaquetados con WolvenKit.
+
+La narrativa cobra vida sonora gracias a un reparto de voces originales diseñadas con ElevenLabs en español e inglés, integradas en el motor con Audioware y acompañadas de curvas de sincronización labial a treinta fotogramas por segundo. Cuando cada mod supera todas las validaciones y pruebas reales en partida viva, empaquetamos bajo política de permisos abiertos y automatizamos la publicación en Nexus Mods mediante su API oficial.
+
+Justo después llega el puente entre el videojuego y el papel digital: jugamos la historia completa capturando vídeo maestro en resolución 4K UHD de 3840 por 2160 con Bandicam. Ese vídeo maestro ya contiene la iluminación nocturna, la lluvia, los diálogos reales y el ritmo exacto de cada escena, listo para transformarse en materia prima editorial.
+
+[00:04:45] — BLOQUE 3: POR QUÉ DESCARTAMOS EL NIVEL A Y ELEGIMOS EL NIVEL B
+[En pantalla: Diapositiva NotebookLM comparativa + láminas 4K de conversión paso a paso "02_conversion_antes_despues_icaro_4k.png" y "04_conversion_antes_despues_velo_carmesi_4k.png".]
+
+Al abordar las primeras pruebas piloto comprobamos muy pronto que el llamado Nivel A, basado únicamente en filtros clásicos de OpenCV con suavizado bilateral, cuantización cromática y detección de bordes Canny, no cumplía nuestro estándar visual. El ojo humano sigue reconociendo de inmediato un fotograma de videojuego maquillado con filtro.
+
+Frente a eso diseñamos el pipeline Nivel B ejecutado íntegramente en local sobre nuestra GPU RTX 5070 Ti con PyTorch y Diffusers. Tal como desarrollan Omar Sanseviero, Pedro Cuenca, Apolinário Passos y Jonathan Whitaker en Hands-On Generative AI with Transformers and Diffusion Models, y Andrew Zhu en Using Stable Diffusion with Python, la clave de la fidelidad está en combinar difusión Image-to-Image de intensidad moderada con acondicionamiento estructural por bordes.
+
+En nuestro flujo, Stable Diffusion XL junto a ControlNet Canny y un adaptador LoRA especializado en novela gráfica transforma las texturas fotorrealistas en tinta negra firme, sombreado de imprenta y volumen de cómic. Al regular la fuerza entre cero punto tres seis y cero punto cuatro ocho y la escala de control entre cero punto siete cero y cero punto siete ocho, logramos una estética radicalmente ilustrada sin que el modelo invente arquitecturas ni deforme los rostros de Misty Olszewski, Lucía Reyes o Helena Solís.
+
+[00:07:35] — BLOQUE 4: INGENIERÍA DE EXTRACCIÓN 4K Y LIMPIEZA ANTI-HUD CON TELEA
+[En pantalla: Lámina 4K "03_conversion_antes_despues_canal_muerto_4k.png" + visualizador HTML "visualizador_pipeline_comic_nivel_b.html" con Code Spotlight en la Fase 2 y Fase 3.]
+
+Convertir una grabación real en viñetas limpias exige resolver antes un obstáculo crítico: la interfaz del propio juego. Minimapas, contadores de munición, avisos flotantes de objetivos y letreros interactivos arruinan cualquier historieta si el detector Canny los convierte en trazos de tinta negra.
+
+Primero nuestro extractor invoca FFmpeg por marcas de tiempo exactas para guardar en PNG cada escena en 4K nativo sin pérdidas de recompresión, admitiendo tanto una grabación única como múltiples vídeos fuente cuando un mod divide su prólogo y sus actos en capturas distintas.
+
+Después aplicamos una técnica de visión por computador descrita por Joseph Howse y Joe Minichino en Learning OpenCV 4 Computer Vision with Python 3: enmascaramiento y relleno por algoritmo Telea antes de extraer los bordes. Y aquí descubrimos un matiz geométrico decisivo en el estudio: cuando cada viñeta recorta el fotograma 4K y lo adapta a la relación de aspecto de su hueco final usando un punto de anclaje superior, cualquier caja rectangular del HUD anotada sobre el vídeo original quedaría desplazada si no se transforma matemáticamente.
+
+Por eso nuestro generador de guion proyecta de forma afín cada coordenada original sobre la ventana efectiva recortada del panel destino. Así borramos con precisión quirúrgica los carteles flotantes de misión, los menús y las barras de jefe justo antes de calcular Canny, permitiendo además recortar con exactitud milimétrica interfaces tácticas del juego como el monitor SimStim o el códice del Tarot.
+
+[00:10:25] — BLOQUE 5: DENTRO DEL MOTOR NIVEL B — PRESETS, ESCALA 2.5X Y CACHÉ SELECTIVA
+[En pantalla: Visualizador HTML "visualizador_pipeline_comic_nivel_b.html" con Code Spotlight activo en Fase 4 y simulación en curso.]
+
+Observa ahora dentro de nuestro visualizador interactivo cómo procesa la GPU cada panel individual. Cada entrada del guion elige un estilo curado de renderizado según la atmósfera dramática de la escena: tinta nocturna bajo lluvia, retrato limpio para diálogos en primer plano, alto contraste rojo para entornos de ciberespacio, vista aérea amplia o portada heroica a sangre.
+
+En lugar de trabajar a baja resolución y ampliar al final con pérdida de nitidez, calculamos la densidad óptima de Stable Diffusion XL y renderizamos cada panel directamente a dos punto cinco veces el tamaño de la página de maquetación, aplicando al cierre una sutil trama de semitono de imprenta únicamente sobre las zonas en sombra y guardando en JPEG a calidad noventa y tres.
+
+Igual de importante para la productividad es el diseño de caché incremental: cada viñeta renderizada queda almacenada con su clave única de página y posición. Si más adelante ajustamos un encuadre o movemos una caja de borrado tras revisar las pruebas, basta eliminar únicamente los pocos archivos afectados y el motor GPU regenera solo esas viñetas en segundos, dejando intacto el noventa por ciento restante del álbum.
+
+[00:12:35] — BLOQUE 6: CATORCE MAQUETACIONES ÚNICAS Y DOBLE COMPILACIÓN BILINGÜE ES/EN
+[En pantalla: Láminas 4K "09_mosaico_14_maquetaciones_4k.png" y "08_comparativa_bilingue_es_en_4k.png" + Visualizador HTML Fase 5.]
+
+De nada sirve tener ciento cuarenta viñetas brillantes si todas las páginas repiten cuatro cuadrados idénticos. Por eso diseñamos catorce maquetaciones vectoriales distintas y programamos en el validador una regla dura que prohíbe repetir la misma distribución en dos páginas consecutivas. Portadas a sangre, expedientes de personajes, aperturas de capítulo, tiras panorámicas de tres paneles, diagonales dinámicas de acción, páginas asimétricas, composiciones de cinco viñetas, cuadrículas rápidas de seis cortes y páginas dobles completas mantienen vivo el ritmo cinematográfico de principio a fin.
+
+Aquí aplicamos también una decisión arquitectónica fundamental inspirada en los patrones de diseño de Valliappa Lakshmanan y Hannes Hapke: desacoplar la generación gráfica de la capa narrativa. Todas las burbujas de diálogo, colas geométricas en SVG, cartelas rectangulares, insignias de color por personaje y onomatopeyas inclinadas se superponen en HTML y CSS sobre el mismo arte entintado.
+
+Cuando Chromium sin cabeza imprime el archivo PDF vectorial y PyMuPDF empaqueta las páginas renderizadas dentro del archivo CBZ multipágina, obtenemos en segundos tanto la edición en español como la edición en inglés a partir de un solo pase en GPU, reduciendo a la mitad el tiempo de cómputo y garantizando idéntica fidelidad artística en ambos idiomas.
+
+[00:14:55] — BLOQUE 7: AUDITORÍA QA EN HOJAS DE CONTACTO Y TELEMETRÍA DE LA TRILOGÍA
+[En pantalla: Láminas 4K "10_auditoria_qa_hoja_contacto_4k.png" y "06_doble_pagina_canal_muerto_4k.png" + tabla resumen NotebookLM.]
+
+Ningún número de la colección se da por terminado sin superar la auditoría visual en hojas de contacto. Al finalizar cada compilación, nuestro motor genera cuatro mosaicos de control por idioma reuniendo diez páginas por lámina. Al abrir esas hojas inspeccionamos cada página entera a golpe de vista: comprobamos que ningún bocadillo tape los ojos de un protagonista, que ningún menú del juego se cuele por un borde y que los splashes centren al personaje clave de la escena.
+
+Este ciclo de diseño, ejecución y revisión humana refleja las mejores prácticas recogidas por Chip Huyen en AI Engineering y por Michael Albada: automatizar el trabajo pesado con herramientas deterministas y reservar la inspección final de alto criterio para decisiones editoriales concretas.
+
+Los números verificados de nuestra colección Archivos de Night City hablan por sí solos tras el lanzamiento de los tres tomos: treinta y ocho páginas únicas por cada mod, sumando ciento catorce páginas únicas y doscientas veintiocho páginas bilingües entre los seis volúmenes de la trilogía. El Número Uno, Proyecto Ícaro, reúne ciento cuarenta viñetas; el Número Dos, Canal Muerto, sube a ciento cuarenta y cuatro; y el Número Tres, Velo Carmesí, alcanza ciento cuarenta y cinco viñetas a partir de dos grabaciones 4K simultáneas. En total, cuatrocientas veintinueve ilustraciones entintadas listas para descargar en PDF y CBZ junto a cada mod.
+
+[00:16:45] — BLOQUE 8: CIERRE — UN FLUJO REPRODUCIBLE MÁS ALLÁ DE NIGHT CITY
+[En pantalla: Visualizador HTML completo + lámina "01_coleccion_trilogia_portadas_4k.png" con los enlaces al repositorio y paquetes listos.]
+
+Lo más valioso de esta metodología es que trasciende por completo un título concreto. Separar el orquestador en dos fases con memoria persistente, limpiar la interfaz de pantalla mediante proyección afín y Telea, anclar la difusión con mapas de bordes y LoRA especializado, y rotular ambos idiomas en capa vectorial sobre catorce maquetaciones no repetidas funciona exactamente igual con mods de cualquier otro motor o con manuales interactivos de software.
+
+Tienes disponibles en la carpeta del curso el tutorial completo en Markdown y PDF, el laboratorio determinista para auditar métricas y probar la limpieza OpenCV sobre fotogramas reales, el visualizador interactivo para estudiar el código paso a paso y el texto íntegro preparado para generar variantes visuales. Todo el ciclo completo, desde el primer script del mod hasta el último archivo CBZ de tu novela gráfica, queda así documentado y listo para aplicarse en tus próximos proyectos.

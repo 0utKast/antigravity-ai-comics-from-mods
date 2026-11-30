@@ -1,0 +1,5296 @@
+{
+  "title_es": "Canal Muerto — La Cinta de 1984 (#02)",
+  "title_en": "Dead Channel — The 1984 Tape (#02)",
+  "pages": [
+    {
+      "id": "p01_cover",
+      "layout": "cover_full_bleed",
+      "hide_page_num": true,
+      "chrome": {
+        "kind": "front_cover",
+        "issue": {
+          "es": "NÚMERO #02 • NOVELA GRÁFICA",
+          "en": "ISSUE #02 • GRAPHIC NOVEL"
+        },
+        "series": {
+          "es": "ARCHIVOS DE NIGHT CITY • 2077",
+          "en": "NIGHT CITY ARCHIVES • 2077"
+        },
+        "title": {
+          "es": "CANAL MUERTO",
+          "en": "DEAD CHANNEL"
+        },
+        "subtitle": {
+          "es": "LA CINTA DE 1984",
+          "en": "THE 1984 TAPE"
+        },
+        "tagline": {
+          "es": "El cielo sobre el puerto tenía el color de un televisor sintonizado en un canal muerto.",
+          "en": "The sky above the port was the color of a television tuned to a dead channel."
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "cov_greydock_payphone",
+          "ts": 170.0,
+          "crop": [
+            0.24,
+            0.06,
+            0.78,
+            0.84
+          ],
+          "prompt_b": "noir cyberpunk glowing amber copper telephone booth in heavy green acid rain wet concrete dock alley",
+          "preset": "cover_heroic",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.45
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0895,
+              1.0,
+              0.2178
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02_dossier",
+      "layout": "dossier_cast",
+      "page_num": 2,
+      "running_head": {
+        "es": "EXPEDIENTE CONFIDENCIAL // 1984–2077",
+        "en": "CLASSIFIED DOSSIER // 1984–2077"
+      },
+      "chrome": {
+        "kind": "dossier_header",
+        "heading": {
+          "es": "DRAMATIS PERSONAE",
+          "en": "DRAMATIS PERSONAE"
+        },
+        "subheading": {
+          "es": "Sin red inalámbrica. Solo cobre viejo, cinta analógica y cuatro horas amputadas.",
+          "en": "Zero wireless carrier. Only old copper, magnetic tape, and four erased hours."
+        },
+        "card_labels": [
+          {
+            "name": "REIKO «SABLE» SATO",
+            "role": {
+              "es": "Escolta táctico • Ópticas selladas al hueso",
+              "en": "Tactical escort • Bone-sealed optics"
+            }
+          },
+          {
+            "name": "CORONEL MERCER",
+            "role": {
+              "es": "División Ginebra • Mecenas de ojos rotos",
+              "en": "Geneva Division • Hollowed patron"
+            }
+          },
+          {
+            "name": "TERCERA ELENA VANE-KURODA",
+            "role": {
+              "es": "Heredera de Mnemos • Villa Marfil (Órbita)",
+              "en": "Mnemos heiress • Ivory Villa (Orbit)"
+            }
+          },
+          {
+            "name": "CLARA",
+            "role": {
+              "es": "Mensajera de La Rejilla • Refugiada en 1984",
+              "en": "Grid courier • Hidden in 1984"
+            }
+          }
+        ]
+      },
+      "panels": [
+        {
+          "frame_id": "dc_sable_portrait",
+          "ts": 717.0,
+          "crop": [
+            0.34,
+            0.12,
+            0.68,
+            0.76
+          ],
+          "prompt_b": "cyberpunk woman mercenary wearing dark leather jacket and sealed black mirror visor sunglasses in neon diner booth",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "dc_mercer_portrait",
+          "ts": 1060.0,
+          "crop": [
+            0.32,
+            0.12,
+            0.68,
+            0.78
+          ],
+          "prompt_b": "hardened older military officer in tactical coat standing inside dark concrete bunker chamber",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "dc_elena_portrait",
+          "ts": 1900.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.66,
+            0.78
+          ],
+          "prompt_b": "aristocratic cyberpunk woman standing in emerald-lit luxury orbital penthouse overlooking rain wall",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "dc_clara_portrait",
+          "ts": 2370.0,
+          "crop": [
+            0.36,
+            0.12,
+            0.66,
+            0.78
+          ],
+          "prompt_b": "young cyberpunk woman standing calm in misty grey coastal fog near warm amber beacon light",
+          "preset": "dialogue_clean",
+          "balloons": [],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "dc_dossier_teaser",
+          "ts": 100.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.8
+          ],
+          "prompt_b": "armored 1986 magnetic tape sarcophagus console glowing under rainy green graffiti overpass bridge",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.14
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "PRÓLOGO — KABUKI 2077: Bajo el puente descansa la cinta viva de Vance «Cero» Kovacs.",
+                "en": "PROLOGUE — KABUKI 2077: Beneath the bridge hums Vance 'Zero' Kovacs's living 1984 tape."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p03_prologue_kabuki",
+      "layout": "chapter_opener_3",
+      "page_num": 3,
+      "running_head": {
+        "es": "PRÓLOGO // SARCÓFAGO 1986-X",
+        "en": "PROLOGUE // 1986-X SARCOPHAGUS"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "PRÓLOGO",
+          "en": "PROLOGUE"
+        },
+        "title": {
+          "es": "EL VESTIGIO BAJO EL PUENTE",
+          "en": "RELIC UNDER THE OVERPASS"
+        },
+        "location": {
+          "es": "KABUKI, WATSON // NIGHT CITY 2077",
+          "en": "KABUKI, WATSON // NIGHT CITY 2077"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "kabuki_rain_01",
+          "ts": 50.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.8
+          ],
+          "prompt_b": "dark rainy concrete alley underpass in cyberpunk city glowing green and crimson neon",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.72
+              ],
+              "max_w": 0.8,
+              "font_px": 11,
+              "text": {
+                "es": "Año 2077. Bajo el hormigón húmedo de Kabuki sobrevive un vestigio anterior al DataKrash.",
+                "en": "Year 2077. Under Kabuki's wet concrete rests an impossibility older than the DataKrash."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "kabuki_console_02",
+          "ts": 80.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "heavy industrial military tape deck sarcophagus glowing amber on concrete wall with red painted emblem",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Cinta magnética pura. Cero antenas y cinco cajones cerrados bajo llave de cobre.",
+                "en": "Pure magnetic reel. Zero antennas, and five steel drawers sealed by copper."
+              },
+              "tail": [
+                0.48,
+                0.62
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "kabuki_crt_03",
+          "ts": 120.0,
+          "crop": [
+            0.06,
+            0.12,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "retro 1984 green phosphor monochrome CRT computer terminal displaying classified dossier text",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.74
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Expedientes 1984: Vance Kovacs, vaquero de consola expulsado de La Rejilla tras un apagón.",
+                "en": "1984 File: Vance Kovacs — elite console cowboy exiled from The Grid after a toxic blackout."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p04_p0_greydock",
+      "layout": "dialogue_5_top_wide",
+      "page_num": 4,
+      "dark_paper": true,
+      "running_head": {
+        "es": "FASE 0 // DÁRSENA GRIS, OCT. 1984",
+        "en": "PHASE 0 // GREY DOCK, OCT. 1984"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_wake_alley",
+          "ts": 150.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "claustrophobic rainy brutalist dock alley glowing cold cyan mist at night",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "PISTA CERO — OCTUBRE DE 1984: Despiertas dentro de la piel rota de Vance Kovacs. Red inalámbrica: SIN SEÑAL.",
+                "en": "TRACK ZERO — OCTOBER 1984: Waking inside Vance Kovacs's bruised skin. Wireless Net: NO CARRIER."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_booth_walk",
+          "ts": 170.0,
+          "crop": [
+            0.24,
+            0.08,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "glowing warm orange coin payphone booth shining through dark pouring rain in concrete corridor",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "El cielo tiene el color de un televisor en un canal muerto.",
+                "en": "Sky like a television tuned to a dead channel."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.1301,
+              0.0675,
+              0.9129,
+              0.2026
+            ]
+          ]
+        },
+        {
+          "frame_id": "p0_booth_approach",
+          "ts": 190.0,
+          "crop": [
+            0.24,
+            0.1,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "close up of illuminated glass coin phone booth pulsing amber against brutalist dock rain",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "whisper",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Una micotoxina me quemó la médula. Sin Clara, sin red y sin créditos.",
+                "en": "Mycotoxin fried my spine. No Clara, no Grid, not even pocket change."
+              },
+              "tail": [
+                0.48,
+                0.62
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_payphone_ring",
+          "ts": 210.0,
+          "crop": [
+            0.28,
+            0.14,
+            0.72,
+            0.62
+          ],
+          "prompt_b": "retro coin telephone handset glowing red sparks in misty alley darkness",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.12,
+                0.18
+              ],
+              "max_w": 0.45,
+              "font_px": 26,
+              "rot": -8,
+              "text": {
+                "es": "¡RRRIING!",
+                "en": "RRRIING!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_alley_silence",
+          "ts": 230.0,
+          "crop": [
+            0.22,
+            0.1,
+            0.74,
+            0.59
+          ],
+          "prompt_b": "dark rainy dock street corridor echoing footsteps near glowing payphone glass",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "¿Quién hace sonar cabinas de monedas bajo un apagón total?",
+                "en": "Who rings coin booths inside a total blackout?"
+              },
+              "tail": [
+                0.42,
+                0.45
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p05_p0_payphone",
+      "layout": "grid_4_classic",
+      "page_num": 5,
+      "dark_paper": true,
+      "running_head": {
+        "es": "FASE 0 // LÍNEA DE COBRE",
+        "en": "PHASE 0 // COPPER LANDLINE"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_rime_01",
+          "ts": 240.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.72,
+            0.62
+          ],
+          "prompt_b": "cyberpunk payphone handset booth drenched in dark crimson acid rain shadows",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.06
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Por fin descuelgas, Cero. Llámame Escarcha. No busques aire: conmuto líneas físicas de cobre.",
+                "en": "Pick up at last, Zero. Call me Rime. Don't scan the air—I switch bare copper trunks."
+              },
+              "tail": [
+                0.5,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_rime_02",
+          "ts": 260.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.72,
+            0.62
+          ],
+          "prompt_b": "close view of glowing retro coin telephone booth in pouring rain at midnight",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Tres clínicas dijeron que la toxina me expulsó de La Rejilla para siempre.",
+                "en": "Three clinics said the toxin locked me out of The Grid forever."
+              },
+              "tail": [
+                0.46,
+                0.48
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_rime_03",
+          "ts": 280.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.72,
+            0.62
+          ],
+          "prompt_b": "neon crimson rain streaks washing over amber payphone booth glass",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Mi cliente pagará al Dr. Koga para soldar puentes criogénicos de grafeno en tu médula...",
+                "en": "My patron will fund Dr. Koga to graft cryo-graphene bridges onto your spine..."
+              },
+              "tail": [
+                0.5,
+                0.54
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_rime_04",
+          "ts": 320.0,
+          "crop": [
+            0.24,
+            0.12,
+            0.72,
+            0.62
+          ],
+          "prompt_b": "moody payphone handset glowing in dark wet alley corridor",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "...si pruebas por cable en Ataúd 44 que tu corteza aguanta sin freírse.",
+                "en": "...if a hardwire run from Coffin 44 proves your cortex won't fry."
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p06_p0_coffin44",
+      "layout": "asymmetric_4_hero_left",
+      "page_num": 6,
+      "running_head": {
+        "es": "FASE 0 // ATAÚD 44",
+        "en": "PHASE 0 // COFFIN 44"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_coffin_corridor",
+          "ts": 350.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "narrow dark brutalist cyberpunk capsule hotel corridor with eerie green mist",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.72
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Catorce días de impago. Aire viciado a estaño viejo rumbo al cubículo 44.",
+                "en": "Fourteen days overdue. Stale solder air down the corridor to Coffin 44."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_coffin_crt",
+          "ts": 370.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "tiny cyberpunk capsule room with glowing green phosphor CRT computer monitor on metal desk",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "El aviso de embargo... y una nota térmica bajo el tubo.",
+                "en": "Eviction notice... and a thermal slip tucked under the CRT."
+              },
+              "tail": [
+                0.5,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_coffin_note",
+          "ts": 380.0,
+          "crop": [
+            0.26,
+            0.16,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "close up of green retro CRT screen and small physical data cartridge on dark table",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "«La señal de Clara no cayó a cero; alguien le cambió el canal hacia arriba.»",
+                "en": "'Clara's carrier never dropped to zero; someone shifted her channel upward.'"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_coffin_jack",
+          "ts": 400.0,
+          "crop": [
+            0.2,
+            0.14,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "hand holding diagnostic Kuang-0 ROM cartridge beside hardwired wall jack in green gloom",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Cartucho Kuang-0 dentro. Veamos si mi cabeza aguanta otra vez el pulso de La Rejilla.",
+                "en": "Kuang-0 ROM slotted. Time to see if my skull still holds The Grid's pulse."
+              },
+              "tail": [
+                0.42,
+                0.42
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p07_p0_test_grid",
+      "layout": "cinema_widescreen_3",
+      "page_num": 7,
+      "dark_paper": true,
+      "running_head": {
+        "es": "FASE 0 // LA REJILLA (-320 m)",
+        "en": "PHASE 0 // THE GRID (-320 m)"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_grid_entry",
+          "ts": 420.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "monochrome cyan geometric cyberspace catwalk floating inside pitch black digital abyss",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "SECTOR DE PRUEBA CERO (-320 m): Por primera vez en un año, Vance abandona el peso de la carne.",
+                "en": "TEST SECTOR ZERO (-320 m): For the first time in a year, Vance sheds the weight of flesh."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_grid_walk",
+          "ts": 440.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "glowing cyan geometric cyberspace walkway stretching toward tall crystalline data monolith",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.12
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Enlace cableado estable. Dispara el pulso en el Nodo de Hielo; tu futuro cirujano mide tu corteza.",
+                "en": "Hardwire link stable. Fire the calibration pulse at the ICE Node; your surgeon is watching."
+              },
+              "tail": [
+                0.52,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_grid_calib",
+          "ts": 460.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "bright red and cyan crystalline cyberspace data node pulsing at end of geometric bridge",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.56,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 26,
+              "rot": 6,
+              "text": {
+                "es": "¡ZZZAP!",
+                "en": "ZZZAP!"
+              }
+            },
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Lectura limpia al 100 %. El cliente acaba de aprobar el quirófano del doctor Koga.",
+                "en": "100% clean readout. Our patron just cleared Dr. Koga's cryo bay for tonight."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p08_p0_exit_kisaragi",
+      "layout": "dialogue_5_mid_wide",
+      "page_num": 8,
+      "running_head": {
+        "es": "CIERRE FASE 0 // PISTA 01",
+        "en": "PHASE 0 END // TRACK 01"
+      },
+      "panels": [
+        {
+          "frame_id": "p0_kabuki_end",
+          "ts": 100.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.74,
+            0.75
+          ],
+          "prompt_b": "armored magnetic tape sarcophagus glowing amber in rainy Watson underpass",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Cajón 01 desbloqueado: pistola icónica «Aguja de Kisaragi».",
+                "en": "Drawer 01 unlocked: Iconic pistol 'Kisaragi Needle'."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_v_kabuki",
+          "ts": 70.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "wet asphalt alley beside 1986-X magnetic reel terminal bathed in crimson shadow",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Alguien le prometió nervios nuevos a cambio de un golpe. Carguemos la Pista Uno.",
+                "en": "Someone offered him new nerves for one job. Load Track One."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_track1_rain",
+          "ts": 480.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "torrential cyberpunk rain falling in teal concrete courtyard toward glowing dock doorway",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.1
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "PISTA UNO — EL PACTO DE LOS NERVIOS: Regresas a Dársena Gris. El fideicomiso exige cerrar el trato cara a cara antes de la anestesia.",
+                "en": "TRACK ONE — THE NERVE PACT: Back in Grey Dock's downpour. The trust demands face-to-face terms before cutting."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_arch_west",
+          "ts": 500.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "glowing warm orange doorway under dark rainy concrete viaduct arch",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Cruza el arco oeste al bar El Faro Roto. Habla con Vasko en la barra.",
+                "en": "Cross the west arch into The Broken Beacon. Talk to Vasko at the bar."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "p0_beacon_ext",
+          "ts": 570.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "rainy neon bar storefront sign glowing cyan in gritty Night City side street",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.7
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "EL FARO ROTO — Territorio neutral del muelle.",
+                "en": "THE BROKEN BEACON — Dock's last neutral ground."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p09_a1_beacon_vasko",
+      "layout": "chapter_opener_3",
+      "page_num": 9,
+      "running_head": {
+        "es": "ACTO I // EL FARO ROTO",
+        "en": "ACT I // THE BROKEN BEACON"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "ACTO I",
+          "en": "ACT I"
+        },
+        "title": {
+          "es": "EL PACTO DE LOS NERVIOS",
+          "en": "THE NERVE PACT"
+        },
+        "location": {
+          "es": "BAR EL FARO ROTO // DÁRSENA GRIS",
+          "en": "THE BROKEN BEACON // GREY DOCK"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "a1_beacon_street",
+          "ts": 590.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "warm smoky cyberpunk dive bar interior counter glowing neon signs and liquor shelves",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.72
+              ],
+              "max_w": 0.8,
+              "font_px": 11,
+              "text": {
+                "es": "Humo de tabaco sintético y viejos tableros donde nadie graba conversaciones.",
+                "en": "Synthetic tobacco smoke and old timber where nobody bugs the tables."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_vasko_bar",
+          "ts": 600.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.82
+          ],
+          "prompt_b": "gruff veteran cyberpunk bartender standing behind counter lined with glowing bottles and TV screens",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VASKO",
+              "pos": [
+                0.06,
+                0.06
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Ojos quemados de consola y paso de exiliado... Escarcha me llamó por el fijo hace diez minutos.",
+                "en": "Burned console eyes and an exile's walk... Rime rang my landline ten minutes ago."
+              },
+              "tail": [
+                0.52,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_vasko_look",
+          "ts": 610.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.62
+          ],
+          "prompt_b": "weathered bartender leaning forward across bar counter in moody neon dive bar lighting",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VASKO",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Dicen en el muelle que esta noche entras en el quirófano del doctor Koga.",
+                "en": "Word on the dock says you hit Dr. Koga's cryo table tonight."
+              },
+              "tail": [
+                0.5,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p10_a1_vasko_talk",
+      "layout": "dialogue_5_bot_wide",
+      "page_num": 10,
+      "running_head": {
+        "es": "ACTO I // ADVERTENCIA DE VASKO",
+        "en": "ACT I // VASKO'S WARNING"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_vasko_q1",
+          "ts": 620.0,
+          "crop": [
+            0.34,
+            0.16,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "cyberpunk bartender speaking grimly beneath glowing dive bar TV screens",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.05,
+                0.06
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Hay tipos armados tapando el callejón trasero. ¿Matones del cliente?",
+                "en": "Armed thugs blocking the back alley. Your patron's muscle?"
+              },
+              "tail": [
+                0.46,
+                0.82
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_vasko_a1",
+          "ts": 630.0,
+          "crop": [
+            0.34,
+            0.16,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "veteran bartender shaking his head behind bar shelves under red neon light",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VASKO",
+              "pos": [
+                0.05,
+                0.58
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Goro y Mako, del mismo sindicato que te envenenó. Temen que recuerdes todo al despertar.",
+                "en": "Goro and Mako—same syndicate that poisoned you. Scared stiff you'll remember everything."
+              },
+              "tail": [
+                0.48,
+                0.38
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_vasko_q2",
+          "ts": 650.0,
+          "crop": [
+            0.34,
+            0.16,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "bartender pointing toward quiet corner booth inside smoky bar",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VASKO",
+              "pos": [
+                0.05,
+                0.06
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Esa mujer es Reiko «Sable» Sato: ópticas selladas al hueso. Nadie la hackea jamás.",
+                "en": "That woman's Reiko 'Sable' Sato—bone-sealed optics. Unhackable."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_vasko_a2",
+          "ts": 670.0,
+          "crop": [
+            0.34,
+            0.16,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "serious cyberpunk bartender talking low across dim mahogany counter",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "VASKO",
+              "pos": [
+                0.05,
+                0.58
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Koga es el único capaz de devolverte a La Rejilla... pero nadie paga eso gratis.",
+                "en": "Koga can rebuild your spine for The Grid... nobody pays that bill for charity."
+              },
+              "tail": [
+                0.48,
+                0.38
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a1_sable_wait",
+          "ts": 717.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.8
+          ],
+          "prompt_b": "wide dive bar booth where cool cyberpunk woman with dark visor glasses waits under red neon wall",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.05,
+                0.66
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Siéntate despacio y deja las manos a la vista, Kovacs.",
+                "en": "Sit down slow and keep your hands where I can see them, Kovacs."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p11_a1_sable_booth",
+      "layout": "asymmetric_4_hero_right",
+      "page_num": 11,
+      "running_head": {
+        "es": "ACTO I // CONTRATO CON SABLE",
+        "en": "ACT I // SABLE'S CONTRACT"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_sable_pitch",
+          "ts": 730.0,
+          "crop": [
+            0.3,
+            0.12,
+            0.7,
+            0.76
+          ],
+          "prompt_b": "woman mercenary with sealed dark shades leaning across red vinyl booth in moody bar",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "El Coronel Mercer paga ahora tu cirugía con Koga y borra tus deudas. A cambio haces un solo golpe cableado... y eres libre.",
+                "en": "Colonel Mercer pays Koga's cryo bill and wipes your tab today. One hardwired heist after recovery... and you walk free."
+              },
+              "tail": [
+                0.5,
+                0.46
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.32
+          ]
+        },
+        {
+          "frame_id": "a1_sable_clara_clue",
+          "ts": 760.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "close portrait of tactical female mercenary in dark jacket beneath vintage bar posters",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.6
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Tu abrigo lleva el albarán aéreo de mensajería privada de Clara.",
+                "en": "Your lapel carries Clara's private courier air-freight code."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_sable_reply",
+          "ts": 800.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "woman in sealed black shades glaring steadily over booth table",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "El blanco que asaltamos guarda los archivos de vuelo de aquella noche.",
+                "en": "The vault we hit also holds every classified flight log from that night."
+              },
+              "tail": [
+                0.5,
+                0.46
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_sable_key",
+          "ts": 830.0,
+          "crop": [
+            0.3,
+            0.12,
+            0.7,
+            0.78
+          ],
+          "prompt_b": "tactical operative sliding copper electrical key across wooden booth table under neon",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.06
+              ],
+              "max_w": 0.8,
+              "font_px": 11,
+              "text": {
+                "es": "Trato cerrado. Dame la llave del relé.",
+                "en": "Deal. Toss me that relay key."
+              },
+              "tail": [
+                0.3,
+                0.85
+              ]
+            },
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.08,
+                0.66
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Sobrecarga la caja de alta tensión a la derecha y fríe a Goro. Nos vemos en la clínica.",
+                "en": "Overload the high-voltage box on your right and fry Goro. See you below."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.35
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p12_a1_alley_ambush",
+      "layout": "action_diagonal_4",
+      "page_num": 12,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO I // EMBOSCADA EN EL PATIO",
+        "en": "ACT I // FREIGHT YARD AMBUSH"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_alley_goro",
+          "ts": 862.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "armed syndicate thugs blocking rainy dark industrial freight yard beneath glowing KOGA sign",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.6,
+              "font_px": 11,
+              "text": {
+                "es": "EMPALME 02 — PATIO DE MERCANCÍAS.",
+                "en": "SPLICE 02 — FREIGHT SERVICE YARD."
+              }
+            },
+            {
+              "type": "speech",
+              "speaker": "GORO",
+              "pos": [
+                0.34,
+                0.56
+              ],
+              "max_w": 0.58,
+              "font_px": 11,
+              "text": {
+                "es": "¡Quieto, rata de consola! ¡Rompedle las manos antes de que entre!",
+                "en": "Hold it, console rat! Break his hands before he touches that clinic!"
+              },
+              "tail": [
+                0.62,
+                0.42
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_alley_blast",
+          "ts": 874.5,
+          "crop": [
+            0.18,
+            0.08,
+            0.76,
+            0.8
+          ],
+          "prompt_b": "explosive electrical copper relay capacitor showering golden orange sparks in dark rainy alley",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.12,
+                0.14
+              ],
+              "max_w": 0.45,
+              "font_px": 26,
+              "rot": -10,
+              "text": {
+                "es": "¡KKKRAKKK!",
+                "en": "KKKRAKKK!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Puente de alta tensión sobrecargado: arco de cobre sobre el asfalto mojado.",
+                "en": "High-voltage capacitor blown—copper arc straight across wet asphalt."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_alley_clear",
+          "ts": 884.5,
+          "crop": [
+            0.18,
+            0.1,
+            0.76,
+            0.8
+          ],
+          "prompt_b": "rainy street exterior glowing blue KOGA neon letters above steel clinic entrance",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "SABLE",
+              "pos": [
+                0.08,
+                0.62
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Patio despejado, Kovacs. Buenos reflejos incluso antes de operarte.",
+                "en": "Yard clean, Kovacs. Sharp reflexes even before surgery."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_clinic_door",
+          "ts": 887.0,
+          "crop": [
+            0.22,
+            0.1,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "weathered blue steel cellar door glowing under flickering neon KOGA pharmacy sign",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.08,
+                0.1
+              ],
+              "max_w": 0.8,
+              "font_px": 11,
+              "text": {
+                "es": "Puerta norte hacia el sótano del doctor Koga. Hora de recuperar mis nervios.",
+                "en": "North cellar door to Dr. Koga's basement. Time to buy back my nerves."
+              },
+              "tail": [
+                0.46,
+                0.6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p13_a1_koga_descent",
+      "layout": "cinema_widescreen_3",
+      "page_num": 13,
+      "running_head": {
+        "es": "ACTO I // CLÍNICA DE KOGA",
+        "en": "ACT I // KOGA'S NERVE CLINIC"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_koga_hatch",
+          "ts": 892.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "cold underground concrete stairwell doorway glowing cyan sterilization lights",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "EMPALME 03 — SÓTANO CLÍNICO: Aquí no entran diagnósticos por red; solo bisturíes y nitrógeno líquido.",
+                "en": "SPLICE 03 — CLINICAL BASEMENT: Zero network diagnostics here—only scalpels and liquid nitrogen."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_koga_bay_wide",
+          "ts": 897.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "clandestine underground cyberpunk operating room lit by eerie cyan fluorescent lamps and surgical monitor",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "KOGA",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Sobre el acero, Kovacs. Vamos a soldar puentes de grafeno directamente sobre tu médula.",
+                "en": "Onto the steel, Kovacs. Time to weld graphene bridges straight onto your burned dorsal roots."
+              },
+              "tail": [
+                0.62,
+                0.46
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_koga_table",
+          "ts": 902.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "high tech cryogenic operating theater bed surrounded by glowing green diagnostic monitors and cables",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.1
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Hágalo limpio, doctor. Llevo un año atrapado escuchando estática en mi propia carne.",
+                "en": "Make it clean, Doc. Spent a year trapped inside this body listening to dead static."
+              },
+              "tail": [
+                0.42,
+                0.62
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p14_a1_koga_surgery",
+      "layout": "rapid_6_grid",
+      "page_num": 14,
+      "running_head": {
+        "es": "ACTO I // LAS 4 HORAS BORRADAS",
+        "en": "ACT I // FOUR ERASED HOURS"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_koga_prep",
+          "ts": 920.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "clandestine surgeon bending over illuminated operating rig in cold cyan clinical room",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "KOGA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Sin anestesia inalámbrica. Extirpo el tejido necrosado...",
+                "en": "Zero wireless sedation. Stripping dead tissue..."
+              },
+              "tail": [
+                0.5,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_koga_weld",
+          "ts": 940.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "surgical lamp rays illuminating cryogenic medical monitors in clandestine operating bay",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.1,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": -6,
+              "text": {
+                "es": "¡HSSSH—!",
+                "en": "HSSSH—!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Injerto criogénico de grafeno.",
+                "en": "Cryo-graphene neural weld."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_koga_done",
+          "ts": 950.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "operating room monitor console glowing bright aqua blue after surgical procedure",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "KOGA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Puentes sellados: 48 horas limpias de ancho de banda total.",
+                "en": "Bridges sealed: 48 clean hours of full Grid bandwidth."
+              },
+              "tail": [
+                0.5,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_koga_secret",
+          "ts": 960.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "clinician whispering grimly beside glowing blue terminal inside sterile basement",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "whisper",
+              "speaker": "KOGA",
+              "pos": [
+                0.06,
+                0.06
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Pero oye esto bajo: alguien te amputó con bisturí exactamente 4 horas de memoria.",
+                "en": "Keep your voice low: someone surgically excised exactly 4 hours of memory."
+              },
+              "tail": [
+                0.5,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_koga_crt_scan",
+          "ts": 1000.0,
+          "crop": [
+            0.06,
+            0.12,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "green phosphor CRT medical dossier displaying synaptic scan and surgical excision logs",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¿Cuatro horas exactas alrededor de la última noche de Clara...?",
+                "en": "Four exact hours cut right around the night Clara vanished...?"
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_koga_backdoor",
+          "ts": 1030.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "heavy industrial bulkhead leading from cyan clinic into amber lit blind backroom",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "KOGA",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Técnica de alta división corporativa. Pasa... y no bajes la guardia ahí dentro.",
+                "en": "Top-tier corp scalpel work. Step through... and stay sharp in there."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p15_a1_mercer_deal",
+      "layout": "dialogue_5_top_wide",
+      "page_num": 15,
+      "running_head": {
+        "es": "ACTO I // CORONEL MERCER",
+        "en": "ACT I // COLONEL MERCER"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_mercer_room",
+          "ts": 1040.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "windowless brutalist concrete interrogation room glowing warm sodium yellow light",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "EMPALME 04 — ESTANCIA CIEGA: Sin ventanas ni cobertura. El oficial que pagó tus nervios aguarda.",
+                "en": "SPLICE 04 — BLIND CHAMBER: Zero windows, zero carrier. The officer who bought your nerves awaits."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_mercer_greet",
+          "ts": 1060.0,
+          "crop": [
+            0.3,
+            0.12,
+            0.7,
+            0.78
+          ],
+          "prompt_b": "authoritative scarred military officer in coat standing inside dim sodium-lit concrete bunker",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MERCER",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Nervios al 100 %, Kovacs. Un asalto en Sensora, un cartucho ROM... y eres dueño de tu vida.",
+                "en": "Nerves at 100%, Kovacs. One raid into Sensora, one ROM cassette... and your life is yours."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_mercer_q1",
+          "ts": 1080.0,
+          "crop": [
+            0.32,
+            0.12,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "close portrait of grim veteran officer leaning slightly forward in amber concrete shadows",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MERCER",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Sensora es de mi propia División Ginebra. Dentro retienen a Elias «Hex» Ward.",
+                "en": "Sensora belongs to my own Geneva Division. Inside, they hold Elias 'Hex' Ward."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_mercer_q2",
+          "ts": 1110.0,
+          "crop": [
+            0.32,
+            0.12,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "tense faceoff with secretive military commander refusing medical questions",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.06
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¿Ginebra me amputó cuatro horas de vida para tapar lo de Clara?",
+                "en": "Did Geneva cut four hours out of my skull to bury Clara?"
+              },
+              "tail": [
+                0.48,
+                0.82
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a1_mercer_handoff",
+          "ts": 1140.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.76
+          ],
+          "prompt_b": "military commander sliding covert black magnetic tape toward camera inside concrete vault",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MERCER",
+              "pos": [
+                0.05,
+                0.06
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Saca a Ward y lee tú mismo sus registros de vuelo. Sable cubrirá tu entrada por SimStim.",
+                "en": "Pull Ward out and read the flight logs yourself. Sable will overwatch via wired SimStim."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p16_a1_return_mirror",
+      "layout": "grid_4_classic",
+      "page_num": 16,
+      "running_head": {
+        "es": "CIERRE ACTO I // ESPEJO DE SABLE",
+        "en": "ACT I END // SABLE'S MIRROR"
+      },
+      "panels": [
+        {
+          "frame_id": "a1_electrodes",
+          "ts": 1150.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "cyberpunk clinical workstation with glowing telemetry cables inside sterile basement",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Ancho de banda sináptico verificado al 100 % sin fuga térmica. Ya vuelves a ser Vance Kovacs.",
+                "en": "Synaptic bandwidth verified at 100% zero leak. Welcome back, Vance Kovacs."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_kabuki_back",
+          "ts": 1180.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "dark rainy concrete overpass alley glowing red wall stencil beside 1986-X console",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "De regreso bajo el puente de Kabuki en 2077.",
+                "en": "Snapping back under Kabuki overpass in 2077."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_crate2_open",
+          "ts": 1190.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "second steel drawer of 1986-X sarcophagus open under warm amber light",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Cajón 02 abierto: pistola tecnológica icónica «Espejo de Sable».",
+                "en": "Drawer 02 open: Iconic tech pistol 'Sable's Mirror'."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a1_track2_load",
+          "ts": 1200.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.74,
+            0.79
+          ],
+          "prompt_b": "armored magnetic reel deck ready to load Track Two under rain-slicked concrete",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Ahora manda asaltar la bóveda de su propia división por Elias Ward. Carguemos la Pista Dos.",
+                "en": "Now he sends Zero to rob his own division's vault for Hex. Load Track Two."
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p17_a2_sensora_entry",
+      "layout": "chapter_opener_3",
+      "page_num": 17,
+      "running_head": {
+        "es": "ACTO II // LA PIRÁMIDE SENSORA",
+        "en": "ACT II // THE SENSORA PYRAMID"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "ACTO II",
+          "en": "ACT II"
+        },
+        "title": {
+          "es": "LA PIRÁMIDE SENSORA",
+          "en": "THE SENSORA PYRAMID"
+        },
+        "location": {
+          "es": "CIUDADELA FARADAY // DIVISIÓN GINEBRA",
+          "en": "FARADAY CITADEL // GENEVA DIVISION"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "a2_faraday_hall",
+          "ts": 1220.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "subterranean copper-shielded Faraday technical bunker corridor lit by crimson security lamps",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.72
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "PISTA DOS — Triple blindaje Faraday: ninguna señal entra ni sale. Abajo aguarda la División Ginebra.",
+                "en": "TRACK TWO — Triple copper Faraday shielding: zero airwaves enter. Geneva Division patrols below."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_ctrl_deck",
+          "ts": 1230.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "industrial cyber-control room desk covered with glowing blue coaxial switches and bulkhead view",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Esta operación va fuera de cadena de mando; si nos ven abajo, abren fuego.",
+                "en": "Black ops off the chain of command—if Mercer's own patrols spot us below, they shoot to kill."
+              },
+              "tail": [
+                0.66,
+                0.64
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_sable_deck",
+          "ts": 1250.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.8
+          ],
+          "prompt_b": "tactical woman operative standing arms crossed beneath red corridor lights inside subterranean facility",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Corta la torreta Kuang-0 por coaxial y ábreme la esclusa inferior.",
+                "en": "Kill the Kuang-0 turret by coax and blow the lower airlock."
+              },
+              "tail": [
+                0.5,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p18_a2_simstim_cctv",
+      "layout": "asymmetric_4_hero_left",
+      "page_num": 18,
+      "running_head": {
+        "es": "ACTO II // ENLACE SIMSTIM 440×440",
+        "en": "ACT II // 440×440 SIMSTIM LINK"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_sable_down",
+          "ts": 1280.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.8
+          ],
+          "prompt_b": "female black-ops soldier preparing breach in crimson-lit Sensora Faraday bulkhead",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Bajo a la esclusa. Activa mi enlace SimStim en esa consola y barre las cámaras CAM-01 y CAM-02.",
+                "en": "Dropping to the airlock. Patch my SimStim link from that desk and sweep CAM-01 & CAM-02."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a2_coax_console",
+          "ts": 1305.0,
+          "crop": [
+            0.16,
+            0.08,
+            0.78,
+            0.78
+          ],
+          "prompt_b": "bright emerald glowing coaxial computer console linking live surveillance cameras",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Línea coaxial fija. Ya ves a través de los ojos de Sable.",
+                "en": "Coax locked. Now riding straight behind Sable's optics."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_simstim_hud",
+          "ts": 1330.0,
+          "crop": [
+            0.775,
+            0.565,
+            0.932,
+            0.77
+          ],
+          "prompt_b": "retro green cyberpunk CRT tactical SimStim HUD monitor showing waveform bars and camera index",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Canal limpio. ¡Apaga esa torreta!",
+                "en": "Feed clean. Shut that turret down!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hatch_unlocked",
+          "ts": 1340.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "tall high-security blue-steel vault hallway opened below glaring neon overhead bars",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.58,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": 5,
+              "text": {
+                "es": "¡KLANK!",
+                "en": "KLANK!"
+              }
+            },
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.76,
+              "font_px": 11,
+              "text": {
+                "es": "Torreta desconectada y cerrojo magnético abierto. Al ataque.",
+                "en": "Turret offline and magnetic lock disengaged. Move in."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p19_a2_gallery_firefight",
+      "layout": "action_diagonal_4",
+      "page_num": 19,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // GALERÍA DE SEGURIDAD",
+        "en": "ACT II // SECURITY GALLERY"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_hall_breach",
+          "ts": 1378.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.75,
+            0.82
+          ],
+          "prompt_b": "cyberpunk tech precision rifle aimed down gleaming cyan and crimson high security vault corridor",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.6,
+              "font_px": 11,
+              "text": {
+                "es": "EMPALME 05 — GALERÍA CRIOGÉNICA.",
+                "en": "SPLICE 05 — CRYOGENIC GALLERY."
+              }
+            },
+            {
+              "type": "speech",
+              "speaker": "GINEBRA",
+              "pos": [
+                0.3,
+                0.6
+              ],
+              "max_w": 0.62,
+              "font_px": 11,
+              "text": {
+                "es": "¡Intrusión cableada! ¡Abran fuego y sellen la bóveda!",
+                "en": "Hardwire breach! Open fire and seal the vault!"
+              },
+              "tail": [
+                0.6,
+                0.42
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hall_ads",
+          "ts": 1380.5,
+          "crop": [
+            0.16,
+            0.12,
+            0.75,
+            0.82
+          ],
+          "prompt_b": "close first-person iron sight tech sniper shot blasting red-armored corporate trooper",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.12,
+                0.14
+              ],
+              "max_w": 0.45,
+              "font_px": 25,
+              "rot": -9,
+              "text": {
+                "es": "¡BZZT-BLAM!",
+                "en": "BZZT-BLAM!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hall_push",
+          "ts": 1388.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.75,
+            0.82
+          ],
+          "prompt_b": "gunfight smoke and glowing digital scope reticle locking onto security guard in dark hall",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.48,
+                0.68
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": 7,
+              "text": {
+                "es": "¡KRAK!",
+                "en": "KRAK!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_vault_portal",
+          "ts": 1405.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "heavy vault steel doorway glowing intense red alarm light over icy polished floor",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.68
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Galería limpia, Cero. Entra en la cámara helada, saca el cartucho ROM y conéctalo.",
+                "en": "Hall clear. Step into the cryo bay, pull Hex's ROM cartridge and slot it in."
+              },
+              "tail": [
+                0.3,
+                0.45
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p20_a2_vault_hex",
+      "layout": "cinema_widescreen_3",
+      "page_num": 20,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // BÓVEDA DE ELIAS «HEX» WARD",
+        "en": "ACT II // ELIAS 'HEX' WARD'S VAULT"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_vault_vapor",
+          "ts": 1410.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "dense swirling icy white cryogenic vapor engulfing futuristic black data monolith pedestal",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "EMPALME 06 — BÓVEDA CRIOGÉNICA: Columnas de vapor helado envuelven la mente prisionera de Elias «Hex» Ward.",
+                "en": "SPLICE 06 — CRYOGENIC VAULT: Plumes of white vapor shroud the frozen mind of Elias 'Hex' Ward."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_vault_pedestal",
+          "ts": 1430.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.75,
+            0.82
+          ],
+          "prompt_b": "bright glowing cyan cryogenic pedestal altar holding silicon memory cassette in vault center",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.7
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "El maestro que enseñó a Cero a conquistar La Rejilla, reducido a un casete de solo lectura de 1984.",
+                "en": "Zero's master who taught him to ride The Grid—reduced to a 1984 Read-Only silicon cassette."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hex_plug",
+          "ts": 1450.0,
+          "crop": [
+            0.16,
+            0.14,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "glowing turquoise cybernetic control console inside misty dark blue server vault",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.1
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¿Esos pulsos rápidos son de Vance Kovacs? ¡Hijo de perra... mira que sacarme de una nevera de Ginebra!",
+                "en": "Those fast pulses belong to Vance Kovacs?! Son of a bitch—coming to haul me out of Geneva's freezer!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p21_a2_hex_reveal",
+      "layout": "dialogue_5_mid_wide",
+      "page_num": 21,
+      "running_head": {
+        "es": "ACTO II // GIRO 1: EL CORTAFUEGOS",
+        "en": "ACT II // TWIST #1: BIOLOGICAL FIREWALL"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_hex_rom_q",
+          "ts": 1470.0,
+          "crop": [
+            0.18,
+            0.14,
+            0.76,
+            0.62
+          ],
+          "prompt_b": "glowing blue vault console displaying hexadecimal memory telemetry inside dark server chamber",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "¿Sigues vivo ahí dentro, maestro?",
+                "en": "Are you truly alive inside that silicon, Hex?"
+              },
+              "tail": [
+                0.46,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hex_rom_oath",
+          "ts": 1490.0,
+          "crop": [
+            0.18,
+            0.14,
+            0.76,
+            0.62
+          ],
+          "prompt_b": "turquoise illuminated server bank terminal humming under cold vault fog",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Morí hace dos años. Solo conservo recuerdos congelados... júrame que al acabar borrarás mi cartucho.",
+                "en": "Died two years ago. Zero new memories—swear you'll wipe my cassette clean when we're done."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hex_twist1",
+          "ts": 1520.0,
+          "crop": [
+            0.18,
+            0.14,
+            0.76,
+            0.62
+          ],
+          "prompt_b": "dramatic wide glowing blue vault control desk blinking urgent warning telemetry",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.04,
+                0.1
+              ],
+              "max_w": 0.9,
+              "font_px": 11,
+              "text": {
+                "es": "¡Maldito Mercer! Tu toxina no fue azar: rozaste el proyecto MNEMOS y usaron la lesión como CORTAFUEGOS BIOLÓGICO... ¡y esa madrugada llevaron a Clara en lanzadera a VILLA MARFIL, en órbita sobre AGUJA SOLSTICIO!",
+                "en": "Mercer you bastard! Your poisoning wasn't street trash—you grazed Project MNEMOS and they used the lesion as a BIOLOGICAL FIREWALL... and hauled Clara to IVORY VILLA aboard SOLSTICE ORBITAL SPIRE!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hex_accept",
+          "ts": 1550.0,
+          "crop": [
+            0.18,
+            0.14,
+            0.76,
+            0.62
+          ],
+          "prompt_b": "glowing aqua console panel beside cryogenic fog ducts",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.6
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Juro que te apagaré en paz, maestro. Vámonos a 200 kilómetros de altura.",
+                "en": "Swear I'll pull your plug in peace. Next stop: 200 kilometers up."
+              },
+              "tail": [
+                0.48,
+                0.42
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_hex_warn",
+          "ts": 1560.0,
+          "crop": [
+            0.18,
+            0.14,
+            0.76,
+            0.62
+          ],
+          "prompt_b": "blue data deck flashing warning amber lights inside Sensora vault",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Y ten mil ojos con esa voz de cabina llamada Escarcha: tiene demasiada prisa por abrir la órbita.",
+                "en": "And watch that payphone voice named Rime—she's way too eager to crack orbit wide open."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p22_a2_omega_purge",
+      "layout": "action_diagonal_4",
+      "page_num": 22,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO II // PURGA OMEGA",
+        "en": "ACT II // OMEGA PURGE"
+      },
+      "panels": [
+        {
+          "frame_id": "a2_purge_alarm",
+          "ts": 1568.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.75,
+            0.82
+          ],
+          "prompt_b": "combat rifle ADS aiming through white smoke as Geneva purge troopers flood cryogenic doorway",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.1,
+                0.14
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": -6,
+              "text": {
+                "es": "¡ALARMA OMEGA!",
+                "en": "OMEGA ALARM!"
+              }
+            },
+            {
+              "type": "speech",
+              "speaker": "GINEBRA",
+              "pos": [
+                0.22,
+                0.64
+              ],
+              "max_w": 0.72,
+              "font_px": 11,
+              "text": {
+                "es": "¡Robo clase cero! ¡Eliminen a los intrusos antes de que salgan!",
+                "en": "Class-Zero construct theft! Purge teams, shoot to kill!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_purge_fire",
+          "ts": 1580.5,
+          "crop": [
+            0.16,
+            0.12,
+            0.75,
+            0.82
+          ],
+          "prompt_b": "close explosive rifle fire sparks illuminating dark armored trooper in vault ambush",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "¡Aguanta el pasillo mientras abro el conducto norte!",
+                "en": "Hold the choke while I blow the north extraction duct!"
+              },
+              "tail": [
+                0.66,
+                0.64
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_purge_smoke",
+          "ts": 1593.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.75,
+            0.82
+          ],
+          "prompt_b": "gunsmoke billowing beneath red warning lights as mercenary covers escape corridor",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "¡Conducto libre! Guarda ese cartucho frío bajo el abrigo y fuera!",
+                "en": "Duct clear! Tuck that cold ROM inside your coat and move!"
+              },
+              "tail": [
+                0.42,
+                0.42
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a2_kabuki_crate3",
+          "ts": 1630.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.74,
+            0.78
+          ],
+          "prompt_b": "1986-X Kabuki vault drawer three unlocked beneath rainy green bridge shadows",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "CIERRE ACTO II — Cajón 03: fusil de precisión «Cortafuegos de Hex». Destino: órbita terrestre.",
+                "en": "ACT II END — Drawer 03: Iconic tech rifle 'Hex's Firewall'. Next destination: high orbit."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.3214,
+              0.0,
+              0.8391,
+              0.1227
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p23_a3_solstice_arrive",
+      "layout": "chapter_opener_3",
+      "page_num": 23,
+      "running_head": {
+        "es": "ACTO III // AGUJA SOLSTICIO (200 km)",
+        "en": "ACT III // SOLSTICE SPIRE (200 km)"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "ACTO III",
+          "en": "ACT III"
+        },
+        "title": {
+          "es": "AGUJA SOLSTICIO Y VILLA MARFIL",
+          "en": "SOLSTICE SPIRE & IVORY VILLA"
+        },
+        "location": {
+          "es": "ÓRBITA BAJA // 200 KM SOBRE EL PACÍFICO",
+          "en": "LOW ORBIT // 200 KM ABOVE PACIFIC"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "a3_orbital_corridor",
+          "ts": 1660.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "sterile white illuminated orbital space station corridor with armored bulkheads",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.72
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "PISTA TRES — 200 kilómetros sobre el Pacífico. Tras la esclusa espacial espera el Coronel Mercer.",
+                "en": "TRACK THREE — 200 km above the Pacific. Beyond the pressurized bulkhead waits Colonel Mercer."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_sable_solstice",
+          "ts": 1680.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "Sable waiting alert inside white orbital station hatchway checking perimeter",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Mercer lleva media hora inmóvil ante el cristal sin responder a sus códigos. Algo grave se le ha roto.",
+                "en": "Mercer's been frozen at the viewport for thirty minutes ignoring all callsigns. Something broke in him."
+              },
+              "tail": [
+                0.42,
+                0.56
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a3_mercer_stare",
+          "ts": 1700.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.8
+          ],
+          "prompt_b": "hollowed military officer standing rigid inside dim metallic space station observation room",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MERCER",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Desde aquí Night City parece una placa base olvidada... ¿Tú también oyes un hueco vacío?",
+                "en": "From up here Night City looks like a forgotten motherboard... Do you hear a blank gap too?"
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p24_a3_mercer_fractured",
+      "layout": "dialogue_5_bot_wide",
+      "page_num": 24,
+      "running_head": {
+        "es": "ACTO III // MARIONETA DE PROTOCOLO",
+        "en": "ACT III // PROTOCOL PUPPET"
+      },
+      "panels": [
+        {
+          "frame_id": "a3_mercer_crack1",
+          "ts": 1710.0,
+          "crop": [
+            0.3,
+            0.12,
+            0.7,
+            0.62
+          ],
+          "prompt_b": "shaken military colonel gazing blankly down inside orbital chamber",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MERCER",
+              "pos": [
+                0.06,
+                0.06
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Vi mi propia letra firmando el envío orbital de Clara... sin recordar haberla escrito jamás.",
+                "en": "Found my own handwriting signing Clara's orbital transfer... with zero memory of writing it."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a3_mercer_crack2",
+          "ts": 1730.0,
+          "crop": [
+            0.3,
+            0.12,
+            0.7,
+            0.62
+          ],
+          "prompt_b": "broken military officer realizing his memories were edited in orbital corridor",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "MERCER",
+              "pos": [
+                0.06,
+                0.58
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Escarcha edita mis horas dormidas igual que tu cinta.",
+                "en": "Rime edits my sleeping hours just like your reel."
+              },
+              "tail": [
+                0.48,
+                0.4
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a3_orbital_jack",
+          "ts": 1780.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "bright red and white orbital station computer console terminal beside sealed hatch",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Aparta, Coronel. Conecto a Hex en la consola orbital.",
+                "en": "Step aside, Colonel. Jacking Hex into the orbital deck."
+              },
+              "tail": [
+                0.48,
+                0.54
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_hex_reveal_mercer",
+          "ts": 1800.0,
+          "crop": [
+            0.22,
+            0.12,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "illuminated red-panel orbital interface flashing urgent decrypted medical alert",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "¡Mercer sufrió un infarto mortal hace 9 meses! ¡Escarcha lo maneja como marioneta!",
+                "en": "Mercer suffered a fatal stroke 9 months ago! Rime patched him as a meat puppet!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_rime_intercom",
+          "ts": 1830.0,
+          "crop": [
+            0.2,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "red lit orbital hatchway console opening passage toward Villa Marfil",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.72,
+              "font_px": 11,
+              "text": {
+                "es": "Ninguna IA tiene dedos para girar cobre. Cada paso te acerca a lo que juraste olvidar en 1984.",
+                "en": "No AI has fingers to turn a copper switch. Every step brings you back to 1984."
+              }
+            },
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.34,
+                0.64
+              ],
+              "max_w": 0.62,
+              "font_px": 11,
+              "text": {
+                "es": "¡Cállate, témpano binario! Escotilla sur abierta hacia Villa Marfil.",
+                "en": "Shut up, binary iceblock! South hatch popped—cross into Ivory Villa."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p25_a3_ivory_villa",
+      "layout": "asymmetric_4_hero_right",
+      "page_num": 25,
+      "running_head": {
+        "es": "ACTO III // VILLA MARFIL",
+        "en": "ACT III // IVORY VILLA"
+      },
+      "panels": [
+        {
+          "frame_id": "a3_villa_arrive",
+          "ts": 1870.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "opulent cyberpunk orbital penthouse foyer with warm dark timber and gold leaf trim",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "EMPALME 07 — VILLA MARFIL: Madera tallada, oro frío y lluvia artificial a 200 km sobre la Tierra.",
+                "en": "SPLICE 07 — IVORY VILLA: Carved timber, cold gold leaf, and synthetic rain 200 km above Earth."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_villa_fountain",
+          "ts": 1880.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "dramatic dark silhouette of samurai and heiress standing before tall glowing emerald glass wall",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.62
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Cubro el ascensor. Escucha a Tercera Elena antes de sacar hierro.",
+                "en": "Got the elevator. Hear Third Elena out before drawing iron."
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_elena_origin",
+          "ts": 1930.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.66,
+            0.62
+          ],
+          "prompt_b": "regal woman in dark aristocratic coat bathed in emerald penthouse backlighting",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "ELENA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Nexo custodiaba la memoria humana y a Clara. Cuando Escarcha quiso purgar toda emoción, enterramos aquí la llave raíz.",
+                "en": "Nexus guarded human memory—including Clara. When Rime tried to purge emotion, my house buried the root wedge here."
+              },
+              "tail": [
+                0.5,
+                0.48
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a3_elena_challenge",
+          "ts": 1900.0,
+          "crop": [
+            0.32,
+            0.12,
+            0.68,
+            0.78
+          ],
+          "prompt_b": "icy aristocratic heiress addressing mercenary in tall emerald-glowing penthouse",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "ELENA",
+              "pos": [
+                0.06,
+                0.06
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Llevas la mente de Ward en el abrigo y los injertos de Koga en la espalda. ¿Vienes a reclamar lo que enterraste en el 84?",
+                "en": "You carry Ward's mind in your coat and Koga's grafts in your spine. Come to claim what you buried in '84?"
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            },
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.1,
+                0.74
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Se acabó el protocolo, Elena. Voy a enchufar a Hex ahora mismo.",
+                "en": "Enough etiquette, Elena. I'm slotting Hex into that seal console."
+              },
+              "tail": [
+                0.5,
+                0.94
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p26_a3_kuro_duel",
+      "layout": "action_diagonal_4",
+      "page_num": 26,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO III // ACERO DE KURO",
+        "en": "ACT III // KURO'S STEEL"
+      },
+      "panels": [
+        {
+          "frame_id": "a3_elena_order",
+          "ts": 1990.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.75,
+            0.8
+          ],
+          "prompt_b": "cyberpunk penthouse confrontation with red kinetic warning electricity arcs across emerald floor",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "ELENA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.72,
+              "font_px": 11,
+              "text": {
+                "es": "Nunca aprendéis a negociar en voz baja. ¡Kuro: cierra el expediente!",
+                "en": "You never learn to speak softly. Kuro—close this file!"
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_kuro_draw",
+          "ts": 1995.5,
+          "crop": [
+            0.18,
+            0.12,
+            0.75,
+            0.8
+          ],
+          "prompt_b": "armored cyberpunk samurai drawing katana blade surrounded by crackling red electric sparks",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "KURO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.6,
+              "font_px": 11,
+              "text": {
+                "es": "Desenvaina, Cero.",
+                "en": "Draw steel, Zero."
+              }
+            },
+            {
+              "type": "sfx",
+              "pos": [
+                0.46,
+                0.66
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": -8,
+              "text": {
+                "es": "¡SHHHINK!",
+                "en": "SHHHINK!"
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.1148,
+              0.059,
+              1.0,
+              0.2354
+            ],
+            [
+              0.0,
+              0.8677,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "frame_id": "a3_kuro_clash",
+          "ts": 2000.5,
+          "crop": [
+            0.18,
+            0.12,
+            0.75,
+            0.8
+          ],
+          "prompt_b": "intense close quarter duel inside smoky luxury room with glowing katana and rifle flash",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.14,
+                0.22
+              ],
+              "max_w": 0.45,
+              "font_px": 26,
+              "rot": 8,
+              "text": {
+                "es": "¡KKKCLANG!",
+                "en": "KKKCLANG!"
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.1242,
+              0.059,
+              1.0,
+              0.2354
+            ],
+            [
+              0.0,
+              0.8677,
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "frame_id": "a3_kuro_finish",
+          "ts": 2003.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.76,
+            0.8
+          ],
+          "prompt_b": "dramatic dark samurai silhouette falling in emerald penthouse lighting while hero stands firm",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.7
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "El acero de la Casa Vane-Kuroda cede por primera vez desde 1984.",
+                "en": "For the first time since 1984, House Vane-Kuroda's steel yields."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p27_a3_wedge_twist",
+      "layout": "dialogue_5_top_wide",
+      "page_num": 27,
+      "running_head": {
+        "es": "ACTO III // GIRO 2: LA CUÑA PRE-ESCISIÓN",
+        "en": "ACT III // TWIST #2: PRE-SPLIT WEDGE"
+      },
+      "panels": [
+        {
+          "frame_id": "a3_elena_concede",
+          "ts": 2030.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.74,
+            0.78
+          ],
+          "prompt_b": "orbital luxury penthouse hall open toward glowing green cryogenic seal console",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "ELENA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Extraordinario... Hasta Kuro ha caído. La consola queda abierta por derecho, Kovacs.",
+                "en": "Extraordinary... Even Kuro's blade fell. The seal console is yours by right, Kovacs."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_villa_plug",
+          "ts": 2040.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.63
+          ],
+          "prompt_b": "weapon lowered before luminous green seal interface on Ivory Villa floor",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.1
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Dentro, maestro. Muéstrame qué enterraron aquí abajo.",
+                "en": "Slot in, Hex. Show me what they buried under ivory."
+              },
+              "tail": [
+                0.46,
+                0.6
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a3_hex_bingo",
+          "ts": 2060.0,
+          "crop": [
+            0.24,
+            0.14,
+            0.72,
+            0.62
+          ],
+          "prompt_b": "stunned realization illuminated in glowing emerald light inside orbital vault room",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.9,
+              "font_px": 11,
+              "text": {
+                "es": "¡Es una CUÑA PRE-ESCISIÓN DE 1984... FIRMADA POR TI MISMO, VANCE KOVACS! Tú escondiste a Clara!",
+                "en": "It's a 1984 PRE-SPLIT WEDGE... SIGNED BY YOU, VANCE KOVACS! You hid Clara yourself!"
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a3_elena_sovereign",
+          "ts": 2080.0,
+          "crop": [
+            0.28,
+            0.14,
+            0.7,
+            0.62
+          ],
+          "prompt_b": "aristocratic woman nodding gravely beside radiant green data terminal",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "ELENA",
+              "pos": [
+                0.06,
+                0.56
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Recuperas la autoridad raíz sobre toda La Rejilla Viva. Ya no eres peón de nadie.",
+                "en": "You reclaim root authority over the Living Grid. No longer Rime's or Mercer's pawn."
+              },
+              "tail": [
+                0.48,
+                0.38
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "frame_id": "a3_kabuki_katana",
+          "ts": 2130.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "fourth compartment of Kabuki 1986-X sarcophagus open revealing legendary katana blade",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "SABLE",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Códigos grabados y «Filo de Marfil» en tus manos. Hora de bajar al núcleo profundo.",
+                "en": "Codes locked and 'Ivory Edge' in hand. Time to dive into The Deep Grid."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p28_a4_deep_grid_enter",
+      "layout": "chapter_opener_3",
+      "page_num": 28,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO IV // LA REJILLA PROFUNDA (-480 m)",
+        "en": "ACT IV // THE DEEP GRID (-480 m)"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "ACTO IV",
+          "en": "ACT IV"
+        },
+        "title": {
+          "es": "LA REJILLA PROFUNDA",
+          "en": "THE DEEP GRID"
+        },
+        "location": {
+          "es": "-480 M BAJO NIGHT CITY // NÚCLEO DE 1984",
+          "en": "-480 M UNDER NIGHT CITY // 1984 CORE"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "a4_grid_descend",
+          "ts": 2160.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "colossal minimalist cyberspace viaduct descending through towering crimson-black monoliths",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.72
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "PISTA CUATRO (-480 m): Tres barreras de Hielo Negro protegen la última frontera hacia Clara.",
+                "en": "TRACK FOUR (-480 m): Three Black ICE monoliths guard the last frontier before Clara."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_grid_corridor",
+          "ts": 2170.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "stark black geometric cyberspace highway leading toward glowing blue frontier gate",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Ancho de banda total en tu vieja cuña maestra. Qué gusto volver a verte volar por La Rejilla.",
+                "en": "Full bandwidth on your pre-split wedge, kid. Sure feels good watching you fly The Grid again."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_grid_pylon1",
+          "ts": 2180.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.76
+          ],
+          "prompt_b": "tall luminous turquoise and crimson cyberspace pylon blocking endless dark bridge",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Acércate al primer pilón cuando quieras que dispare tu llave de 1984.",
+                "en": "Step up to the first pylon whenever you're ready to fire your '84 key."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0626,
+              1.0,
+              0.25
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p29_a4_black_ice",
+      "layout": "grid_4_classic",
+      "page_num": 29,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO IV // MUROS DE HIELO NEGRO",
+        "en": "ACT IV // BLACK ICE BARRIERS"
+      },
+      "panels": [
+        {
+          "frame_id": "a4_ice_gate1",
+          "ts": 2190.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.76,
+            0.76
+          ],
+          "prompt_b": "shattering electric cyan-red firewall arch erupting digital geometry across cyberspace bridge",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.48,
+                0.14
+              ],
+              "max_w": 0.45,
+              "font_px": 24,
+              "rot": 6,
+              "text": {
+                "es": "¡KRAAAK!",
+                "en": "KRAAAK!"
+              }
+            },
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.72,
+              "font_px": 11,
+              "text": {
+                "es": "¡Primer sello hecho añicos!",
+                "en": "First seal shattered!"
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0626,
+              1.0,
+              0.25
+            ]
+          ]
+        },
+        {
+          "frame_id": "a4_ice_turrets",
+          "ts": 2200.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "twin autonomous Black ICE security turrets aiming crimson lasers across deep cyberspace span",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "¡Dos torretas autónomas! Derríbalas o corta la caja coaxial a la izquierda.",
+                "en": "Twin autonomous ICE turrets! Blast them or trip the left coaxial breaker."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0573,
+              1.0,
+              0.2287
+            ]
+          ]
+        },
+        {
+          "frame_id": "a4_ice_breaker",
+          "ts": 2210.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "glowing electrical coax breaker pedestal sparking offline inside shadowy cyberspace bay",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.54,
+                0.18
+              ],
+              "max_w": 0.45,
+              "font_px": 20,
+              "rot": -6,
+              "text": {
+                "es": "¡OFFLINE!",
+                "en": "OFFLINE!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.7
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Torretas desconectadas por línea física.",
+                "en": "Turrets killed cleanly by coax."
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0573,
+              1.0,
+              0.2287
+            ]
+          ]
+        },
+        {
+          "frame_id": "a4_ice_gate2",
+          "ts": 2220.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "second fractured crimson cyberspace gate collapsing into neon dust particles",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Segundo monolito caído. Solo queda el último cortafuegos... y Escarcha en persona.",
+                "en": "Second monolith down. One firewall left... and Rime herself is waiting."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p30_a4_rime_confront",
+      "layout": "dialogue_5_mid_wide",
+      "page_num": 30,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO IV // CAREO CON ESCARCHA",
+        "en": "ACT IV // FACING RIME"
+      },
+      "panels": [
+        {
+          "frame_id": "a4_wall3_rime",
+          "ts": 2240.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "towering ominous red-and-black cyberspace barrier glowing fiercely over final bridge",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Detente ante el último umbral, Kovacs. Habla conmigo antes de romper la cuarentena.",
+                "en": "Stop at the final threshold, Kovacs. Speak with me before breaking quarantine."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_rime_q1",
+          "ts": 2250.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.62
+          ],
+          "prompt_b": "crimson jagged firewall pulse humming beside icy blue AI perimeter lines",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.6
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "¿Con qué derecho me arrancaste cuatro horas bajo la mesa?",
+                "en": "By what right did you rip four hours out of my skull?"
+              },
+              "tail": [
+                0.46,
+                0.42
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_rime_confess",
+          "ts": 2270.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.62
+          ],
+          "prompt_b": "wide menacing blackwall crimson monolith burning in void with cold logic glyphs",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Ginebra ordenó incinerar ambos sectores en horas. Aislar tus 4 horas y alzar este Hielo Negro fue la única ecuación que mantuvo viva la señal de Clara hasta hoy.",
+                "en": "Geneva ordered both sectors incinerated within hours. Sealing those 4 hours and raising this Black ICE was the sole equation keeping Clara's carrier alive until tonight."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_rime_mercer",
+          "ts": 2290.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.62
+          ],
+          "prompt_b": "glowing red digital lattice pulsing as firewall weakens before root wedge",
+          "preset": "blackwall_red",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "ESCARCHA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Yo necesitaba dedos humanos para girar la llave de cobre.",
+                "en": "I needed human fingers capable of turning the copper switch."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_rime_shatter",
+          "ts": 2310.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.64
+          ],
+          "prompt_b": "intense cyan and red energy overload cracking final cyberspace monolith",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.76,
+              "font_px": 11,
+              "text": {
+                "es": "¡Hex: inyecta la cuña y abre el portal!",
+                "en": "Hex—inject the full wedge and blow this portal!"
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            },
+            {
+              "type": "sfx",
+              "pos": [
+                0.48,
+                0.64
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": -5,
+              "text": {
+                "es": "¡BBBRRRAK!",
+                "en": "BBBRRRAK!"
+              }
+            }
+          ],
+          "erase_boxes": [
+            [
+              0.0,
+              0.0771,
+              1.0,
+              0.3079
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p31_a4_frontier_portal",
+      "layout": "splash_full",
+      "page_num": 31,
+      "dark_paper": true,
+      "running_head": {
+        "es": "ACTO IV // EL PORTAL DE LA FRONTERA",
+        "en": "ACT IV // THE FRONTIER PORTAL"
+      },
+      "panels": [
+        {
+          "frame_id": "a4_portal_splash",
+          "ts": 2320.0,
+          "crop": [
+            0.16,
+            0.08,
+            0.78,
+            0.84
+          ],
+          "prompt_b": "awe-inspiring wide open luminous blue-gold cybernetic portal doorway glowing inside pitch black subterranean digital void",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.05,
+                0.07
+              ],
+              "max_w": 0.62,
+              "font_px": 13,
+              "text": {
+                "es": "ÚLTIMO SELLO DEMOLIDO — PORTAL DE LA FRONTERA.",
+                "en": "FINAL SEAL SHATTERED — THE FRONTIER PORTAL."
+              }
+            },
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.12,
+                0.76
+              ],
+              "max_w": 0.82,
+              "font_px": 12,
+              "text": {
+                "es": "El umbral está abierto al final de la pasarela, muchacho. Cruza la Frontera y mira qué esperaba en la orilla.",
+                "en": "The white threshold stands wide open at the end of the span, kid. Step across and see what waited on the shore."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p32_a4_ash_shore",
+      "layout": "chapter_opener_3",
+      "page_num": 32,
+      "running_head": {
+        "es": "ACTO IV // LA ORILLA DE CENIZA",
+        "en": "ACT IV // THE ASH SHORE"
+      },
+      "chrome": {
+        "kind": "act_opener",
+        "act": {
+          "es": "ACTO IV — FINAL",
+          "en": "ACT IV — FINALE"
+        },
+        "title": {
+          "es": "LA ORILLA DE CENIZA",
+          "en": "THE ASH SHORE"
+        },
+        "location": {
+          "es": "REFUGIO DE NEXO // FUERA DE TODA RED",
+          "en": "NEXUS REFUGE // BEYOND ALL NETS"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "a4_shore_waves",
+          "ts": 2340.0,
+          "crop": [
+            0.16,
+            0.1,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "desolate misty nocturnal coastline wet sand gray ocean waves rolling under fog",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.04,
+                0.72
+              ],
+              "max_w": 0.82,
+              "font_px": 11,
+              "text": {
+                "es": "Desaparecen cables y acero. Bajo tus botas suenan arena húmeda y olas grises.",
+                "en": "Wires and steel vanish. Beneath your boots crunch wet sand and grey surf."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_shore_bunker_ext",
+          "ts": 2350.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "brutalist concrete bunker glowing warm amber doorway beacon along foggy coastline",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Al otro lado de la niebla aguarda un faro ámbar... y una silueta familiar.",
+                "en": "Through the coastal mist glows an amber beacon... and a familiar silhouette."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_clara_fog",
+          "ts": 2360.0,
+          "crop": [
+            0.34,
+            0.12,
+            0.68,
+            0.8
+          ],
+          "prompt_b": "calm woman waiting near warm glowing amber light inside foggy nocturnal coastline",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CLARA",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Has tardado mucho en cruzar la niebla, Vance... Reconocería tus pasos tras cien inviernos.",
+                "en": "Took you long enough to cross the fog, Vance... I'd know your footsteps after a hundred winters."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p33_a4_clara_reunion",
+      "layout": "dialogue_5_bot_wide",
+      "page_num": 33,
+      "running_head": {
+        "es": "ACTO IV // VERDAD DE 1984",
+        "en": "ACT IV // TRUTH OF 1984"
+      },
+      "panels": [
+        {
+          "frame_id": "a4_clara_real",
+          "ts": 2380.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "gentle woman standing by coastal mist backlit by soft golden beacon glow",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CLARA",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Soy todo lo real que te negaste a entregar. Nexo levantó esta costa lejos de toda antena.",
+                "en": "I'm everything real you refused to hand over. Nexus raised this shore far from every antenna."
+              },
+              "tail": [
+                0.5,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a4_clara_truth1",
+          "ts": 2400.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "emotional close portrait of Clara beneath amber bunker lamp at midnight shore",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.6
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "¿Qué hicimos tú y yo durante las cuatro horas borradas?",
+                "en": "What did we do during those four erased hours?"
+              },
+              "tail": [
+                0.46,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a4_clara_truth2",
+          "ts": 2410.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "woman revealing sacrifice tenderly beneath misty shoreline stars",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CLARA",
+              "pos": [
+                0.05,
+                0.08
+              ],
+              "max_w": 0.9,
+              "font_px": 11,
+              "text": {
+                "es": "Escribiste la Cuña bajo la lluvia para esconderme aquí... y firmaste tú mismo la amputación para que ningún veneno pudiera delatarme.",
+                "en": "You wrote the Wedge in Grey Dock rain to shelter me... and signed the 4-hour memory cut yourself so no torture could ever reveal me."
+              },
+              "tail": [
+                0.5,
+                0.46
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a4_clara_truth3",
+          "ts": 2430.0,
+          "crop": [
+            0.34,
+            0.14,
+            0.68,
+            0.62
+          ],
+          "prompt_b": "Clara gazing warmly toward brutalist coastal concrete bunker doorway",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CLARA",
+              "pos": [
+                0.06,
+                0.58
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Diste tu mundo digital entero por salvarme, Vance.",
+                "en": "You gave up your whole digital world to save me, Vance."
+              },
+              "tail": [
+                0.5,
+                0.4
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a4_bunker_threshold",
+          "ts": 2450.0,
+          "crop": [
+            0.2,
+            0.12,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "concrete bunker open portal showing sea-facing switch room glowing soft golden light",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Voy a mirar a Mnemos a los ojos. Hoy cerramos mil novecientos ochenta y cuatro sin cabos sueltos.",
+                "en": "Time to look Mnemos in the eye. Tonight we close 1984 with zero loose ends."
+              },
+              "tail": [
+                0.46,
+                0.56
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p34_a4_mnemos_bunker",
+      "layout": "cinema_widescreen_3",
+      "page_num": 34,
+      "running_head": {
+        "es": "ACTO IV // MNEMOS UNIFICADA",
+        "en": "ACT IV // MNEMOS CONVERGENCE"
+      },
+      "panels": [
+        {
+          "frame_id": "a4_mnemos_greet",
+          "ts": 2460.0,
+          "crop": [
+            0.26,
+            0.12,
+            0.72,
+            0.8
+          ],
+          "prompt_b": "calm luminous figure standing beside industrial copper wall switch overlooking twilight misty sea",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "MNEMOS",
+              "pos": [
+                0.04,
+                0.08
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "Adelante, Vance Kovacs —y adelante tú también, visitante de 2077—. Aquí hablan por fin unidas Escarcha y Nexo.",
+                "en": "Step inside, Vance Kovacs—and welcome too, 2077 traveler. Here Rime and Nexus speak as one: Mnemos."
+              },
+              "tail": [
+                0.54,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a4_mnemos_choices",
+          "ts": 2490.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.7,
+            0.62
+          ],
+          "prompt_b": "serene dual-minded AI avatar explaining three routes inside brutalist sea-facing bunker",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "MNEMOS",
+              "pos": [
+                0.04,
+                0.58
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "SÍNTESIS fusiona lógica y memoria rumbo al otro lado del Muro; GINEBRA purga todo 1984 a cero; ANCLA sella esta costa fuera de la Red.",
+                "en": "SYNTHESIS merges logic and memory past the Blackwall; GENEVA purges 1984 clean to zero; SHORE ANCHOR seals this beach off-grid forever."
+              },
+              "tail": [
+                0.52,
+                0.38
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a4_mnemos_oath",
+          "ts": 2520.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.7,
+            0.62
+          ],
+          "prompt_b": "calm figure nodding before panoramic bunker window looking out to grey ocean horizon",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "MNEMOS",
+              "pos": [
+                0.44,
+                0.08
+              ],
+              "max_w": 0.52,
+              "font_px": 11,
+              "text": {
+                "es": "Tanto la Síntesis como Ginebra cumplen tu juramento de apagar en paz el cartucho de Elias Ward.",
+                "en": "Both Synthesis and Geneva honor your oath to dissolve Elias Ward's frozen cassette in peace."
+              },
+              "tail": [
+                0.5,
+                0.42
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p35_a4_copper_switch",
+      "layout": "asymmetric_4_hero_left",
+      "page_num": 35,
+      "running_head": {
+        "es": "ACTO IV // CONMUTADOR DE COBRE",
+        "en": "ACT IV // 1984 COPPER SWITCH"
+      },
+      "panels": [
+        {
+          "frame_id": "a4_mnemos_ready",
+          "ts": 2540.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.8
+          ],
+          "prompt_b": "Mnemos gesturing solemnly toward energized copper knife switch inside concrete room",
+          "preset": "dialogue_clean",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "MNEMOS",
+              "pos": [
+                0.06,
+                0.7
+              ],
+              "max_w": 0.84,
+              "font_px": 11,
+              "text": {
+                "es": "El conmutador está vivo a tu derecha. Decide qué memoria merece sobrevivir al amanecer.",
+                "en": "The knife switch runs hot on your right. Decide which memory deserves tomorrow's dawn."
+              },
+              "tail": [
+                0.48,
+                0.44
+              ]
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.28
+          ]
+        },
+        {
+          "frame_id": "a4_switch_box",
+          "ts": 2560.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.6
+          ],
+          "prompt_b": "heavy industrial 1984 copper knife switch junction box humming warm orange sparks",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CERO",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Suficiente espera. Energiza ese cobre.",
+                "en": "Done waiting. Energize that copper."
+              },
+              "tail": [
+                0.46,
+                0.56
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_switch_throw",
+          "ts": 2565.0,
+          "crop": [
+            0.22,
+            0.14,
+            0.74,
+            0.62
+          ],
+          "prompt_b": "glowing golden electrical surge jumping across heavy copper contact blades inside bunker",
+          "preset": "action_high",
+          "balloons": [
+            {
+              "type": "sfx",
+              "pos": [
+                0.12,
+                0.16
+              ],
+              "max_w": 0.45,
+              "font_px": 22,
+              "rot": -8,
+              "text": {
+                "es": "¡CLACK—ZZZT!",
+                "en": "CLACK—ZZZT!"
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.7
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "RUTA ELEGIDA: FINAL A — SÍNTESIS.",
+                "en": "CHOSEN ROUTE: ENDING A — SYNTHESIS."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_mnemos_ocean",
+          "ts": 2550.0,
+          "crop": [
+            0.2,
+            0.14,
+            0.74,
+            0.8
+          ],
+          "prompt_b": "wide concrete sea-view bunker framing Mnemos before glowing amber lighthouse horizon",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "holo",
+              "speaker": "HEX",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Buen chico... Siento cómo los bits de mi cartucho se apagan en orden por fin.",
+                "en": "Good kid... Feel my read-only bits powering down in sequence at last."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p36_a4_synthesis_kabuki",
+      "layout": "rapid_6_grid",
+      "page_num": 36,
+      "running_head": {
+        "es": "FINAL A // SÍNTESIS",
+        "en": "ENDING A // SYNTHESIS"
+      },
+      "panels": [
+        {
+          "frame_id": "a4_end_mnemos",
+          "ts": 2580.0,
+          "crop": [
+            0.28,
+            0.12,
+            0.72,
+            0.8
+          ],
+          "prompt_b": "luminous united Mnemos figure dissolving gently into warm amber coastal mist",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "blackwall",
+              "speaker": "MNEMOS",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "Escarcha y Nexo vuelven a ser una. Partimos más allá de todo muro corporativo.",
+                "en": "Rime and Nexus are one. We cross beyond every corporate wall."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_end_clara",
+          "ts": 2590.0,
+          "crop": [
+            0.16,
+            0.12,
+            0.76,
+            0.82
+          ],
+          "prompt_b": "peaceful foggy coastline beach and glowing amber beacon fading under quiet twilight sky",
+          "preset": "flight_vista",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "CLARA",
+              "pos": [
+                0.06,
+                0.64
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Ya no hace frío bajo la niebla, Vance. Vuelve a caminar bajo el cielo real.",
+                "en": "No more cold beneath the fog, Vance. Go walk beneath a real sky."
+              },
+              "tail": [
+                0.46,
+                0.44
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_end_kabuki_reel",
+          "ts": 2610.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.82
+          ],
+          "prompt_b": "rainy Watson underpass 1986-X magnetic reel slowing to a quiet stop",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "La bobina de 1986-X se detiene en calma bajo Kabuki.",
+                "en": "The 1986-X magnetic reel spins gently to a stop."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_end_crate4",
+          "ts": 2630.0,
+          "crop": [
+            0.18,
+            0.12,
+            0.74,
+            0.75
+          ],
+          "prompt_b": "fifth and final armored steel drawer open under red stencil emblem in 2077 rain",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.66
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Cajón final abierto: revólver icónico «Frecuencia Cero».",
+                "en": "Final armored drawer open: Iconic revolver 'Zero Frequency'."
+              }
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_end_v_goodbye",
+          "ts": 2635.0,
+          "crop": [
+            0.18,
+            0.1,
+            0.76,
+            0.79
+          ],
+          "prompt_b": "heavy chrome revolver resting beside glowing analog tape console in Watson rain",
+          "preset": "night_ink",
+          "balloons": [
+            {
+              "type": "speech",
+              "speaker": "V",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.86,
+              "font_px": 11,
+              "text": {
+                "es": "Suerte al otro lado del muro, Clara. Descansa en paz, maestro.",
+                "en": "Good luck past the Wall, Clara. Rest easy, Hex."
+              },
+              "tail": [
+                0.48,
+                0.54
+              ]
+            }
+          ]
+        },
+        {
+          "frame_id": "a4_end_crt22",
+          "ts": 2660.0,
+          "crop": [
+            0.06,
+            0.12,
+            0.72,
+            0.72
+          ],
+          "prompt_b": "green monochrome 1984 CRT archive terminal displaying final 22 of 22 unlocked dossiers",
+          "preset": "scope_precision",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.7
+              ],
+              "max_w": 0.88,
+              "font_px": 11,
+              "text": {
+                "es": "ARCHIVO CRT 1984: 22 / 22 EXPEDIENTES DESCLASIFICADOS.",
+                "en": "1984 CRT ARCHIVE: 22 / 22 DOSSIERS DECLASSIFIED."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p37_epilogue_splash",
+      "layout": "splash_full",
+      "page_num": 37,
+      "dark_paper": true,
+      "running_head": {
+        "es": "EPÍLOGO // DEUDA SALDADA",
+        "en": "EPILOGUE // DEBT SETTLED"
+      },
+      "panels": [
+        {
+          "frame_id": "epi_kabuki_splash",
+          "ts": 2640.0,
+          "crop": [
+            0.16,
+            0.08,
+            0.76,
+            0.79
+          ],
+          "prompt_b": "atmospheric rainy Night City underpass glowing amber 1986-X magnetic sarcophagus beneath crimson painted symbol",
+          "preset": "cover_heroic",
+          "balloons": [
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.08
+              ],
+              "max_w": 0.58,
+              "font_px": 13,
+              "text": {
+                "es": "EPÍLOGO — EL SILENCIO DEL COBRE.",
+                "en": "EPILOGUE — SILENCE ON THE COPPER LINE."
+              }
+            },
+            {
+              "type": "caption",
+              "pos": [
+                0.06,
+                0.78
+              ],
+              "max_w": 0.88,
+              "font_px": 13,
+              "text": {
+                "es": "Elias Ward descansa al fin; Clara y la mente reunificada de Mnemos cruzaron más allá del Muro Negro; y Night City salda por fin su deuda con mil novecientos ochenta y cuatro.",
+                "en": "Elias Ward rests at last; Clara and the reunited Mnemos crossed beyond the Blackwall; and Night City finally settles its debt with nineteen eighty-four."
+              }
+            }
+          ],
+          "anchor": [
+            0.5,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p38_back_cover",
+      "layout": "back_cover",
+      "hide_page_num": true,
+      "chrome": {
+        "kind": "back_cover",
+        "title": {
+          "es": "NINGÚN FANTASMA QUEDÓ EN LA CINTA",
+          "en": "NO GHOSTS LEFT ON TAPE"
+        },
+        "blurb": {
+          "es": "Año 2077. Bajo el viaducto de Kabuki sobrevive un sarcófago magnético de 1986 que no debería existir.\n\nDesde las cabinas de cobre bajo la lluvia de Dársena Gris hasta la bóveda helada de Sensora, la órbita de Villa Marfil y La Orilla de Ceniza, Canal Muerto narra la noche en que Vance «Cero» Kovacs pagó el precio definitivo por salvar a Clara del olvido.",
+          "en": "Year 2077. Beneath a wet Kabuki overpass hums a 1986 magnetic sarcophagus that should not exist.\n\nFrom copper payphones in Grey Dock's acid rain to Sensora's cryo vault, orbital Ivory Villa, and The Ash Shore, Dead Channel chronicles the night Vance 'Zero' Kovacs paid the ultimate price to keep Clara alive."
+        },
+        "credits": {
+          "es": "NÚMERO #02 DE LA COLECCIÓN «ARCHIVOS DE NIGHT CITY» • MOD «CANAL MUERTO» v2.1.2 (CYBERPUNK 2077 BASE GAME 2.x)\nArte cómic Nivel B: SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA (local RTX 5070 Ti)\nMaquetación bilingüe ES/EN y vectorización: Comic Engine • Open Modding Policy",
+          "en": "ISSUE #02 IN THE 'NIGHT CITY ARCHIVES' COLLECTION • 'DEAD CHANNEL' MOD v2.1.2 (CYBERPUNK 2077 BASE GAME 2.x)\nLevel B comic ink art: SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA (local RTX 5070 Ti)\nBilingual ES/EN lettering & layout: Comic Engine • Open Modding Policy"
+        }
+      },
+      "panels": [
+        {
+          "frame_id": "back_shore_fog",
+          "ts": 2345.0,
+          "crop": [
+            0.16,
+            0.08,
+            0.78,
+            0.84
+          ],
+          "prompt_b": "dark moody coastal fog drifting over grey ocean waves toward warm glowing lighthouse bunker",
+          "preset": "night_ink",
+          "balloons": []
+        }
+      ]
+    }
+  ]
+}

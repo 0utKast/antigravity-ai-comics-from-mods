@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Archivos de Night City #03 — Velo Carmesí</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@600;700&display=swap' rel='stylesheet'><style>
+@font-face { font-family: 'Bangers'; src: local('Bangers'), local('Bangers Regular'); }
+@font-face { font-family: 'BebasNeue'; src: local('Bebas Neue'), local('Bebas Neue Regular'); }
+@font-face { font-family: 'Bahnschrift'; src: local('Bahnschrift'), local('Barlow Condensed'), local('Segoe UI'); }
+@font-face { font-family: 'AgencyBold'; src: local('Agency FB Bold'), local('Bebas Neue'); }
+@font-face { font-family: 'ConsolasBold'; src: local('Consolas Bold'), local('JetBrains Mono Bold'); }
+@media screen {
+  html { scroll-behavior: smooth; }
+  body {
+    padding: 68px 10px 56px;
+    background: radial-gradient(circle at top center, #141c2b 0%, #090b10 62%);
+    font-family: 'Bahnschrift', 'Barlow Condensed', 'Segoe UI', sans-serif;
+  }
+  .comic-page {
+    margin: 26px auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    transform-origin: top center;
+  }
+  .web-reader-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 16px;
+    background: rgba(9, 13, 21, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .wrb-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wrb-title { font-weight: 700; color: #f8fafc; letter-spacing: 0.2px; }
+  .wrb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid #2b3b57;
+    background: #131c2c;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .wrb-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+  .wrb-btn.primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+  .wrb-btn.amber { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.4); color: #fde047; }
+  .wrb-counter {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #38bdf8;
+    min-width: 98px;
+    text-align: center;
+  }
+}
+@media print {
+  .web-reader-bar { display: none !important; }
+}
+
+@page {
+  size: 794px 1191px;
+  margin: 0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0d0e12;
+  font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.comic-page {
+  position: relative;
+  width: 794px;
+  height: 1191px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.comic-page:last-child { page-break-after: auto; break-after: auto; }
+.page-paper { background: #f6f4ec; }
+.page-dark { background: #0c0e14; }
+.panel-frame {
+  position: absolute;
+  border: 3px solid #090a0f;
+  background: #101218;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.22);
+}
+.panel-bleed {
+  position: absolute;
+  border: none;
+  background: #090a0f;
+  overflow: hidden;
+}
+.panel-poly-wrap {
+  position: absolute;
+  overflow: visible;
+}
+.poly-border {
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.tail-svg {
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+.balloon {
+  position: absolute;
+  z-index: 16;
+  line-height: 1.24;
+  letter-spacing: 0.1px;
+  word-wrap: break-word;
+}
+.b-speech {
+  background: #fffdf6;
+  color: #0b0c10;
+  border: 2.2px solid #0b0c10;
+  border-radius: 16px;
+  padding: 6px 10px 7px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 rgba(9,10,15,0.85);
+}
+.b-whisper {
+  background: #eef3fa;
+  color: #192434;
+  border: 2px dashed #506078;
+  border-radius: 16px;
+  padding: 6px 10px 7px;
+  font-style: italic;
+  font-weight: 600;
+}
+.b-holo {
+  background: rgba(10, 27, 42, 0.94);
+  color: #cbf7ff;
+  border: 2px solid #28e3ff;
+  border-radius: 7px;
+  padding: 6px 9px 7px;
+  font-family: 'ConsolasBold', 'Bahnschrift', monospace;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(40,227,255,0.45), 2px 2px 0 #04101a;
+}
+.b-blackwall {
+  background: rgba(24, 5, 10, 0.95);
+  color: #ffd9df;
+  border: 2px solid #ff2244;
+  border-radius: 4px;
+  padding: 6px 9px 7px;
+  font-family: 'ConsolasBold', 'Bahnschrift', monospace;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(255,34,68,0.55), 2px 2px 0 #090103;
+}
+.b-caption, .b-narration {
+  background: #fced58;
+  color: #0d0e12;
+  border: 2px solid #0b0c10;
+  border-radius: 2px;
+  padding: 5px 8px 6px;
+  font-family: 'Bahnschrift', sans-serif;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #0b0c10;
+}
+.b-sfx {
+  background: transparent;
+  color: #ffea3b;
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-shadow: -2px -2px 0 #090a0f, 2px -2px 0 #090a0f, -2px 2px 0 #090a0f, 2px 2px 0 #090a0f, 4px 4px 0 #e61938;
+  padding: 0;
+  border: none;
+}
+.spk-tag {
+  display: inline-block;
+  font-family: 'AgencyBold', 'BebasNeue', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+  border: 1px solid rgba(0,0,0,0.45);
+}
+.page-footer {
+  position: absolute;
+  left: 28px; right: 28px; bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'AgencyBold', 'Bahnschrift', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: #3a404f;
+  z-index: 20;
+}
+.page-dark .page-footer { color: #9ea8bd; }
+.pf-num {
+  background: #0d0f14;
+  color: #fcee0a;
+  padding: 1px 7px;
+  font-weight: 800;
+  border-radius: 2px;
+}
+/* Cover Chrome */
+.cover-top-grad {
+  position: absolute; left: 0; top: 0; width: 100%; height: 340px;
+  background: linear-gradient(180deg, rgba(6,8,14,0.90) 0%, rgba(6,8,14,0.62) 55%, rgba(6,8,14,0) 100%);
+  z-index: 12;
+}
+.cover-bottom-grad {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 220px;
+  background: linear-gradient(0deg, rgba(6,8,14,0.92) 0%, rgba(6,8,14,0.58) 55%, rgba(6,8,14,0) 100%);
+  z-index: 12;
+}
+.cover-header {
+  position: absolute; left: 32px; right: 32px; top: 28px; z-index: 18;
+}
+.cover-issue {
+  display: inline-block;
+  background: #fcee0a; color: #090a0f;
+  font-family: 'AgencyBold', sans-serif;
+  font-size: 13px; font-weight: 900; letter-spacing: 1.5px;
+  padding: 3px 10px; border: 2px solid #090a0f;
+  margin-bottom: 10px;
+}
+.cover-series {
+  font-family: 'AgencyBold', sans-serif;
+  font-size: 18px; letter-spacing: 4px;
+  color: #28e3ff; text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+}
+.cover-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 74px; line-height: 0.94; letter-spacing: 2px;
+  color: #fcee0a;
+  text-shadow: 4px 4px 0 #090a0f, -2px -2px 0 #090a0f, 0 0 22px rgba(252,238,10,0.35);
+  margin-top: 2px;
+}
+.cover-subtitle {
+  font-family: 'BebasNeue', 'AgencyBold', sans-serif;
+  font-size: 26px; letter-spacing: 2.5px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #090a0f;
+  margin-top: 4px;
+}
+.cover-footer {
+  position: absolute; left: 32px; right: 32px; bottom: 26px; z-index: 18;
+}
+.cover-tagline {
+  font-family: 'Bahnschrift', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: #f4f6fc;
+  background: rgba(9,11,17,0.82);
+  border-left: 5px solid #e61938;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+}
+.cover-badge {
+  font-family: 'ConsolasBold', monospace;
+  font-size: 11px; letter-spacing: 1.6px;
+  color: #a9b4c9;
+}
+/* Dossier Chrome */
+.dossier-banner {
+  position: absolute; left: 28px; top: 28px; width: 738px; height: 106px;
+  background: #0d1017; color: #f6f4ec;
+  border: 3px solid #090a0f;
+  border-left: 10px solid #fcee0a;
+  padding: 12px 18px;
+  z-index: 18;
+}
+.db-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 11px;
+  color: #28e3ff; letter-spacing: 1.8px;
+}
+.db-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 40px; letter-spacing: 1.5px; color: #fcee0a; line-height: 1.05;
+}
+.db-sub { font-size: 13px; color: #d6deec; font-weight: 600; }
+.dossier-label {
+  position: absolute; z-index: 18;
+  background: rgba(11, 13, 19, 0.90);
+  border: 1.5px solid #28e3ff;
+  padding: 5px 8px;
+  color: #f4f7fc;
+}
+.dl-name {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 17px; letter-spacing: 1px; color: #fcee0a; line-height: 1.0;
+}
+.dl-role { font-size: 10.5px; color: #cde8ff; font-weight: 600; }
+/* Act Opener Banner */
+.act-banner {
+  position: absolute; left: 42px; top: 42px; z-index: 18;
+  background: rgba(10, 12, 18, 0.92);
+  border: 2.5px solid #fcee0a;
+  border-left: 9px solid #e61938;
+  padding: 9px 16px;
+  box-shadow: 4px 4px 0 #090a0f;
+}
+.act-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 10.5px;
+  color: #28e3ff; letter-spacing: 1.5px;
+}
+.act-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 34px; letter-spacing: 1.2px; color: #fcee0a; line-height: 1.05;
+}
+/* Back Cover Chrome */
+.back-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,10,16,0.72) 0%, rgba(8,10,16,0.88) 55%, rgba(8,10,16,0.95) 100%);
+  z-index: 12;
+}
+.back-card {
+  position: absolute; left: 58px; right: 58px; top: 180px; bottom: 84px;
+  z-index: 18;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: rgba(13, 16, 24, 0.86);
+  border: 3px solid #fcee0a;
+  padding: 36px 34px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,0.7);
+}
+.back-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 12px;
+  color: #28e3ff; letter-spacing: 2px; margin-bottom: 8px;
+}
+.back-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 46px; color: #fcee0a; line-height: 1.05; margin-bottom: 18px;
+}
+.back-blurb {
+  font-size: 15.5px; line-height: 1.52; color: #eef2fa;
+  border-left: 4px solid #e61938; padding-left: 16px;
+}
+.back-credits {
+  font-family: 'ConsolasBold', monospace;
+  font-size: 11.5px; line-height: 1.5; color: #b7c3d8;
+  border-top: 1px solid #303a50; padding-top: 16px;
+}
+.back-barcode {
+  display: flex; justify-content: space-between;
+  background: #fcee0a; color: #090a0f;
+  font-family: 'AgencyBold', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 1.5px; padding: 6px 12px;
+}
+</style></head><body>
+<nav class='web-reader-bar' aria-label='Comic web reader navigation'><div class='wrb-group'><a class='wrb-btn' href='../../index.html'>← Portal del Curso</a><span class='wrb-title'>Archivos de Night City #03 — Velo Carmesí</span></div><div class='wrb-group'><button type='button' class='wrb-btn' id='wrbPrev'>▲ Ant.</button><span class='wrb-counter' id='wrbCounter'>1 / 38</span><button type='button' class='wrb-btn' id='wrbNext'>▼ Sig.</button></div><div class='wrb-group'><a class='wrb-btn primary' href='Crimson_Veil_Full_Comic_EN.html'>Read in English (EN)</a><a class='wrb-btn amber' href='https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Velo_Carmesi_Comic_Completo_ES.pdf' target='_blank' rel='noopener'>PDF</a><a class='wrb-btn amber' href='https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Velo_Carmesi_Comic_Completo_ES.cbz' target='_blank' rel='noopener'>CBZ</a></div></nav>
+<section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p01_cover_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+
+        <div class="cover-top-grad"></div>
+        <div class="cover-header">
+          <div class="cover-issue">NÚMERO #03 • NOVELA GRÁFICA</div>
+          <div class="cover-series">ARCHIVOS DE NIGHT CITY • 2077</div>
+          <div class="cover-title">VELO CARMESÍ</div>
+          <div class="cover-subtitle">SANGRE BAJO EL NEÓN</div>
+        </div>
+        <div class="cover-bottom-grad"></div>
+        <div class="cover-footer">
+          <div class="cover-tagline">La Luna significaba lo mismo en ambos lados de Watson: estoy despierta en la oscuridad, pero no puedo salir a la luz.</div>
+          <div class="cover-badge">CP2077 ARCHIVE EDITION &bull; 2077 NIGHT CITY</div>
+        </div>
+        
+
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:146px;width:362px;height:395px;"><img src="panels/p02_dossier_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:404px;top:146px;width:362px;height:395px;"><img src="panels/p02_dossier_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:555px;width:362px;height:395px;"><img src="panels/p02_dossier_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:404px;top:555px;width:362px;height:395px;"><img src="panels/p02_dossier_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:964px;width:738px;height:199px;"><img src="panels/p02_dossier_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+
+<div class="page-footer"><span>EXPEDIENTE CONFIDENCIAL // NOX-9</span><span class="pf-num">02</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p03_p0_moon_opener_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:456.4px;max-width:634.7px;font-size:11px;">22:05 — Night City rara vez avisa antes de sangrar, pero esa holollamada de Misty rompió la estática del desierto.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p03_p0_moon_opener_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:107.9px;top:677.2px;max-width:268.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>¿V? Gracias al cielo contestas. Ven al callejón trasero de Esoterica ya: desaparece gente y dejaron un altar con una carta manchada.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p03_p0_moon_opener_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:424.8px;top:994.0px;max-width:304.9px;font-size:11px;">Los carroñeros roban cromo a voces; nadie deja cirios húmedos antes del alba.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">PRÓLOGO &bull; BADLANDS Y CALLEJÓN DE ESOTERICA // 22:08</div>
+          <div class="act-title">LA LUNA MANCHADA</div>
+        </div>
+        
+<div class="page-footer"><span>PRÓLOGO // LA LUNA MANCHADA</span><span class="pf-num">03</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p04_p0_alley_shrine_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="340.8,81.0 367.5,183.4 356.5,78.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="340.8" y1="81.0" x2="356.5" y2="78.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:64.9px;top:57.6px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>No la toques todavía. Escanéala primero. La dejaron antes del alba sin que nadie viera quién fue.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p04_p0_alley_shrine_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:241.2px;top:469.4px;max-width:184.5px;font-size:20px;transform:rotate(-5deg);text-align:center;">¡ZZZT-SCAN!</div><div class="balloon b-caption" style="left:52.6px;top:662.3px;max-width:344.4px;font-size:11px;">Ópticas Kiroshi: lectura bioquímica sobre la carta.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p04_p0_alley_shrine_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:469.0px;top:640.0px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>No es sangre común: es hemoglobina sintética con porfirinas reactivas. Quien sangró sufriría quemaduras internas al sol.</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p04_p0_alley_shrine_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="161.3,845.4 179.7,948.4 177.3,843.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="161.3" y1="845.4" x2="177.3" y2="843.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.0px;top:822.6px;max-width:271.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Es de Lucía... la chica del abrigo verde que barre el escaparate.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p04_p0_alley_shrine_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="546.8,1021.6 544.6,941.0 530.9,1020.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="546.8" y1="1021.6" x2="530.9" y2="1020.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:376.5px;top:1015.0px;max-width:360.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Dos muescas con la uña en La Luna: «Estoy despierta en la oscuridad, sin poder salir a la luz».</div>
+
+<div class="page-footer"><span>PRÓLOGO // EL ALTAR DE ESOTERICA</span><span class="pf-num">04</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p05_p0_van_clue_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="194.4,97.0 215.2,271.6 210.3,95.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="194.4" y1="97.0" x2="210.3" y2="95.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:51.4px;top:74.4px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Tres noches sin volver a Kabuki. Y antes cayó Mateo, técnico nocturno de Northside.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p05_p0_van_clue_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="588.2,417.1 584.6,283.2 572.3,416.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="588.2" y1="417.1" x2="572.3" y2="416.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:450.2px;top:410.8px;max-width:289.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Un furgón negro sin matrícula vigiló esta esquina dos madrugadas y apagaron las farolas.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p05_p0_van_clue_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="170.3,685.9 189.3,858.9 186.2,684.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="170.3" y1="685.9" x2="186.2" y2="684.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:48.2px;top:663.4px;max-width:289.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Aceptó un tratamiento nocturno gratuito contra el smog... llamado «El Coro Pálido».</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p05_p0_van_clue_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="558.3,974.3 563.2,848.1 542.4,972.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="558.3" y1="974.3" x2="542.4" y2="972.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:399.4px;top:967.5px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Sube a la azotea cuando anochezca del todo. A las diez te muestro sus notas.</div>
+
+<div class="page-footer"><span>PRÓLOGO // EL CORO PÁLIDO</span><span class="pf-num">05</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p06_p0_nightfall_climb_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:57.6px;max-width:634.7px;font-size:11px;">22:00 EN PUNTO — La lluvia limpia el hollín sobre Little China mientras V sube a la sexta planta.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p06_p0_nightfall_climb_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:654.9px;max-width:634.7px;font-size:11px;">Donde las corporaciones cobran el oxígeno por minuto, la soledad recluta más rápido que la fuerza.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p06_p0_nightfall_climb_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="316.8,848.3 382.2,955.8 330.9,840.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="316.8" y1="848.3" x2="330.9" y2="840.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:822.6px;max-width:619.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Gracias por subir a las diez, V. Aquí arriba el tráfico no tapa lo que Lucía escribió.</div>
+
+<div class="page-footer"><span>PRÓLOGO // AZOTEA DE ESOTERICA</span><span class="pf-num">06</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p07_p0_tarot_spread_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="182.3,80.5 202.2,183.4 198.2,78.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="182.3" y1="80.5" x2="198.2" y2="78.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:57.6px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Me preguntó si uno puede entregar un trozo de sí mismo para no morir solo en esta ciudad.</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p07_p0_tarot_spread_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:424.8px;top:264.8px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Misty, no es magia ni maldición: es química sucia y porfirinas que hierven bajo luz UV.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p07_p0_tarot_spread_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="342.1,464.1 382.2,565.8 357.4,459.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="342.1" y1="464.1" x2="357.4" y2="459.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:57.5px;top:439.7px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Quienes aceptan esa sangre no huyen solo de la enfermedad: buscan pertenecer a algo que no los descarte al amanecer.</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p07_p0_tarot_spread_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:53.2px;top:822.6px;max-width:352.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Espera... gira La Torre. Hay cera pegada con arena grasa.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p07_p0_tarot_spread_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:478.4px;top:1029.8px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Residuo petroquímico bajo 365 nm: viene de los campos petrolíferos abandonados de Northside.</div>
+
+<div class="page-footer"><span>PRÓLOGO // TRES ARCANOS BAJO LA LLUVIA</span><span class="pf-num">07</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p08_p0_arcana_ui_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="216.7,109.3 239.2,351.4 232.7,108.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="216.7" y1="109.3" x2="232.7" y2="108.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:54.4px;top:86.8px;max-width:378.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>La Luna, el Colgado invertido y la Torre apuntan al mismo sitio. Tráela de vuelta antes del relevo.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p08_p0_arcana_ui_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:494.3px;top:49.7px;max-width:251.7px;font-size:11px;">LENTE FORENSE // CÓDICE DE ARCANOS Y TRAZA NOX-9.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p08_p0_arcana_ui_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:494.3px;top:647.2px;max-width:251.7px;font-size:11px;">Lámpara 365 nm: fotólisis oxidativa apaga regeneración nocturna.</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p08_p0_arcana_ui_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:1038.8px;max-width:619.9px;font-size:11px;">Campos petrolíferos de Northside — medianoche cerrado.</div>
+
+<div class="page-footer"><span>PRÓLOGO // CARTA FORENSE UV</span><span class="pf-num">08</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p09_p0_northside_uv_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:57.5px;top:56.4px;max-width:634.7px;font-size:11px;">Un santuario clandestino bajo bombas oxidadas, protegido por un emisor UV de 365 nm.</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p09_p0_northside_uv_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:51.8px;top:408.3px;max-width:341.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fb7185;color:#0d0f14;">ACÓLITO</span>¡La noche pertenece al Coro! ¡Arrodíllate o sangra sobre el polvo!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p09_p0_northside_uv_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:407.8px;top:424.6px;max-width:183.2px;font-size:24px;transform:rotate(-8deg);text-align:center;">¡BLAMM!</div><div class="balloon b-speech" style="left:383.4px;top:618.6px;max-width:350.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>¡Sus heridas se cierran solas! ¡Sobrecarga ese emisor UV!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p09_p0_northside_uv_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:397.0px;top:813.8px;max-width:332.1px;font-size:24px;transform:rotate(6deg);text-align:center;">¡KKK-ZAP!</div><div class="balloon b-caption" style="left:64.9px;top:1041.2px;max-width:619.9px;font-size:11px;">Fotólisis UV 365 nm: cromo dérmico frito al instante.</div>
+
+<div class="page-footer"><span>PRÓLOGO // ULTRAVIOLETA SOBRE NORTHSIDE</span><span class="pf-num">09</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:370px;"><img src="panels/p10_p0_closure_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.5px;top:57.6px;max-width:343.2px;font-size:11px;">Vial vacío NOX-9 + albarán: «Sujeto L-14 — Lucía Reyes. Trasladar antes del relevo».</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:370px;"><img src="panels/p10_p0_closure_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:450.2px;top:272.2px;max-width:289.0px;font-size:11px;">Recuperada del alijo: hoja neurotóxica «Colmillo Pálido» (+1.200 €$).</div><div class="panel-frame" style="left:28px;top:410px;width:316px;height:371px;"><img src="panels/p10_p0_closure_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.0px;top:439.7px;max-width:265.4px;font-size:11px;">Sigue viva. Regreso bajo la lluvia a Little China.</div><div class="panel-frame" style="left:356px;top:410px;width:410px;height:371px;"><img src="panels/p10_p0_closure_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="531.3,462.7 552.8,565.8 547.2,460.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="531.3" y1="462.7" x2="547.2" y2="460.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:380.6px;top:439.7px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>¿Sigue con vida? Gracias al cielo, V. Ese lote médico demuestra que aún llegamos a tiempo.</div><div class="panel-frame" style="left:28px;top:793px;width:363px;height:370px;"><img src="panels/p10_p0_closure_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:49.8px;top:1029.8px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Vik y tus contactos pueden rastrear quién firmó este lote NOX-9.</div><div class="panel-frame" style="left:403px;top:793px;width:363px;height:370px;"><img src="panels/p10_p0_closure_p5.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="557.3,845.5 577.2,955.8 573.2,843.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="557.3" y1="845.5" x2="573.2" y2="843.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:822.6px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>En cuanto sepamos quién firma la fórmula, iremos a por Lucía.</div>
+
+<div class="page-footer"><span>CIERRE PRÓLOGO // COLMILLO PÁLIDO</span><span class="pf-num">10</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p11_a1_nox9_opener_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:72.3px;top:75.6px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Un viejo archivero de BioTechnica reconoció la firma NOX-9-K4: Dr. Adrián Valdés. Saltó una baliza en el canal de Kabuki.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p11_a1_nox9_opener_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:46.2px;top:994.0px;max-width:312.2px;font-size:11px;">Lote NOX-9-K4 — Rastro vivo hacia el muelle de drenaje.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p11_a1_nox9_opener_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:424.8px;top:994.0px;max-width:304.9px;font-size:11px;">Niebla negra sobre el hormigón húmedo de Kabuki.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACTO I &bull; CANAL DE KABUKI Y LITTLE CHINA // 22:45</div>
+          <div class="act-title">EL PULSO DEL LOTE NOX-9</div>
+        </div>
+        
+<div class="page-footer"><span>ACTO I // EL PULSO DEL LOTE NOX-9</span><span class="pf-num">11</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p12_a1_kabuki_canal_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.5px;top:74.4px;max-width:335.4px;font-size:11px;">Muelle de drenaje: tres rastros abandonados a toda prisa bajo la neblina.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p12_a1_kabuki_canal_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:446.8px;top:410.8px;max-width:295.7px;font-size:11px;">Nevera criogénica de BioTechnica raspada a cuchillo: frascos NOX-9-K4 y fichas L-14 / M-09.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p12_a1_kabuki_canal_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:48.2px;top:663.4px;max-width:295.7px;font-size:11px;">La Suma Sacerdotisa invertida — con la licencia médica revocada de Adrián Valdés grapada detrás.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p12_a1_kabuki_canal_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:578.8px;top:706.9px;max-width:175.5px;font-size:20px;transform:rotate(5deg);text-align:center;">¡PING-LOCK!</div><div class="balloon b-caption" style="left:395.5px;top:989.2px;max-width:327.6px;font-size:11px;">No era culto: era una amenaza directa.</div>
+
+<div class="page-footer"><span>ACTO I // ALTAR DEL CANAL DE KABUKI</span><span class="pf-num">12</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p13_a1_littlechina_alley_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:57.6px;max-width:649.4px;font-size:11px;">La baliza de microondas tarda cinco segundos en triangular un patio cerrado al sur de Little China.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p13_a1_littlechina_alley_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:662.3px;max-width:619.9px;font-size:11px;">Lejos de las avenidas, detrás de puestos de fideos y tuberías muertas...</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p13_a1_littlechina_alley_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="311.4,851.7 515.1,948.4 318.8,837.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="311.4" y1="851.7" x2="318.8" y2="837.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:822.6px;max-width:619.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>¡Quietos—no des un paso más! Si te manda La Cantora a callarme, dispara de una vez.</div>
+
+<div class="page-footer"><span>ACTO I // PATIO SUR DE LITTLE CHINA</span><span class="pf-num">13</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p14_a1_valdes_truth_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:64.9px;top:57.6px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Tranquilo, Adrián. No soy del Coro Pálido. Vengo por el lote NOX-9-K4, por Lucía Reyes y por Mateo.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p14_a1_valdes_truth_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="200.0,465.2 257.6,565.8 214.4,458.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="200.0" y1="465.2" x2="214.4" y2="458.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:48.5px;top:439.7px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Creé NOX-9 para salvar pulmones obreros sin cromo caro.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p14_a1_valdes_truth_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="598.6,663.1 620.6,558.4 583.3,658.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="598.6" y1="663.1" x2="583.3" y2="658.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:465.8px;top:654.9px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Las porfirinas saturaron la piel: el sol convertía cada capilar en ácido y BioTechnica me echó.</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p14_a1_valdes_truth_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="161.4,845.8 186.0,955.8 177.2,843.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="161.4" y1="845.8" x2="177.2" y2="843.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.0px;top:822.6px;max-width:271.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Vendí las patentes a la Dra. Helena Solís creyendo que depuraría el compuesto.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p14_a1_valdes_truth_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="545.8,1025.0 585.6,941.0 532.0,1017.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="545.8" y1="1025.0" x2="532.0" y2="1017.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:376.5px;top:1015.0px;max-width:360.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Se autonombró «La Cantora» e hizo del miedo al alba una jaula química semanal.</div>
+
+<div class="page-footer"><span>ACTO I // LA CONFESIÓN DE VALDÉS</span><span class="pf-num">14</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p15_a1_valdes_mercy_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="197.6,280.4 216.8,183.4 182.2,276.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="197.6" y1="280.4" x2="182.2" y2="276.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:46.2px;top:272.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Bajo diálisis profunda dibujan Arcanos y oyen un coro resonando desde un búnker en las Badlands.</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p15_a1_valdes_mercy_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="572.9,288.1 599.0,183.4 557.7,283.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="572.9" y1="288.1" x2="557.7" y2="283.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:279.6px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Solís vigilaba Esoterica como si la tienda de Misty resonara con esa misma frecuencia.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p15_a1_valdes_mercy_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:64.9px;top:439.7px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Aún puedes deshacer parte de esto, Adrián. Dame tus códigos, el muelle oeste y los archivos NOX-9. Voy a sacar a Lucía y Mateo.</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p15_a1_valdes_mercy_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="207.9,846.3 238.0,948.4 223.6,842.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="207.9" y1="846.3" x2="223.6" y2="842.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:53.2px;top:822.6px;max-width:361.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Gracias por escuchar antes de juzgar. Coge el pincho de la mesa.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p15_a1_valdes_mercy_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="604.0,1023.7 625.2,941.0 589.0,1018.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="604.0" y1="1023.7" x2="589.0" y2="1018.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:475.3px;top:1015.0px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#38bdf8;color:#0d0f14;">VALDÉS</span>Santo y seña nocturno: «La sombra bebe antes del alba». Y cuidado... dicen que terminó el suero NOX-9B sin porfirinas.</div>
+
+<div class="page-footer"><span>ACTO I // EL CORO EN LAS BADLANDS</span><span class="pf-num">15</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:375px;"><img src="panels/p16_a1_pier_transit_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:58.0px;max-width:619.9px;font-size:11px;">Pincho cifrado cargado tras las ópticas.</div><div class="panel-frame" style="left:28px;top:415px;width:290px;height:368px;"><img src="panels/p16_a1_pier_transit_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:42.5px;top:665.2px;max-width:249.4px;font-size:11px;">Sin desenfundar. Un farol limpio ahorra sangre.</div><div class="panel-frame" style="left:28px;top:795px;width:290px;height:368px;"><img src="panels/p16_a1_pier_transit_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:45.4px;top:1045.2px;max-width:243.6px;font-size:11px;">Muelle Oeste de Watson — 23:26.</div><div class="panel-frame" style="left:330px;top:415px;width:436px;height:748px;"><img src="panels/p16_a1_pier_transit_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:356.2px;top:474.8px;max-width:375.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Torres UV de 365 nm flanqueando la pasarela y tres centinelas en puerta. Hora de probar el santo y seña.</div>
+
+<div class="page-footer"><span>ACTO I // RUMBO AL MUELLE OESTE</span><span class="pf-num">16</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p17_a1_pier_stealth_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="216.7,109.0 230.4,351.4 232.7,108.6" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="216.7" y1="109.0" x2="232.7" y2="108.6" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:54.4px;top:86.8px;max-width:378.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fb7185;color:#0d0f14;">CENTINELA</span>Alto ahí, sangre tibia. Nadie pisa el muelle criogénico sin pronunciar el velo de La Cantora.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p17_a1_pier_stealth_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:494.3px;top:259.0px;max-width:251.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>«La sombra bebe antes del alba». El doctor Valdés me envía a verificar el manifiesto nocturno.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p17_a1_pier_stealth_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="599.9,452.7 617.3,560.3 615.9,451.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="599.9" y1="452.7" x2="615.9" y2="451.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:497.2px;top:430.0px;max-width:246.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fb7185;color:#0d0f14;">CENTINELA</span>Que el frío te guarde, iniciado. La terminal del fondo está abierta para el relevo.</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p17_a1_pier_stealth_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:806.0px;max-width:649.4px;font-size:11px;">CERO DISPAROS. LEDGER COPIADO: Sujeto L-14 y M-09 rumbo a las Badlands...</div>
+
+<div class="page-footer"><span>ACTO I // LA SOMBRA BEBE ANTES DEL ALBA</span><span class="pf-num">17</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p18_a1_nexus_return_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.5px;top:74.4px;max-width:343.2px;font-size:11px;">ÚLTIMA LÍNEA DEL REGISTRO: «ESOTERICA DE MISTY // DESIGNACIÓN: NEXO DE SILENCIO — VIGILANCIA PRIORITARIA».</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p18_a1_nexus_return_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:446.8px;top:422.4px;max-width:289.0px;font-size:11px;">Si Solís acaba el NOX-9B sin porfirinas, la luz UV dejará de frenar al Coro.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p18_a1_nexus_return_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:48.2px;top:989.2px;max-width:282.2px;font-size:11px;">Regreso urgente a Little China antes de que cierren la trampa.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p18_a1_nexus_return_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="542.4,686.0 563.2,848.1 558.3,684.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="542.4" y1="686.0" x2="558.3" y2="684.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:399.4px;top:663.4px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>¡Has vuelto intacto del Muelle Oeste! Dime qué encontraste en ese registro.</div>
+
+<div class="page-footer"><span>ACTO I // NEXO DE SILENCIO</span><span class="pf-num">18</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p19_a1_debrief_weapon_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="349.4,81.5 382.2,183.4 364.9,77.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="349.4" y1="81.5" x2="364.9" y2="77.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:64.9px;top:57.6px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>¿«Nexo de Silencio»? Si termina el suero NOX-9B, cerrará Esoterica como tapó cada puerta detrás de Lucía.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p19_a1_debrief_weapon_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="199.3,462.9 224.8,573.2 215.1,460.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="199.3" y1="462.9" x2="215.1" y2="460.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:48.5px;top:439.7px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Voy a bajar la verja con Vik y triangular los repetidores del desierto.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p19_a1_debrief_weapon_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:465.8px;top:654.9px;max-width:278.1px;font-size:11px;">CIERRE ACTO I: +2.500 €$ y pistola silenciada «Velo Silencioso» (Nue neurotóxica).</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p19_a1_debrief_weapon_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:47.0px;top:1029.8px;max-width:271.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Baja las persianas y ten el holo cerca, Misty. En cuanto fijes ese búnker, voy a las Badlands.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p19_a1_debrief_weapon_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:376.5px;top:815.2px;max-width:360.8px;font-size:11px;">ARCHIVO DE MISIÓN: SEÑALES TRIANGULADAS AL SUR DE BIOTECHNICA FLATS.</div>
+
+<div class="page-footer"><span>CIERRE ACTO I // VELO SILENCIOSO</span><span class="pf-num">19</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p20_a2_badlands_opener_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:190.4px;top:75.6px;max-width:546.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>¡Triangulado! El convoy nocturno hizo parada en un patio de servicio de las Llanuras de BioTechnica antes de bajar al búnker.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p20_a2_badlands_opener_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:46.2px;top:994.0px;max-width:312.2px;font-size:11px;">Dejando atrás los neones de Night City hacia el viento rojo del sur.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p20_a2_badlands_opener_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:424.8px;top:994.0px;max-width:304.9px;font-size:11px;">Rumbo al sur en la Apollo — último rastro del convoy L-14.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACTO II &bull; LLANURAS DE BIOTECHNICA // NOCHE</div>
+          <div class="act-title">LITURGIA DE CENIZA</div>
+        </div>
+        
+<div class="page-footer"><span>ACTO II // LITURGIA DE CENIZA</span><span class="pf-num">20</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p21_a2_flats_ride_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:57.6px;max-width:634.7px;font-size:11px;">22:26 — Más allá de los invernaderos de proteína y las antenas ciegas...</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p21_a2_flats_ride_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:662.3px;max-width:649.4px;font-size:11px;">Bengalas rojas en un patio de servicio cerrado: un equipo de limpieza aún custodia la carga.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p21_a2_flats_ride_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:72.3px;top:1044.6px;max-width:605.2px;font-size:11px;">Aquí fuera nadie pide santo y seña.</div>
+
+<div class="page-footer"><span>ACTO II // LLANURAS DE BIOTECHNICA</span><span class="pf-num">21</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p22_a2_flats_ambush_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:116.6px;top:84.8px;max-width:332.1px;font-size:26px;transform:rotate(-8deg);text-align:center;">¡KA-BOOM!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p22_a2_flats_ambush_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:51.8px;top:408.3px;max-width:333.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fb7185;color:#0d0f14;">CORO</span>¡Quemen las pruebas y cubran el remolque!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p22_a2_flats_ambush_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:570.6px;top:424.6px;max-width:183.2px;font-size:22px;transform:rotate(6deg);text-align:center;">¡BLAM-BLAM!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p22_a2_flats_ambush_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:64.9px;top:1041.2px;max-width:619.9px;font-size:11px;">Último centinela abatido junto al remolque.</div>
+
+<div class="page-footer"><span>ACTO II // TIROTEO EN EL CONVOY</span><span class="pf-num">22</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p23_a2_yard_sweep_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:82.6px;top:120.8px;max-width:175.5px;font-size:24px;transform:rotate(-6deg);text-align:center;">¡KRAK!</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p23_a2_yard_sweep_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:450.2px;top:422.4px;max-width:282.2px;font-size:11px;">Olor a pólvora fría y cable criogénico roto.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p23_a2_yard_sweep_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:44.8px;top:663.4px;max-width:295.7px;font-size:11px;">Silencio en la grava. Tres piezas cuentan qué ocurrió aquí hace dos noches.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p23_a2_yard_sweep_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:395.5px;top:989.2px;max-width:343.2px;font-size:11px;">Crio-cápsula abierta: «Sujeto L-14 — Lucía Reyes» junto a muestras NOX-9B.</div>
+
+<div class="page-footer"><span>ACTO II // REGISTRO DEL PATIO</span><span class="pf-num">23</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:420px;height:360px;"><img src="panels/p24_a2_mateo_clue_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:49.0px;top:56.8px;max-width:369.6px;font-size:11px;">Cables de alimentación cortados a propósito junto a otra carta de La Luna.</div><div class="panel-frame" style="left:460px;top:28px;width:306px;height:360px;"><img src="panels/p24_a2_mateo_clue_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:475.3px;top:265.6px;max-width:269.3px;font-size:11px;">Placa rota de Mateo (M-09): saboteó el transporte para dar a Lucía ocasión de huir. Solís lo ejecutó aquí.</div><div class="panel-frame" style="left:28px;top:400px;width:330px;height:360px;"><img src="panels/p24_a2_mateo_clue_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:199.6px;top:457.6px;max-width:148.5px;font-size:20px;transform:rotate(-5deg);text-align:center;">¡BEEP-PING!</div><div class="balloon b-caption" style="left:47.8px;top:428.8px;max-width:264.0px;font-size:11px;">Caja repetidora aún caliente.</div><div class="panel-frame" style="left:370px;top:400px;width:396px;height:360px;"><img src="panels/p24_a2_mateo_clue_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:389.8px;top:637.6px;max-width:348.5px;font-size:11px;">1 km al noreste: bajo la vieja planta geotérmica cerrada.</div><div class="panel-frame" style="left:28px;top:772px;width:738px;height:391px;"><img src="panels/p24_a2_mateo_clue_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:64.9px;top:803.3px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Mateo no murió en vano. Vamos a por Lucía al pozo geotérmico y cerraremos ese búnker para siempre.</div>
+
+<div class="page-footer"><span>ACTO II // EL SACRIFICIO DE MATEO</span><span class="pf-num">24</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p25_a2_geothermal_ride_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:57.6px;max-width:634.7px;font-size:11px;">23:23 — Rumbo al noreste por terreno quebrado de ceniza y grava.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p25_a2_geothermal_ride_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:662.3px;max-width:634.7px;font-size:11px;">La vieja central geotérmica se alza como una fundición dormida...</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p25_a2_geothermal_ride_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:72.3px;top:1044.6px;max-width:619.9px;font-size:11px;">...protegida fuera por otro emisor UV de 365 nm y escolta armada.</div>
+
+<div class="page-footer"><span>ACTO II // PLANTA GEOTÉRMICA</span><span class="pf-num">25</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p26_a2_geo_battle_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:101.8px;top:77.7px;max-width:332.1px;font-size:22px;transform:rotate(-7deg);text-align:center;">¡ZZZT-FUEGO!</div><div class="balloon b-caption" style="left:64.9px;top:269.4px;max-width:619.9px;font-size:11px;">Cae la regeneración bajo la descarga UV.</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p26_a2_geo_battle_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:234.4px;top:448.7px;max-width:178.7px;font-size:24px;transform:rotate(7deg);text-align:center;">¡KRAAAK!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p26_a2_geo_battle_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:416.0px;top:424.6px;max-width:183.2px;font-size:26px;transform:rotate(-6deg);text-align:center;">¡KABOOOOM!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p26_a2_geo_battle_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:64.9px;top:1041.2px;max-width:590.4px;font-size:11px;">Patio exterior asegurado.</div>
+
+<div class="page-footer"><span>ACTO II // ASALTO AL PERÍMETRO</span><span class="pf-num">26</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:375px;"><img src="panels/p27_a2_hatch_approach_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:58.0px;max-width:634.7px;font-size:11px;">Últimos centinelas neutralizados entre los contenedores.</div><div class="panel-frame" style="left:28px;top:415px;width:290px;height:368px;"><img src="panels/p27_a2_hatch_approach_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:42.5px;top:665.2px;max-width:243.6px;font-size:11px;">Escotilla acorazada al fondo del patio.</div><div class="panel-frame" style="left:28px;top:795px;width:290px;height:368px;"><img src="panels/p27_a2_hatch_approach_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:42.5px;top:1045.2px;max-width:243.6px;font-size:11px;">Alguien espera junto al acceso...</div><div class="panel-frame" style="left:330px;top:415px;width:436px;height:748px;"><img src="panels/p27_a2_hatch_approach_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="514.9,497.3 539.3,744.1 530.9,496.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="514.9" y1="497.3" x2="530.9" y2="496.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:356.2px;top:474.8px;max-width:375.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#34d399;color:#0d0f14;">LUCÍA</span>¡¿V?! ¡Sabía que Misty leería las dos muescas de La Luna!</div>
+
+<div class="page-footer"><span>ACTO II // ACCESO AL BÚNKER</span><span class="pf-num">27</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p28_a2_lucia_reunion_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:64.9px;top:57.6px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Misty puso medio Watson patas arriba para encontrarte. Estás a salvo arriba; dime qué hay ahí abajo.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p28_a2_lucia_reunion_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="203.3,462.7 224.8,565.8 219.2,460.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="203.3" y1="462.7" x2="219.2" y2="460.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:52.6px;top:439.7px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#34d399;color:#0d0f14;">LUCÍA</span>Mateo descubrió la trampa química y cortó la energía de mi cápsula para que huyera.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p28_a2_lucia_reunion_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="598.9,647.0 601.7,558.4 583.0,645.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="598.9" y1="647.0" x2="583.0" y2="645.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:465.8px;top:640.0px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#34d399;color:#0d0f14;">LUCÍA</span>El biorreactor inferior lleva el NOX-9B sin porfirinas al 98 %. Ya ordenaron borrar Esoterica.</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p28_a2_lucia_reunion_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:47.0px;top:822.6px;max-width:271.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Quédate cubierta detrás de la barrera exterior. Bajo a cerrar ese laboratorio.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p28_a2_lucia_reunion_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="547.2,1037.0 552.8,948.4 531.4,1034.6" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="547.2" y1="1037.0" x2="531.4" y2="1034.6" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:380.6px;top:1029.8px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#34d399;color:#0d0f14;">LUCÍA</span>Cuidado abajo: dos subniveles llenos de luz negra y escoltas de Solís.</div>
+
+<div class="page-footer"><span>ACTO II // ENCUENTRO CON LUCÍA (L-14)</span><span class="pf-num">28</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p29_a2_sub1_dialysis_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:50.0px;top:86.8px;max-width:378.4px;font-size:11px;">SUBNIVEL -1 (ALA DE DIÁLISIS) — Olor a hierro, lejía e incienso rancio.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p29_a2_sub1_dialysis_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:494.3px;top:273.5px;max-width:246.0px;font-size:11px;">1/4 — Relé de sellado criogénico purgado.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p29_a2_sub1_dialysis_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:494.3px;top:647.2px;max-width:246.0px;font-size:11px;">2/4 — A la carga por el emisor UV del pasillo.</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p29_a2_sub1_dialysis_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:131.3px;top:837.1px;max-width:332.1px;font-size:22px;transform:rotate(-6deg);text-align:center;">¡UV FLASH!</div>
+
+<div class="page-footer"><span>ACTO II // SUBNIVEL -1: ALA DE DIÁLISIS</span><span class="pf-num">29</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p30_a2_sub1_battle_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:64.9px;top:56.4px;max-width:634.7px;font-size:11px;">3/4 — Cazando a los acosadores bajo el resplandor violeta.</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p30_a2_sub1_battle_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:234.4px;top:448.7px;max-width:178.7px;font-size:24px;transform:rotate(6deg);text-align:center;">¡TAK-TAK!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p30_a2_sub1_battle_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:416.0px;top:432.7px;max-width:183.2px;font-size:24px;transform:rotate(-8deg);text-align:center;">¡KRAKOOM!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p30_a2_sub1_battle_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:64.9px;top:1041.2px;max-width:634.7px;font-size:11px;">4/4 — Escotilla abierta hacia Subnivel -2: El Santuario Carmesí.</div>
+
+<div class="page-footer"><span>ACTO II // COMBATE EN DIÁLISIS</span><span class="pf-num">30</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p31_a2_sub2_sanctum_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:57.6px;max-width:649.4px;font-size:11px;">SUBNIVEL -2 — Un zumbido grave hace vibrar las placas Kiroshi bajo el suelo.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p31_a2_sub2_sanctum_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:411.8px;top:469.4px;max-width:332.1px;font-size:22px;transform:rotate(5deg);text-align:center;">¡ZZZT-365NM!</div><div class="balloon b-caption" style="left:64.9px;top:654.9px;max-width:634.7px;font-size:11px;">Sobrecarga UV en el corredor: vanguardia cegada sin regeneración.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p31_a2_sub2_sanctum_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:1044.6px;max-width:649.4px;font-size:11px;">Al otro lado de las cortinas de plástico espera la terraza del reactor: Estudio NOX-9B.</div>
+
+<div class="page-footer"><span>ACTO II // SUBNIVEL -2: SANTUARIO CARMESÍ</span><span class="pf-num">31</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p32_a2_cantor_splash_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.6px;top:95.3px;max-width:571.7px;font-size:13px;">ESTUDIO NOX-9B — DRA. HELENA SOLÍS («LA CANTORA»).</div><div class="balloon b-caption" style="left:47.6px;top:952.8px;max-width:698.7px;font-size:13px;">Entre maniquíes mudos, servidores rojos y camillas de ensayo aguarda la arquitecta del Coro Pálido.</div>
+
+<div class="page-footer"><span>ACTO II // ESTUDIO NOX-9B</span><span class="pf-num">32</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p33_a2_solis_debate_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="182.3,79.4 187.7,183.4 198.3,79.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="182.3" y1="79.4" x2="198.3" y2="79.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:57.6px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#f43f5e;color:#ffffff;">SOLÍS</span>Así que eres el sabueso de Misty Olszewski. Esperaba limpieza de BioTechnica o pánico de Valdés, no sentimentalismos.</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p33_a2_solis_debate_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:421.1px;top:264.8px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Valdés creó NOX-9 para curar pulmones. Tú lo convertiste en secta y ejecutaste a Mateo al marcharse.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p33_a2_solis_debate_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="349.2,462.5 367.5,565.8 365.1,460.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="349.2" y1="462.5" x2="365.1" y2="460.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:64.9px;top:439.7px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#f43f5e;color:#ffffff;">SOLÍS</span>BioTechnica dejó asfixiarse a los obreros de Watson sin cromo. Yo les di regeneración y pertenencia; Mateo rompió el juramento.</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p33_a2_solis_debate_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:53.2px;top:822.6px;max-width:361.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Se acabó comerciar con venas ajenas. Me llevo NOX-9B vivo para Valdés y saco a Lucía.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p33_a2_solis_debate_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="604.8,1036.2 600.8,948.4 588.8,1035.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="604.8" y1="1036.2" x2="588.8" y2="1035.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:478.4px;top:1029.8px;max-width:263.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#f43f5e;color:#ffffff;">SOLÍS</span>¡Entonces arde bajo el Coro Pálido! ¡Sellen la terraza y manténganlo lejos del núcleo!</div>
+
+<div class="page-footer"><span>ACTO II // LA CANTORA Y EL SEGUNDO SUERO</span><span class="pf-num">33</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p34_a2_nox9b_showdown_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:116.6px;top:84.8px;max-width:332.1px;font-size:24px;transform:rotate(-7deg);text-align:center;">¡BRECHA!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p34_a2_nox9b_showdown_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:51.8px;top:408.3px;max-width:341.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#f43f5e;color:#ffffff;">SOLÍS</span>¡Fase Dos en la puerta! ¡No dejaré que nos devuelvan a las sombras!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p34_a2_nox9b_showdown_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:562.5px;top:416.6px;max-width:183.2px;font-size:24px;transform:rotate(6deg);text-align:center;">¡ZZZT-ARCO!</div><div class="balloon b-caption" style="left:379.4px;top:634.7px;max-width:358.2px;font-size:11px;">Trípode UV destrozado: el arco violeta fríe el visor de La Cantora.</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p34_a2_nox9b_showdown_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:146.1px;top:830.1px;max-width:332.1px;font-size:26px;transform:rotate(-6deg);text-align:center;">¡KRAKOOM!</div>
+
+<div class="page-footer"><span>ACTO II // DUELO POR EL NÚCLEO NOX-9B</span><span class="pf-num">34</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p35_a2_ending_a_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.5px;top:74.4px;max-width:335.4px;font-size:11px;">Helena Solís cae junto al terminal del reactor.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p35_a2_ending_a_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:450.2px;top:422.4px;max-width:282.2px;font-size:11px;">Sin refuerzos. La cámara central queda abierta.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p35_a2_ending_a_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:44.8px;top:663.4px;max-width:295.7px;font-size:11px;">ELECCIÓN FINAL A — EL SEGUNDO SUERO: Fórmula NOX-9B depurada extraída intacta para Valdés y Vik.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p35_a2_ending_a_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:395.5px;top:989.2px;max-width:327.6px;font-size:11px;">Lucía podrá volver a caminar bajo el sol.</div>
+
+<div class="page-footer"><span>FINAL A // EL SEGUNDO SUERO</span><span class="pf-num">35</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:370px;"><img src="panels/p36_a2_extraction_home_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:51.4px;top:57.6px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Se acabó, Lucía. Tengo la fórmula NOX-9B intacta. Volvemos a Little China.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:370px;"><img src="panels/p36_a2_extraction_home_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:446.8px;top:279.6px;max-width:282.2px;font-size:11px;">El culto del búnker queda enterrado en ceniza.</div><div class="panel-frame" style="left:28px;top:410px;width:316px;height:371px;"><img src="panels/p36_a2_extraction_home_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.0px;top:439.7px;max-width:265.4px;font-size:11px;">De regreso a Watson bajo la lluvia tibia.</div><div class="panel-frame" style="left:356px;top:410px;width:410px;height:371px;"><img src="panels/p36_a2_extraction_home_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:380.6px;top:662.3px;max-width:344.4px;font-size:11px;">Ya no esperan furgones negros sin matrícula.</div><div class="panel-frame" style="left:28px;top:793px;width:363px;height:370px;"><img src="panels/p36_a2_extraction_home_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:46.2px;top:822.6px;max-width:312.2px;font-size:11px;">La Luna sigue sobre el paño, pero ya no es un grito de auxilio.</div><div class="panel-frame" style="left:403px;top:793px;width:363px;height:370px;"><img src="panels/p36_a2_extraction_home_p5.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="571.9,1032.1 519.2,948.4 557.7,1039.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="571.9" y1="1032.1" x2="557.7" y2="1039.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:421.1px;top:1029.8px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#34d399;color:#0d0f14;">LUCÍA</span>No sé cómo darte las gracias, V... oír la lluvia sin temer el alba parecía imposible.</div>
+
+<div class="page-footer"><span>RETORNO // HACIA LITTLE CHINA</span><span class="pf-num">36</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p37_epilogue_splash_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="332.7,118.7 412.9,524.0 348.5,115.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="332.7" y1="118.7" x2="348.5" y2="115.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.6px;top:95.3px;max-width:651.1px;font-size:12px;text-align:center;"><span class="spk-tag" style="background:#c084fc;color:#0d0f14;">MISTY</span>Vik y Valdés ya revisan tu fórmula NOX-9B. Toma «Alba Carmesí» y 4.000 €$: mañana abrimos la verja y Mateo no murió en vano.</div><div class="balloon b-caption" style="left:47.6px;top:952.8px;max-width:698.7px;font-size:13px;">EPÍLOGO — En Night City casi nadie pregunta por qué desaparece la gente entre turnos. Esta noche, un escaparate de Little China cumplió su promesa.</div>
+
+<div class="page-footer"><span>EPÍLOGO // ALBA CARMESÍ</span><span class="pf-num">37</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p38_back_cover_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+
+        <div class="back-scrim"></div>
+        <div class="back-card">
+          <div class="back-kicker">CRIMSON VEIL &bull; NIGHT CITY ARCHIVES</div>
+          <div class="back-title">NINGÚN CORO CALLARÁ ESTA NOCHE</div>
+          <div class="back-blurb">Año 2077. Seis cirios húmedos y una carta del Tarot manchada con porfirinas reactivas en el callejón de Esoterica desatan una cacería nocturna desde los campos petrolíferos de Northside hasta el búnker geotérmico de las Badlands.<br><br>Velo Carmesí retrata el rescate de Lucía Reyes, la caída de La Cantora en Estudio NOX-9B y las armas icónicas «Colmillo Pálido», «Velo Silencioso» y «Alba Carmesí».</div>
+          <div class="back-credits">NÚMERO #03 DE LA COLECCIÓN «ARCHIVOS DE NIGHT CITY» • MOD «VELO CARMESÍ» v0.9.1 (CYBERPUNK 2077 BASE GAME 2.x)<br>Arte cómic Nivel B: SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA (local RTX 5070 Ti)<br>Maquetación bilingüe ES/EN y vectorización: Comic Engine • Open Modding Policy</div>
+          <div class="back-barcode">
+            <span>OPEN MODDING ARCHIVE</span>
+            <span>ISSUE #03 &bull; 38 PAGES</span>
+          </div>
+        </div>
+        
+
+</section>
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.comic-page'));
+  var counter = document.getElementById('wrbCounter');
+  var prevBtn = document.getElementById('wrbPrev');
+  var nextBtn = document.getElementById('wrbNext');
+  var current = 0;
+
+  function updateCounter(idx) {
+    current = Math.max(0, Math.min(pages.length - 1, idx));
+    if (counter) counter.textContent = (current + 1) + ' / ' + pages.length;
+  }
+
+  function goTo(idx) {
+    var target = Math.max(0, Math.min(pages.length - 1, idx));
+    if (!pages[target]) return;
+    pages[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateCounter(target);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+  });
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var idx = pages.indexOf(entry.target);
+          if (idx !== -1) updateCounter(idx);
+        }
+      });
+    }, { threshold: 0.45 });
+    pages.forEach(function (p) { obs.observe(p); });
+  }
+
+  function fitMobile() {
+    var vw = window.innerWidth;
+    if (vw < 828) {
+      var scale = (vw - 16) / 794;
+      pages.forEach(function (p) { p.style.zoom = scale.toFixed(4); });
+    } else {
+      pages.forEach(function (p) { p.style.zoom = '1'; });
+    }
+  }
+  window.addEventListener('resize', fitMobile);
+  fitMobile();
+})();
+</script>
+</body></html>

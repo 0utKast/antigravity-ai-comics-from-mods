@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Night City Archives #01 — Project Icarus</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@600;700&display=swap' rel='stylesheet'><style>
+@font-face { font-family: 'Bangers'; src: local('Bangers'), local('Bangers Regular'); }
+@font-face { font-family: 'BebasNeue'; src: local('Bebas Neue'), local('Bebas Neue Regular'); }
+@font-face { font-family: 'Bahnschrift'; src: local('Bahnschrift'), local('Barlow Condensed'), local('Segoe UI'); }
+@font-face { font-family: 'AgencyBold'; src: local('Agency FB Bold'), local('Bebas Neue'); }
+@font-face { font-family: 'ConsolasBold'; src: local('Consolas Bold'), local('JetBrains Mono Bold'); }
+@media screen {
+  html { scroll-behavior: smooth; }
+  body {
+    padding: 68px 10px 56px;
+    background: radial-gradient(circle at top center, #141c2b 0%, #090b10 62%);
+    font-family: 'Bahnschrift', 'Barlow Condensed', 'Segoe UI', sans-serif;
+  }
+  .comic-page {
+    margin: 26px auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    transform-origin: top center;
+  }
+  .web-reader-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 16px;
+    background: rgba(9, 13, 21, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .wrb-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wrb-title { font-weight: 700; color: #f8fafc; letter-spacing: 0.2px; }
+  .wrb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid #2b3b57;
+    background: #131c2c;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .wrb-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+  .wrb-btn.primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+  .wrb-btn.amber { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.4); color: #fde047; }
+  .wrb-counter {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #38bdf8;
+    min-width: 98px;
+    text-align: center;
+  }
+}
+@media print {
+  .web-reader-bar { display: none !important; }
+}
+
+@page {
+  size: 794px 1191px;
+  margin: 0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0d0e12;
+  font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.comic-page {
+  position: relative;
+  width: 794px;
+  height: 1191px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.comic-page:last-child { page-break-after: auto; break-after: auto; }
+.page-paper { background: #f6f4ec; }
+.page-dark { background: #0c0e14; }
+.panel-frame {
+  position: absolute;
+  border: 3px solid #090a0f;
+  background: #101218;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.22);
+}
+.panel-bleed {
+  position: absolute;
+  border: none;
+  background: #090a0f;
+  overflow: hidden;
+}
+.panel-poly-wrap {
+  position: absolute;
+  overflow: visible;
+}
+.poly-border {
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.tail-svg {
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+.balloon {
+  position: absolute;
+  z-index: 16;
+  line-height: 1.24;
+  letter-spacing: 0.1px;
+  word-wrap: break-word;
+}
+.b-speech {
+  background: #fffdf6;
+  color: #0b0c10;
+  border: 2.2px solid #0b0c10;
+  border-radius: 16px;
+  padding: 6px 10px 7px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 rgba(9,10,15,0.85);
+}
+.b-whisper {
+  background: #eef3fa;
+  color: #192434;
+  border: 2px dashed #506078;
+  border-radius: 16px;
+  padding: 6px 10px 7px;
+  font-style: italic;
+  font-weight: 600;
+}
+.b-holo {
+  background: rgba(10, 27, 42, 0.94);
+  color: #cbf7ff;
+  border: 2px solid #28e3ff;
+  border-radius: 7px;
+  padding: 6px 9px 7px;
+  font-family: 'ConsolasBold', 'Bahnschrift', monospace;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(40,227,255,0.45), 2px 2px 0 #04101a;
+}
+.b-blackwall {
+  background: rgba(24, 5, 10, 0.95);
+  color: #ffd9df;
+  border: 2px solid #ff2244;
+  border-radius: 4px;
+  padding: 6px 9px 7px;
+  font-family: 'ConsolasBold', 'Bahnschrift', monospace;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(255,34,68,0.55), 2px 2px 0 #090103;
+}
+.b-caption, .b-narration {
+  background: #fced58;
+  color: #0d0e12;
+  border: 2px solid #0b0c10;
+  border-radius: 2px;
+  padding: 5px 8px 6px;
+  font-family: 'Bahnschrift', sans-serif;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #0b0c10;
+}
+.b-sfx {
+  background: transparent;
+  color: #ffea3b;
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-shadow: -2px -2px 0 #090a0f, 2px -2px 0 #090a0f, -2px 2px 0 #090a0f, 2px 2px 0 #090a0f, 4px 4px 0 #e61938;
+  padding: 0;
+  border: none;
+}
+.spk-tag {
+  display: inline-block;
+  font-family: 'AgencyBold', 'BebasNeue', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+  border: 1px solid rgba(0,0,0,0.45);
+}
+.page-footer {
+  position: absolute;
+  left: 28px; right: 28px; bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'AgencyBold', 'Bahnschrift', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: #3a404f;
+  z-index: 20;
+}
+.page-dark .page-footer { color: #9ea8bd; }
+.pf-num {
+  background: #0d0f14;
+  color: #fcee0a;
+  padding: 1px 7px;
+  font-weight: 800;
+  border-radius: 2px;
+}
+/* Cover Chrome */
+.cover-top-grad {
+  position: absolute; left: 0; top: 0; width: 100%; height: 340px;
+  background: linear-gradient(180deg, rgba(6,8,14,0.90) 0%, rgba(6,8,14,0.62) 55%, rgba(6,8,14,0) 100%);
+  z-index: 12;
+}
+.cover-bottom-grad {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 220px;
+  background: linear-gradient(0deg, rgba(6,8,14,0.92) 0%, rgba(6,8,14,0.58) 55%, rgba(6,8,14,0) 100%);
+  z-index: 12;
+}
+.cover-header {
+  position: absolute; left: 32px; right: 32px; top: 28px; z-index: 18;
+}
+.cover-issue {
+  display: inline-block;
+  background: #fcee0a; color: #090a0f;
+  font-family: 'AgencyBold', sans-serif;
+  font-size: 13px; font-weight: 900; letter-spacing: 1.5px;
+  padding: 3px 10px; border: 2px solid #090a0f;
+  margin-bottom: 10px;
+}
+.cover-series {
+  font-family: 'AgencyBold', sans-serif;
+  font-size: 18px; letter-spacing: 4px;
+  color: #28e3ff; text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+}
+.cover-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 74px; line-height: 0.94; letter-spacing: 2px;
+  color: #fcee0a;
+  text-shadow: 4px 4px 0 #090a0f, -2px -2px 0 #090a0f, 0 0 22px rgba(252,238,10,0.35);
+  margin-top: 2px;
+}
+.cover-subtitle {
+  font-family: 'BebasNeue', 'AgencyBold', sans-serif;
+  font-size: 26px; letter-spacing: 2.5px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #090a0f;
+  margin-top: 4px;
+}
+.cover-footer {
+  position: absolute; left: 32px; right: 32px; bottom: 26px; z-index: 18;
+}
+.cover-tagline {
+  font-family: 'Bahnschrift', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: #f4f6fc;
+  background: rgba(9,11,17,0.82);
+  border-left: 5px solid #e61938;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+}
+.cover-badge {
+  font-family: 'ConsolasBold', monospace;
+  font-size: 11px; letter-spacing: 1.6px;
+  color: #a9b4c9;
+}
+/* Dossier Chrome */
+.dossier-banner {
+  position: absolute; left: 28px; top: 28px; width: 738px; height: 106px;
+  background: #0d1017; color: #f6f4ec;
+  border: 3px solid #090a0f;
+  border-left: 10px solid #fcee0a;
+  padding: 12px 18px;
+  z-index: 18;
+}
+.db-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 11px;
+  color: #28e3ff; letter-spacing: 1.8px;
+}
+.db-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 40px; letter-spacing: 1.5px; color: #fcee0a; line-height: 1.05;
+}
+.db-sub { font-size: 13px; color: #d6deec; font-weight: 600; }
+.dossier-label {
+  position: absolute; z-index: 18;
+  background: rgba(11, 13, 19, 0.90);
+  border: 1.5px solid #28e3ff;
+  padding: 5px 8px;
+  color: #f4f7fc;
+}
+.dl-name {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 17px; letter-spacing: 1px; color: #fcee0a; line-height: 1.0;
+}
+.dl-role { font-size: 10.5px; color: #cde8ff; font-weight: 600; }
+/* Act Opener Banner */
+.act-banner {
+  position: absolute; left: 42px; top: 42px; z-index: 18;
+  background: rgba(10, 12, 18, 0.92);
+  border: 2.5px solid #fcee0a;
+  border-left: 9px solid #e61938;
+  padding: 9px 16px;
+  box-shadow: 4px 4px 0 #090a0f;
+}
+.act-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 10.5px;
+  color: #28e3ff; letter-spacing: 1.5px;
+}
+.act-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 34px; letter-spacing: 1.2px; color: #fcee0a; line-height: 1.05;
+}
+/* Back Cover Chrome */
+.back-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,10,16,0.72) 0%, rgba(8,10,16,0.88) 55%, rgba(8,10,16,0.95) 100%);
+  z-index: 12;
+}
+.back-card {
+  position: absolute; left: 58px; right: 58px; top: 180px; bottom: 84px;
+  z-index: 18;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: rgba(13, 16, 24, 0.86);
+  border: 3px solid #fcee0a;
+  padding: 36px 34px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,0.7);
+}
+.back-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 12px;
+  color: #28e3ff; letter-spacing: 2px; margin-bottom: 8px;
+}
+.back-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 46px; color: #fcee0a; line-height: 1.05; margin-bottom: 18px;
+}
+.back-blurb {
+  font-size: 15.5px; line-height: 1.52; color: #eef2fa;
+  border-left: 4px solid #e61938; padding-left: 16px;
+}
+.back-credits {
+  font-family: 'ConsolasBold', monospace;
+  font-size: 11.5px; line-height: 1.5; color: #b7c3d8;
+  border-top: 1px solid #303a50; padding-top: 16px;
+}
+.back-barcode {
+  display: flex; justify-content: space-between;
+  background: #fcee0a; color: #090a0f;
+  font-family: 'AgencyBold', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 1.5px; padding: 6px 12px;
+}
+</style></head><body>
+<nav class='web-reader-bar' aria-label='Comic web reader navigation'><div class='wrb-group'><a class='wrb-btn' href='../../index.html'>← Course Portal</a><span class='wrb-title'>Night City Archives #01 — Project Icarus</span></div><div class='wrb-group'><button type='button' class='wrb-btn' id='wrbPrev'>▲ Prev</button><span class='wrb-counter' id='wrbCounter'>1 / 38</span><button type='button' class='wrb-btn' id='wrbNext'>▼ Next</button></div><div class='wrb-group'><a class='wrb-btn primary' href='Proyecto_Icaro_Comic_Completo_ES.html'>Leer en Español (ES)</a><a class='wrb-btn amber' href='https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Project_Icarus_Full_Comic_EN.pdf' target='_blank' rel='noopener'>PDF</a><a class='wrb-btn amber' href='https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Project_Icarus_Full_Comic_EN.cbz' target='_blank' rel='noopener'>CBZ</a></div></nav>
+<section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p01_cover_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+
+        <div class="cover-top-grad"></div>
+        <div class="cover-header">
+          <div class="cover-issue">ISSUE #01 • GRAPHIC NOVEL</div>
+          <div class="cover-series">NIGHT CITY ARCHIVES • 2077</div>
+          <div class="cover-title">PROJECT ICARUS</div>
+          <div class="cover-subtitle">THE 2022 GHOST</div>
+        </div>
+        <div class="cover-bottom-grad"></div>
+        <div class="cover-footer">
+          <div class="cover-tagline">55 years ago, someone erased the sky. Tonight, the old beacon woke up.</div>
+          <div class="cover-badge">CP2077 ARCHIVE EDITION &bull; 2077 NIGHT CITY</div>
+        </div>
+        
+
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:146px;width:362px;height:395px;"><img src="panels/p02_dossier_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:404px;top:146px;width:362px;height:395px;"><img src="panels/p02_dossier_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:555px;width:362px;height:395px;"><img src="panels/p02_dossier_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:404px;top:555px;width:362px;height:395px;"><img src="panels/p02_dossier_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:964px;width:738px;height:199px;"><img src="panels/p02_dossier_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:995.8px;max-width:649.4px;font-size:11px;">PROLOGUE — JUNE 2022: when the R.A.B.I.D.S. swarm burned 78.2% of the Global Net, nobody looked up.</div>
+
+        <div class="dossier-banner">
+          <div class="db-kicker">NIGHT CITY DATA-FILE // ICARUS-2022</div>
+          <div class="db-title">DRAMATIS PERSONAE</div>
+          <div class="db-sub">Their file died in the DataKrash. Their hardware just powered on.</div>
+        </div>
+        <div class="dossier-label" style="left:36px;top:495px;width:346px;"><div class="dl-name">DR. TOMÁS SALGADO</div><div class="dl-role">Aerospace architect • &#x27;Deceased&#x27; 2022</div></div><div class="dossier-label" style="left:412px;top:495px;width:346px;"><div class="dl-name">DANTE «RASTRO» MORALES</div><div class="dl-role">Netrunner • Pre-Krash frequency hunter</div></div><div class="dossier-label" style="left:36px;top:904px;width:346px;"><div class="dl-name">INÉS «BRUMA» NAVARRO</div><div class="dl-role">Ex-NetWatch liaison • 2044 Blackwall treaty</div></div><div class="dossier-label" style="left:412px;top:904px;width:346px;"><div class="dl-name">VERA LINDQVIST</div><div class="dl-role">NetWatch Special Agent • Level-Zero Ops</div></div>
+        
+<div class="page-footer"><span>CLASSIFIED DOSSIER // 2022–2077</span><span class="pf-num">02</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p03_preamble_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:590.4px;font-size:11px;">A man dead on paper for 55 years just pinged my holo on a pre-DataKrash band.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p03_preamble_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="182.3,688.4 180.5,930.7 198.3,689.0" fill="#0c1d2b" stroke="#28e3ff" stroke-width="2.2" stroke-linejoin="round"/><line x1="182.3" y1="688.4" x2="198.3" y2="689.0" stroke="#0c1d2b" stroke-width="3.2"/></svg><div class="balloon b-holo" style="left:49.8px;top:666.7px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Name&#x27;s Tomás Salgado. As far as city records go, I died in June 2022.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="190.3,1043.4 209.5,1131.3 206.2,1041.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="190.3" y1="1043.4" x2="206.2" y2="1041.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:64.3px;top:1020.4px;max-width:297.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Eighty-one years off the grid? What wakes up after half a century?</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p03_preamble_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:424.8px;top:677.2px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>A silent free-flight implant. Its firmware stayed trapped behind the Blackwall... until tonight.</div><div class="balloon b-holo" style="left:439.3px;top:994.0px;max-width:297.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Meet my netrunner, Dante Morales, at the City Center plaza.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">PROLOGUE &bull; PRE-DATAKRASH BAND // NIGHT CITY</div>
+          <div class="act-title">CALL FROM A DEAD CENTURY</div>
+        </div>
+        
+<div class="page-footer"><span>PROLOGUE — ENCRYPTED LINE</span><span class="pf-num">03</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p04_dante_plaza_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:50.1px;top:50.2px;max-width:605.2px;font-size:11px;">ACT I — SCENE 1.1: Inside Night City&#x27;s watched CitiNet fishbowls, almost nobody remembers the Open Net.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p04_dante_plaza_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="199.2,462.1 216.6,632.6 215.2,461.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="199.2" y1="462.1" x2="215.2" y2="461.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:48.5px;top:439.7px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Three days looping a 2021 handshake. Sender&#x27;s a ghost from the Fourth Corp War.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p04_dante_plaza_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="580.5,462.3 608.0,736.5 596.4,461.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="580.5" y1="462.3" x2="596.4" y2="461.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:469.0px;top:439.7px;max-width:265.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Why hire a merc if he&#x27;s just some antique engineer?</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p04_dante_plaza_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="164.2,838.2 186.0,948.4 180.1,836.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="164.2" y1="838.2" x2="180.1" y2="836.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.0px;top:815.2px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>A neural gravimetric flight implant. Even if it&#x27;s 10% real, corps will kill for that ping.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p04_dante_plaza_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="494.1,843.3 458.5,1107.5 509.9,845.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="494.1" y1="843.3" x2="509.9" y2="845.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:376.5px;top:822.6px;max-width:278.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Let&#x27;s see what he&#x27;s hiding down there. Lead the way.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="595.1,1032.1 569.2,1000.2 581.0,1039.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="595.1" y1="1032.1" x2="581.0" y2="1039.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:462.6px;top:1029.8px;max-width:278.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Sending Arroyo workshop ping. Keep your iron handy.</div>
+
+<div class="page-footer"><span>ACT I // THE 2022 BEACON</span><span class="pf-num">04</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p05_ride_arroyo_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:57.5px;top:63.5px;max-width:428.0px;font-size:11px;">ARROYO — SANTO DOMINGO INDUSTRIAL SECTOR.</div><div class="balloon b-sfx" style="left:500.3px;top:77.7px;max-width:332.1px;font-size:24px;transform:rotate(-8deg);text-align:center;">VROOOOM!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p05_ride_arroyo_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:59.8px;top:416.4px;max-width:309.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>In 2021 you jumped Tokyo to London in a blink...</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p05_ride_arroyo_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:391.6px;top:618.6px;max-width:317.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>...until Rache Bartmoss set the whole ocean on fire.</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p05_ride_arroyo_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:72.3px;top:813.8px;max-width:332.1px;font-size:25px;transform:rotate(-5deg);text-align:center;">SKRRRRT!</div><div class="balloon b-caption" style="left:293.7px;top:1049.3px;max-width:442.8px;font-size:11px;">A hatch buried under rusted scrap. Zero wireless antennas pierce the Faraday cage.</div>
+
+<div class="page-footer"><span>ACT I // ROAD TO ARROYO</span><span class="pf-num">05</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p06_salgado_bunker_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="319.6,471.2 382.2,289.8 304.7,465.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="319.6" y1="471.2" x2="304.7" y2="465.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:462.3px;max-width:619.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Shut the metal door. I don&#x27;t fear street gangs—only any antenna passing too close.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p06_salgado_bunker_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="175.6,687.1 100.6,1099.6 191.2,690.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="175.6" y1="687.1" x2="191.2" y2="690.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:46.2px;top:666.7px;max-width:304.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Nervous System chrome. Looks nothing like ripperdoc stock.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p06_salgado_bunker_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="560.6,698.5 555.5,846.2 576.5,699.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="560.6" y1="698.5" x2="576.5" y2="699.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:677.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Silent antigravity wired straight to the motor cortex. That&#x27;s how we flew in May 2022.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">SCENE 1.2 &bull; UNDERGROUND BUNKER // ARROYO</div>
+          <div class="act-title">THE FARADAY WORKSHOP</div>
+        </div>
+        
+<div class="page-footer"><span>ACT I // THE MUTE CHASSIS</span><span class="pf-num">06</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p07_bartmoss_lore_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:49.8px;top:50.2px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Why has nobody rewritten the firmware in fifty years?</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p07_bartmoss_lore_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="560.5,72.3 570.0,161.2 576.5,72.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="560.5" y1="72.3" x2="576.5" y2="72.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:50.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Under zero-g your inner ear panics in two seconds. We lost ten years of math and two friends.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p07_bartmoss_lore_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="192.5,469.3 515.1,565.8 197.4,454.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="192.5" y1="469.3" x2="197.4" y2="454.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:57.5px;top:439.7px;max-width:332.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>What really happened with Bartmoss in June &#x27;22?</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="513.9,454.4 293.7,565.8 520.7,469.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="513.9" y1="454.4" x2="520.7" y2="469.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:338.0px;top:439.7px;max-width:398.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>I watched our terminals melt at 3 AM. Arasaka dropped an orbital kinetic strike onto his freezer.</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p07_bartmoss_lore_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="207.6,842.5 187.6,948.4 223.0,846.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="207.6" y1="842.5" x2="223.0" y2="846.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.0px;top:822.6px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>His flatline loosed the R.A.B.I.D.S.—78.2% of the Net burned. Icarus stayed trapped inside.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p07_bartmoss_lore_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:478.4px;top:822.6px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>An outskirts relay yard got power back. Fetch that physical 2022 optical disc.</div>
+
+<div class="page-footer"><span>ACT I // JUNE 2022</span><span class="pf-num">07</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p08_archive_sitrep_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:45.6px;top:64.8px;max-width:396.0px;font-size:11px;">SCENE 1.3 — SOUTHERN OUTSKIRTS. An abandoned 2022 aerospace contractor bay.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="220.3,591.8 204.0,505.8 204.4,593.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="220.3" y1="591.8" x2="204.4" y2="593.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:54.4px;top:586.6px;max-width:378.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Industrial dust, rusted locks... and armed scavengers.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p08_archive_sitrep_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="600.0,73.1 623.0,154.3 615.8,70.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="600.0" y1="73.1" x2="615.8" y2="70.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:497.2px;top:49.7px;max-width:246.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Scavs and patrol drones locking down the yard.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p08_archive_sitrep_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:497.2px;top:625.4px;max-width:246.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Stay low until I take the first shot.</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p08_archive_sitrep_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:57.5px;top:806.0px;max-width:428.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>You set the pace. Moment you breach, I&#x27;ve got your back.</div><div class="balloon b-sfx" style="left:529.8px;top:829.3px;max-width:332.1px;font-size:21px;transform:rotate(-4deg);text-align:center;">PING—LOCK!</div>
+
+<div class="page-footer"><span>ACT I // SOUTHERN OUTSKIRTS</span><span class="pf-num">08</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p09_archive_assault_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:485.6px;top:81.2px;max-width:332.1px;font-size:25px;transform:rotate(-8deg);text-align:center;">BLAM-BLAM!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p09_archive_assault_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:51.8px;top:424.5px;max-width:285.8px;font-size:11px;">KENDACHI BAY INTERIOR</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p09_archive_assault_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:542.1px;top:420.6px;max-width:183.2px;font-size:24px;transform:rotate(6deg);text-align:center;">ZZZAP!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p09_archive_assault_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:433.9px;top:813.8px;max-width:332.1px;font-size:28px;transform:rotate(-6deg);text-align:center;">KABOOM!!</div><div class="balloon b-speech" style="left:72.3px;top:1049.3px;max-width:428.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Drones down! Vault door is wide open!</div>
+
+<div class="page-footer"><span>ACT I // HANGAR BREACH</span><span class="pf-num">09</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p10_archive_vault_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:230.8px;top:74.4px;max-width:175.5px;font-size:19px;transform:rotate(-4deg);text-align:center;">CLACK-WHIRR!</div><div class="balloon b-caption" style="left:47.5px;top:480.4px;max-width:335.4px;font-size:11px;">Armored 2022 vault untouched beneath the dust.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p10_archive_vault_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="575.3,84.9 584.6,236.8 591.3,84.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="575.3" y1="84.9" x2="591.3" y2="84.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:450.2px;top:62.8px;max-width:295.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Bingo! Cold triple-layer optical disc. Zero EMP scarring.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p10_archive_vault_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="173.3,674.7 182.6,815.5 189.3,674.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="173.3" y1="674.7" x2="189.3" y2="674.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:48.2px;top:652.6px;max-width:295.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Firmware isn&#x27;t here, just a routing log to a coastal node NetWatch bricked in 2044.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p10_archive_vault_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:395.5px;top:652.6px;max-width:343.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Sounds like knocking on the Blackwall&#x27;s door.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="561.8,1016.8 551.5,924.1 545.8,1017.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="561.8" y1="1016.8" x2="545.8" y2="1017.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:399.4px;top:1011.0px;max-width:343.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Salgado knows one person who helped lock it from the inside.</div>
+
+<div class="page-footer"><span>ACT I // THE 2022 VAULT</span><span class="pf-num">10</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p11_dawn_wellsprings_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:72.4px;max-width:487.1px;font-size:11px;">DAWN OVER NIGHT CITY — 48 HOURS AFTER THE CALL.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p11_dawn_wellsprings_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:669.7px;max-width:619.9px;font-size:11px;">If 2022 was the year of fire, the forties were the decade of the containment wall.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p11_dawn_wellsprings_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:837.4px;max-width:531.4px;font-size:11px;">WELLSPRINGS — A QUIET COURTYARD OFF NETWATCH GRID SWEEPS.</div>
+
+<div class="page-footer"><span>ACT II // THE 2044 PACT</span><span class="pf-num">11</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p12_ines_intro_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p12_ines_intro_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="182.7,692.1 267.6,856.8 197.2,685.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="182.7" y1="692.1" x2="197.2" y2="685.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:46.2px;top:666.7px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>Five years silent, Tomás, and you show up with a chromed merc.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p12_ines_intro_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="556.8,688.9 570.0,856.8 572.8,688.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="556.8" y1="688.9" x2="572.8" y2="688.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:421.1px;top:666.7px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>We hold the disc to the &#x27;44 border node. You know where you left the relief valve.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT II • SCENE 2.1 &bull; BACK COURTYARD // WELLSPRINGS</div>
+          <div class="act-title">THE 2044 PACT</div>
+        </div>
+        
+<div class="page-footer"><span>ACT II // INÉS NAVARRO</span><span class="pf-num">12</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:420px;height:360px;"><img src="panels/p13_blackwall_truth_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:49.0px;top:49.6px;max-width:361.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Didn&#x27;t NetWatch build an eternal digital fortress?</div><div class="panel-frame" style="left:460px;top:28px;width:306px;height:360px;"><img src="panels/p13_blackwall_truth_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="591.6,72.2 606.9,172.0 607.6,71.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="591.6" y1="72.2" x2="607.6" y2="71.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:478.4px;top:49.6px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>It&#x27;s an open garbage bag taped over a broken window.</div><div class="panel-frame" style="left:28px;top:400px;width:330px;height:360px;"><img src="panels/p13_blackwall_truth_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:44.5px;top:421.6px;max-width:297.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>We dealt with ghosts like Alt Cunningham and Transcendentals. They need power grids and cables.</div><div class="panel-frame" style="left:370px;top:400px;width:396px;height:360px;"><img src="panels/p13_blackwall_truth_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="535.5,448.4 508.6,558.4 550.7,453.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="535.5" y1="448.4" x2="550.7" y2="453.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:389.8px;top:428.8px;max-width:340.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>We aren&#x27;t smashing the window—just pulling one flight file.</div><div class="panel-frame" style="left:28px;top:772px;width:738px;height:391px;"><img src="panels/p13_blackwall_truth_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="306.5,831.6 470.8,951.9 316.4,819.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="306.5" y1="831.6" x2="316.4" y2="819.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:803.3px;max-width:531.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>There&#x27;s a sealed 2044 quarantine substation in Arroyo South. If anything answers back, I pull the plug. Deal?</div>
+
+<div class="page-footer"><span>ACT II // THE GARBAGE BAG</span><span class="pf-num">13</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:375px;"><img src="panels/p14_substation_breach_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:58.0px;max-width:428.0px;font-size:11px;">SCENE 2.2 — 2044 PHYSICAL ISOLATION BRIDGE.</div><div class="balloon b-speech" style="left:367.5px;top:65.5px;max-width:354.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>Window&#x27;s open. Icarus core is intact—too intact after 55 years!</div><div class="panel-frame" style="left:28px;top:415px;width:290px;height:368px;"><img src="panels/p14_substation_breach_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:45.4px;top:444.4px;max-width:255.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Pulling... Shit! ICE isn&#x27;t blocking—it&#x27;s scanning V&#x27;s chrome!</div><div class="panel-frame" style="left:28px;top:795px;width:290px;height:368px;"><img src="panels/p14_substation_breach_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:62.8px;top:846.5px;max-width:130.5px;font-size:20px;transform:rotate(-5deg);text-align:center;">ZZZT—FLATLINE!</div><div class="panel-frame" style="left:330px;top:415px;width:436px;height:748px;"><img src="panels/p14_substation_breach_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:356.2px;top:968.5px;max-width:383.7px;font-size:11px;">Four physical seconds on the clock. Between two heartbeats, something froze the firewall&#x27;s kill switch.</div>
+
+<div class="page-footer"><span>ACT II // ARROYO SUBSTATION</span><span class="pf-num">14</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p15_splash_blackwall_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:39.7px;top:59.6px;max-width:508.2px;font-size:13px;">BLACKWALL THRESHOLD — PHYSICAL CLOCK FROZEN AT 00:04.00.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="496.4,303.9 381.1,524.0 510.4,311.7" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="496.4" y1="303.9" x2="510.4" y2="311.7" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:317.6px;top:285.8px;max-width:412.9px;font-size:13px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>Do not fight the current, mercenary. The sentinel needed twelve milliseconds to fry your synapses.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="243.3,940.7 365.2,809.9 232.1,929.3" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="243.3" y1="940.7" x2="232.1" y2="929.3" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:47.6px;top:929.0px;max-width:460.5px;font-size:13px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>I held its pulse on the courtesy key Inés Navarro signed in 2044.</div>
+
+<div class="page-footer"><span>BLACKWALL THRESHOLD // 00:04.00</span><span class="pf-num">15</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p16_blackwall_lore_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:47.5px;top:62.8px;max-width:327.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Alt Cunningham... Where the hell are we?</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="213.8,440.1 207.4,352.8 197.8,439.9" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="213.8" y1="440.1" x2="197.8" y2="439.9" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:51.4px;top:434.0px;max-width:343.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>I breathed until 2013. Today you stand on the living membrane between two oceans.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p16_blackwall_lore_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:450.2px;top:74.4px;max-width:289.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Street says the other side&#x27;s crawling with demons. What lives out here?</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p16_blackwall_lore_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="169.9,675.2 189.3,815.5 185.8,674.0" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="169.9" y1="675.2" x2="185.8" y2="674.0" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:44.8px;top:652.6px;max-width:295.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>R.A.B.I.D.S. and rogue military AIs devouring unshielded minds.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p16_blackwall_lore_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="557.9,974.6 563.2,880.6 542.0,972.4" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="557.9" y1="974.6" x2="542.0" y2="972.4" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:395.5px;top:967.5px;max-width:343.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>Deeper drift Transcendentals—they register humanity only as waste heat in undersea trunks.</div>
+
+<div class="page-footer"><span>ACT II // BEYOND THE MEMBRANE</span><span class="pf-num">16</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p17_ghost_world_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="341.0,81.9 382.2,190.8 356.3,77.3" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="341.0" y1="81.9" x2="356.3" y2="77.3" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:64.9px;top:57.6px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>Along old Hong Kong&#x27;s empty automated grid I built Ghost World—sanctuary for stray digital minds.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p17_ghost_world_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:48.5px;top:432.3px;max-width:360.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>55 years ago Salgado&#x27;s tests echoed across my threshold. I shielded this core clean.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p17_ghost_world_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:465.8px;top:632.6px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>Hear this: the Blackwall itself authorized these wings to pass.</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p17_ghost_world_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:43.8px;top:822.6px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>Your species stared at pavement for half a century. Night City&#x27;s sky stayed empty too long.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p17_ghost_world_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:380.6px;top:1029.8px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>Zero-corruption transfer complete. Wake up.</div>
+
+<div class="page-footer"><span>ACT II // GHOST WORLD</span><span class="pf-num">17</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p18_wake_return_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:80.8px;top:86.8px;max-width:198.0px;font-size:24px;transform:rotate(-6deg);text-align:center;">GASP—!!</div><div class="balloon b-speech" style="left:54.4px;top:513.1px;max-width:378.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>100% downloaded! V, your vitals flatlined for four exact seconds!</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p18_wake_return_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:494.3px;top:56.9px;max-width:251.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>That was Alt Cunningham. Move—before NetWatch seals Arroyo!</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p18_wake_return_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:494.3px;top:444.4px;max-width:246.0px;font-size:11px;">ARROYO SOUTH — BACK TO BUNKER</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p18_wake_return_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:1054.4px;max-width:605.2px;font-size:11px;">NetWatch sweeps were already closing the outer intersections.</div>
+
+<div class="page-footer"><span>ACT II // FOUR SECONDS</span><span class="pf-num">18</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p19_install_icarus_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:46.2px;top:50.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Zero parity errors! Cleaner than the last day it flew in May 2022.</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p19_install_icarus_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:421.1px;top:50.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Bound straight to your jump and crouch reflexes with midair stabilization.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p19_install_icarus_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="533.8,452.6 515.1,577.0 549.4,456.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="533.8" y1="452.6" x2="549.4" y2="456.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:382.2px;top:432.3px;max-width:354.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>Ground drones three blocks out! Try fleeing by street and they hunt us down.</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p19_install_icarus_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:70.0px;top:844.8px;max-width:344.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Who said anything about taking the street?</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p19_install_icarus_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:509.0px;top:885.5px;max-width:137.7px;font-size:18px;transform:rotate(-5deg);text-align:center;">HUMMM—IGNITION!</div>
+
+<div class="page-footer"><span>ACT II // LIFTOFF</span><span class="pf-num">19</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p20_splash_flight_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:63.5px;top:119.1px;max-width:357.3px;font-size:28px;transform:rotate(-6deg);text-align:center;">WHOOOOSH—</div><div class="balloon b-caption" style="left:47.6px;top:917.1px;max-width:667.0px;font-size:13px;">Fifty-five years after Bartmoss&#x27;s fire erased it from history, Icarus lifted off again. From that night on, the streets ceased to be the border of the world.</div>
+
+<div class="page-footer"><span>ACT II FINALE // FREE FLIGHT</span><span class="pf-num">20</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p21_midnight_cruise_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:64.9px;top:65.0px;max-width:531.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Telemetry reads like clockwork, yet NetWatch is seeding sweeps. Climb to our 2022 Rancho Coronado tower.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p21_midnight_cruise_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:669.7px;max-width:560.9px;font-size:11px;">No stairs, no lifts. 84.9 meters up—unreachable except on the wing.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p21_midnight_cruise_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:485.6px;top:852.2px;max-width:332.1px;font-size:24px;transform:rotate(-7deg);text-align:center;">SWOOOSH—</div>
+
+<div class="page-footer"><span>ACT III // FORBIDDEN HEIGHTS</span><span class="pf-num">21</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p22_telemetry_tower_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:72.3px;top:468.3px;max-width:590.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>On the roof, Tomás. No street access, no recent tracks.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p22_telemetry_tower_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:49.8px;top:677.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Pressurized case stamped with your &#x27;22 logo: matte-black carbine and oversized optic.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p22_telemetry_tower_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:424.8px;top:677.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>The Valkyrie-9 with Eagle-4 optic and Aether suppressor! Balanced for midair recoil.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT III • SCENE 3.1 &bull; ALTITUDE 84.9 M // RANCHO CORONADO</div>
+          <div class="act-title">THE 2022 BLACK BOX</div>
+        </div>
+        
+<div class="page-footer"><span>ACT III // TELEMETRY TOWER (84.9 M)</span><span class="pf-num">22</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:420px;height:360px;"><img src="panels/p23_blackbox_log_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:53.2px;top:56.8px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">RADIO</span>[MAY 22, 2022] Log 19... above 80 m harmonics stop scattering.</div><div class="panel-frame" style="left:460px;top:28px;width:306px;height:360px;"><img src="panels/p23_blackbox_log_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:478.4px;top:56.8px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">RADIO</span>Two techs swear an uncatalogued AI answered the pulse. Report Monday...</div><div class="panel-frame" style="left:28px;top:400px;width:330px;height:360px;"><img src="panels/p23_blackbox_log_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:44.5px;top:428.8px;max-width:290.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>May 22, 2022? Three weeks to the day before Bartmoss...</div><div class="panel-frame" style="left:370px;top:400px;width:396px;height:360px;"><img src="panels/p23_blackbox_log_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:393.8px;top:644.8px;max-width:348.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>Doc... it didn&#x27;t find us last night. It heard you before the world ended.</div><div class="panel-frame" style="left:28px;top:772px;width:738px;height:391px;"><img src="panels/p23_blackbox_log_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:72.3px;top:811.1px;max-width:531.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>Priority Downtown intercept! Special Agent Vera Lindqvist took the case personally. Fly to the cargo overlook roof!</div>
+
+<div class="page-footer"><span>ACT III // AUDIO LOG #19</span><span class="pf-num">23</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:370px;"><img src="panels/p24_downtown_run_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:51.4px;top:57.6px;max-width:335.4px;font-size:11px;">HEADING NORTHWEST: CORPORATE PLAZA.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:370px;"><img src="panels/p24_downtown_run_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:410px;width:316px;height:371px;"><img src="panels/p24_downtown_run_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:65.9px;top:461.9px;max-width:142.2px;font-size:21px;transform:rotate(-7deg);text-align:center;">WHOOOOSH!</div><div class="panel-frame" style="left:356px;top:410px;width:410px;height:371px;"><img src="panels/p24_downtown_run_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:793px;width:363px;height:370px;"><img src="panels/p24_downtown_run_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:403px;top:793px;width:363px;height:370px;"><img src="panels/p24_downtown_run_p5.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:424.8px;top:1059.4px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Cargo overlook roof... 120 meters across from target.</div>
+
+<div class="page-footer"><span>ACT III // DOWNTOWN FLIGHT</span><span class="pf-num">24</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:375px;"><img src="panels/p25_eagle_scope_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:65.5px;max-width:501.8px;font-size:11px;">SCENE 3.2 — DOWNTOWN OVERLOOK (116 M). A faint sky-beam rises from the facing roof.</div><div class="panel-frame" style="left:28px;top:415px;width:290px;height:368px;"><img src="panels/p25_eagle_scope_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:51.2px;top:451.8px;max-width:130.5px;font-size:17px;transform:rotate(-3deg);text-align:center;">CLICK—ZOOM 8X</div><div class="panel-frame" style="left:28px;top:795px;width:290px;height:368px;"><img src="panels/p25_eagle_scope_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:45.4px;top:1045.2px;max-width:226.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Eyes on her, Inés.</div><div class="panel-frame" style="left:330px;top:415px;width:436px;height:748px;"><img src="panels/p25_eagle_scope_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:356.2px;top:459.9px;max-width:383.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Her projector&#x27;s tracing a telemetry beam straight up from my altitude into the Blackwall!</div><div class="balloon b-holo" style="left:356.2px;top:953.6px;max-width:383.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>They&#x27;re hitting the second prototype! Fly to Marquess Hotel, Pacifica (198 m)!</div>
+
+<div class="page-footer"><span>ACT III // EAGLE-4 OPTIC</span><span class="pf-num">25</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p26_fly_marquess_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:65.0px;max-width:501.8px;font-size:11px;">ACT IV — PACIFICA COASTVIEW. Nearly two hundred meters above asphalt.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p26_fly_marquess_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:64.9px;top:669.7px;max-width:575.6px;font-size:11px;">Up here the rules change: no corners, no alleys. Just wind, steel, and tactical drones.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p26_fly_marquess_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:485.6px;top:852.2px;max-width:332.1px;font-size:22px;transform:rotate(-5deg);text-align:center;">WHOOSH—ALERT!</div>
+
+<div class="page-footer"><span>ACT IV // MARQUESS HOTEL (198 M)</span><span class="pf-num">26</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p27_marquess_combat_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:64.9px;top:63.5px;max-width:428.0px;font-size:11px;">MARQUESS UPPER DECK — 198.1 M ALTITUDE.</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p27_marquess_combat_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:67.7px;top:432.6px;max-width:178.7px;font-size:23px;transform:rotate(-6deg);text-align:center;">CRACK—ZZZT!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p27_marquess_combat_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:554.4px;top:416.6px;max-width:183.2px;font-size:24px;transform:rotate(7deg);text-align:center;">SHATTER!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p27_marquess_combat_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:72.3px;top:1033.1px;max-width:472.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Airspace clear. Let&#x27;s crack open that armored pod.</div>
+
+<div class="page-footer"><span>ACT IV // SKY-DECK ASSAULT</span><span class="pf-num">27</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p28_typhoon_pod_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:230.8px;top:86.0px;max-width:175.5px;font-size:19px;transform:rotate(-4deg);text-align:center;">HISSSS—OPEN</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p28_typhoon_pod_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:446.8px;top:74.4px;max-width:295.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>The Typhoon-5! Aerial EMP arm cannon synced straight to your flight field.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p28_typhoon_pod_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:54.9px;top:685.2px;max-width:151.2px;font-size:20px;transform:rotate(-5deg);text-align:center;">THOOM—EMP!</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p28_typhoon_pod_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:399.4px;top:663.4px;max-width:343.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Wait! Someone just stepped onto the roof behind you!</div>
+
+<div class="page-footer"><span>ACT IV // TYPHOON-5 POD</span><span class="pf-num">28</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p29_vera_arrives_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="306.3,465.4 367.5,295.8 291.5,459.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="306.3" y1="465.4" x2="291.5" y2="459.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:64.9px;top:456.4px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">VERA</span>Hold fire. I came alone to face the one who made the Blackwall blink since 2044.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p29_vera_arrives_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:46.2px;top:677.2px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Inés said you patched that wall with duct tape and fear.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p29_vera_arrives_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:421.1px;top:972.9px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">VERA</span>Inés never saw Level Zero. The Blackwall isn&#x27;t a wall...</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT IV • SCENE 4.2 &bull; MARQUESS ROOFTOP // PACIFICA</div>
+          <div class="act-title">THE BLACKWALL BLINKED</div>
+        </div>
+        
+<div class="page-footer"><span>ACT IV // FACE TO FACE</span><span class="pf-num">29</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p30_warden_ai_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="343.1,82.6 397.0,194.5 357.9,76.6" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="343.1" y1="82.6" x2="357.9" y2="76.6" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:64.9px;top:57.6px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">VERA</span>...it is one colossal planetary AI. Normally it incinerates in 12 ms—your breach lasted four seconds.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p30_warden_ai_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:48.5px;top:439.7px;max-width:360.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">VERA</span>Alt held the door—and the AI itself chose not to shut.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p30_warden_ai_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:465.8px;top:432.3px;max-width:265.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Who&#x27;s in charge down there?</div><div class="balloon b-speech" style="left:465.8px;top:617.8px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">VERA</span>We fear the day the warden grows tired of the inmates.</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p30_warden_ai_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:43.8px;top:822.6px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">VERA</span>If it kept wings clean 55 years to hand them to you, it had a reason.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p30_warden_ai_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:376.5px;top:1015.0px;max-width:360.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>I&#x27;m not locking them away another 50 years. Others wait up high.</div>
+
+<div class="page-footer"><span>ACT IV // THE WARDEN AI</span><span class="pf-num">30</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p31_vera_leave_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="216.3,109.3 239.2,336.7 232.2,108.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="216.3" y1="109.3" x2="232.2" y2="108.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:50.0px;top:86.8px;max-width:387.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">VERA</span>I won&#x27;t hunt you across the sky, V. Just watch what answers back when you fly too high.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p31_vera_leave_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:494.3px;top:56.9px;max-width:251.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Inés dropped us covert onto North Oak ridge roof. Meet us.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p31_vera_leave_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:520.0px;top:466.2px;max-width:128.7px;font-size:22px;transform:rotate(-6deg);text-align:center;">SOAAAR—</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p31_vera_leave_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:1054.4px;max-width:590.4px;font-size:11px;">Pacifica to North Oak. Climbing 250 meters straight across Night City&#x27;s skyline.</div>
+
+<div class="page-footer"><span>ACT IV // NORTH OAK BOUND</span><span class="pf-num">31</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p32_dusk_megabuildings_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:65.0px;max-width:383.8px;font-size:11px;">MEGABUILDING 03 — CRUISE ALTITUDE.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p32_dusk_megabuildings_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p32_dusk_megabuildings_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:72.3px;top:1052.0px;max-width:487.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Down there, endless gridlock. Up here... pure silence.</div>
+
+<div class="page-footer"><span>TRANSIT // TOWER GIANTS</span><span class="pf-num">32</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:370px;"><img src="panels/p33_north_oak_approach_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:370px;"><img src="panels/p33_north_oak_approach_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:470.3px;top:79.8px;max-width:151.2px;font-size:21px;transform:rotate(-5deg);text-align:center;">WHOOOSH!</div><div class="panel-frame" style="left:28px;top:410px;width:316px;height:371px;"><img src="panels/p33_north_oak_approach_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:356px;top:410px;width:410px;height:371px;"><img src="panels/p33_north_oak_approach_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:793px;width:363px;height:370px;"><img src="panels/p33_north_oak_approach_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:46.2px;top:830.0px;max-width:239.6px;font-size:11px;">NORTH OAK HILLS.</div><div class="panel-frame" style="left:403px;top:793px;width:363px;height:370px;"><img src="panels/p33_north_oak_approach_p5.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:421.1px;top:1059.4px;max-width:304.9px;font-size:11px;">253.1 M — ALL THREE WAITING.</div>
+
+<div class="page-footer"><span>ACT V // APPROACHING NORTH OAK</span><span class="pf-num">33</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p34_north_oak_reunion_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:649.4px;font-size:11px;">At journey&#x27;s end stood the engineer from 2022, the veteran from 2044, and the young runner.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p34_north_oak_reunion_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:46.2px;top:666.7px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Gravimetric circuit consolidated at 100%—zero NetWatch trackers.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p34_north_oak_reunion_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:421.1px;top:666.7px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>Don&#x27;t celebrate yet. I checked the file&#x27;s metadata trail...</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT V • SCENE 5.1 &bull; NORTH OAK SUMMIT // 253.1 M</div>
+          <div class="act-title">ABOVE THE LIGHTS</div>
+        </div>
+        
+<div class="page-footer"><span>ACT V // ABOVE THE LIGHTS</span><span class="pf-num">34</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p35_orbit_secret_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:46.2px;top:50.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">INES</span>No code survives 50 years untouched. The Wall AI scrubbed it bit clean while waiting.</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p35_orbit_secret_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:421.1px;top:50.2px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>And I found a dormant listener Salgado never coded in 2022.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p35_orbit_secret_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="199.4,464.5 249.4,577.0 214.5,458.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="199.4" y1="464.5" x2="214.5" y2="458.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:57.5px;top:439.7px;max-width:332.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">DANTE</span>It only wakes at high altitude—and points straight into low orbit.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="553.3,455.2 397.0,577.0 562.6,468.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="553.3" y1="455.2" x2="562.6" y2="468.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:411.8px;top:439.7px;max-width:324.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">SALGADO</span>Low orbit? What is an Old Net AI listening for up there?</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p35_orbit_secret_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:49.0px;top:822.6px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Maybe nobody holds every answer tonight. These wings belong to no corp or basement anymore.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p35_orbit_secret_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:478.4px;top:1022.4px;max-width:263.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Thanks to all three of you... see you up there.</div>
+
+<div class="page-footer"><span>ACT V // LOW-ORBIT VECTOR</span><span class="pf-num">35</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p36_final_leap_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:485.6px;top:84.8px;max-width:332.1px;font-size:24px;transform:rotate(-7deg);text-align:center;">FREEFALL!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p36_final_leap_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:51.8px;top:650.7px;max-width:341.4px;font-size:11px;">The Blackwall isn&#x27;t stone. It&#x27;s a giant awake since 2044...</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p36_final_leap_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:383.4px;top:400.4px;max-width:350.0px;font-size:11px;">...and for reasons unknown, handed back the wings lost in 2022.</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p36_final_leap_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-blackwall" style="left:72.3px;top:1025.0px;max-width:619.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">ALT</span>Altitude vector confirmed. Look past the clouds, V... the frontier remains open upward.</div>
+
+<div class="page-footer"><span>ACT V // INTO THE SKY</span><span class="pf-num">36</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p37_epilogue_splash_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.6px;top:95.3px;max-width:460.5px;font-size:13px;">EPILOGUE — BEYOND THE NEON LIGHTS.</div><div class="balloon b-caption" style="left:47.6px;top:929.0px;max-width:698.7px;font-size:13px;">If the intelligence guarding the border chose to hand a mercenary the secret to walk on air... one question remains drifting over Night City&#x27;s towers: what is it waiting for us to see from up there?</div>
+
+<div class="page-footer"><span>EPILOGUE // BEYOND THE NEON</span><span class="pf-num">37</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p38_back_cover_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+
+        <div class="back-scrim"></div>
+        <div class="back-card">
+          <div class="back-kicker">PROJECT ICARUS &bull; NIGHT CITY CHRONICLES</div>
+          <div class="back-title">THE SKY OF NIGHT CITY IS YOURS</div>
+          <div class="back-blurb">In 2077, an engineer listed dead since 2022 awakens a forgotten gravimetric beacon.<br><br>From Arroyo&#x27;s buried Faraday workshop to four impossible seconds facing Alt Cunningham at the Blackwall threshold, Project Icarus chronicles the return of the silent wings lost to the DataKrash.</div>
+          <div class="back-credits">BASED ON THE &#x27;PROJECT ICARUS&#x27; MOD FOR CYBERPUNK 2077 (BASE GAME 2.x)<br>Level B comic ink art: SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA (local RTX 5070 Ti)<br>Bilingual ES/EN lettering &amp; layout: Comic Engine • Open Modding Policy</div>
+          <div class="back-barcode">
+            <span>OPEN MODDING ARCHIVE</span>
+            <span>ISSUE #01 &bull; 38 PAGES</span>
+          </div>
+        </div>
+        
+
+</section>
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.comic-page'));
+  var counter = document.getElementById('wrbCounter');
+  var prevBtn = document.getElementById('wrbPrev');
+  var nextBtn = document.getElementById('wrbNext');
+  var current = 0;
+
+  function updateCounter(idx) {
+    current = Math.max(0, Math.min(pages.length - 1, idx));
+    if (counter) counter.textContent = (current + 1) + ' / ' + pages.length;
+  }
+
+  function goTo(idx) {
+    var target = Math.max(0, Math.min(pages.length - 1, idx));
+    if (!pages[target]) return;
+    pages[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateCounter(target);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+  });
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var idx = pages.indexOf(entry.target);
+          if (idx !== -1) updateCounter(idx);
+        }
+      });
+    }, { threshold: 0.45 });
+    pages.forEach(function (p) { obs.observe(p); });
+  }
+
+  function fitMobile() {
+    var vw = window.innerWidth;
+    if (vw < 828) {
+      var scale = (vw - 16) / 794;
+      pages.forEach(function (p) { p.style.zoom = scale.toFixed(4); });
+    } else {
+      pages.forEach(function (p) { p.style.zoom = '1'; });
+    }
+  }
+  window.addEventListener('resize', fitMobile);
+  fitMobile();
+})();
+</script>
+</body></html>

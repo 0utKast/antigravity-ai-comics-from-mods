@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Code Spotlight &amp; Live Lab • Pipeline Nivel B de Cómic 4K</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #0b0f19;
+      --bg-panel: #111827;
+      --bg-editor: #1e1e1e;
+      --bg-header: #252526;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --green: #4ade80;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #c084fc;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --kw: #c586c0;
+      --st: #569cd6;
+      --tp: #4ec9b0;
+      --vr: #9cdcfe;
+      --fn: #dcdcaa;
+      --nm: #b5cea8;
+      --str: #ce9178;
+      --cm: #6a9955;
+      scrollbar-color: #475569 #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .container {
+      max-width: 1580px;
+      height: 100vh;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(2, 132, 199, 0.22);
+      border: 1px solid var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #f8fafc;
+    }
+
+    .subtitle {
+      margin: 2px 0 0 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-top {
+      background: var(--bg-header);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .tab-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #e2e8f0;
+      background: #1e293b;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #334155;
+    }
+
+    .code-scroll {
+      background: var(--bg-editor);
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 12.2px;
+      line-height: 1.48;
+    }
+
+    .code-block {
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-left: 3px solid transparent;
+      transition: opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .code-block.dimmed {
+      opacity: 0.26;
+    }
+
+    .code-block.spotlight {
+      opacity: 1;
+      background: rgba(56, 189, 248, 0.11);
+      border-left-color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.24);
+    }
+
+    .ln {
+      display: inline-block;
+      width: 28px;
+      color: #64748b;
+      user-select: none;
+    }
+
+    .kw { color: var(--kw); }
+    .st { color: var(--st); }
+    .tp { color: var(--tp); }
+    .vr { color: var(--vr); }
+    .fn { color: var(--fn); }
+    .nm { color: var(--nm); }
+    .str { color: var(--str); }
+    .cm { color: var(--cm); }
+
+    .sim-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      background: #334155;
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.primary:hover {
+      background: #0369a1;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .step-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 6px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .step-chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .step-chip.done {
+      border-color: rgba(74, 222, 128, 0.55);
+      color: var(--green);
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .stage-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #e2e8f0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: #162033;
+      border: 1px solid #293548;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .metric-k {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-v {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .metric-v.ok { color: var(--green); }
+    .metric-v.warn { color: var(--amber); }
+
+    .console-log {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      min-height: 92px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Antigravity Orchestrator · Gemini 4 Neon High · Level B GPU</span>
+        <h1>Pipeline de Conversión: Mod Cyberpunk 2077 4K → Novela Gráfica Bilingüe</h1>
+        <p class="subtitle">Inspector interactivo de flujo completo: validación de maquetación, proyección afín de máscara HUD, Canny + SDXL ControlNet LoRA y doble exportación PDF/CBZ</p>
+      </div>
+      <div class="header-meta">
+        Colección: <strong>ARCHIVOS DE NIGHT CITY · 2077</strong><br />
+        Hardware: <strong>RTX 5070 Ti · CUDA 12.8 · PyTorch 2.11</strong>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-top">
+          <span>CODE SPOTLIGHT · NÚCLEO DE CONVERSIÓN EN PYTHON</span>
+          <span class="tab-pill">motor_nivel_b.py</span>
+        </div>
+        <div class="code-scroll" id="codeContainer">
+          <div class="code-block" data-section="s1">
+            <div><span class="ln">01</span><span class="cm"># Fase 1: Contrato de Storyboard Bilingüe y Variedad de Maquetaciones</span></div>
+            <div><span class="ln">02</span><span class="kw">def</span> <span class="fn">validate_storyboard</span>(<span class="vr">pages</span>: <span class="tp">list</span>[<span class="tp">dict</span>]) -&gt; <span class="tp">list</span>[<span class="tp">str</span>]:</div>
+            <div><span class="ln">03</span>    <span class="vr">used</span> = {<span class="vr">pg</span>[<span class="str">"layout"</span>] <span class="kw">for</span> <span class="vr">pg</span> <span class="kw">in</span> <span class="vr">pages</span>}</div>
+            <div><span class="ln">04</span>    <span class="kw">assert</span> <span class="fn">len</span>(<span class="vr">used</span>) == <span class="nm">14</span>, <span class="str">"Se exigen las 14 plantillas únicas"</span></div>
+            <div><span class="ln">05</span>    <span class="kw">for</span> <span class="vr">a</span>, <span class="vr">b</span> <span class="kw">in</span> <span class="fn">zip</span>(<span class="vr">pages</span>, <span class="vr">pages</span>[<span class="nm">1</span>:]):</div>
+            <div><span class="ln">06</span>        <span class="kw">if</span> <span class="vr">a</span>[<span class="str">"layout"</span>] == <span class="vr">b</span>[<span class="str">"layout"</span>] <span class="kw">and</span> <span class="vr">a</span>[<span class="str">"layout"</span>] != <span class="str">"splash_full"</span>:</div>
+            <div><span class="ln">07</span>            <span class="kw">raise</span> <span class="tp">ValueError</span>(<span class="str">f"Maquetación consecutiva repetida: {<span class="vr">a</span>[<span class="str">'layout'</span>]}"</span>)</div>
+            <div><span class="ln">08</span>    <span class="kw">return</span> []</div>
+          </div>
+
+          <div class="code-block" data-section="s2">
+            <div><span class="ln">09</span><span class="cm"># Fase 2: Extracción 4K UHD sin pérdidas desde grabaciones V1 / V2</span></div>
+            <div><span class="ln">10</span><span class="kw">def</span> <span class="fn">extract_raw_4k_frame</span>(<span class="vr">video_path</span>: <span class="tp">str</span>, <span class="vr">sec</span>: <span class="tp">float</span>, <span class="vr">out_png</span>: <span class="tp">Path</span>):</div>
+            <div><span class="ln">11</span>    <span class="vr">cmd</span> = [<span class="str">"ffmpeg"</span>, <span class="str">"-y"</span>, <span class="str">"-ss"</span>, <span class="str">f"{<span class="vr">sec</span>:.3f}"</span>, <span class="str">"-i"</span>, <span class="vr">video_path</span>,</div>
+            <div><span class="ln">12</span>           <span class="str">"-frames:v"</span>, <span class="str">"1"</span>, <span class="str">"-q:v"</span>, <span class="str">"1"</span>, <span class="fn">str</span>(<span class="vr">out_png</span>)]</div>
+            <div><span class="ln">13</span>    <span class="vr">subprocess</span>.<span class="fn">run</span>(<span class="vr">cmd</span>, check=<span class="kw">True</span>)  <span class="cm"># PNG 3840x2160 nativo sin recompresión</span></div>
+          </div>
+
+          <div class="code-block" data-section="s3">
+            <div><span class="ln">14</span><span class="cm"># Fase 3: Proyección Afín 4K -&gt; Viñeta e Inpainting Telea Anti-HUD</span></div>
+            <div><span class="ln">15</span><span class="kw">def</span> <span class="fn">project_hud_mask</span>(<span class="vr">crop</span>, <span class="vr">slot_w</span>, <span class="vr">slot_h</span>, <span class="vr">raw_box</span>, <span class="vr">anchor</span>=(<span class="nm">0.5</span>, <span class="nm">0.40</span>)):</div>
+            <div><span class="ln">16</span>    <span class="vr">vx0</span>, <span class="vr">vy0</span>, <span class="vr">vw</span>, <span class="vr">vh</span> = <span class="fn">compute_aspect_roi</span>(<span class="nm">3840</span>, <span class="nm">2160</span>, <span class="vr">crop</span>, <span class="vr">slot_w</span> / <span class="vr">slot_h</span>, <span class="vr">anchor</span>)</div>
+            <div><span class="ln">17</span>    <span class="vr">bx0</span> = (<span class="vr">raw_box</span>[<span class="nm">0</span>] * <span class="nm">3840</span> - <span class="vr">vx0</span>) / <span class="vr">vw</span></div>
+            <div><span class="ln">18</span>    <span class="vr">by0</span> = (<span class="vr">raw_box</span>[<span class="nm">1</span>] * <span class="nm">2160</span> - <span class="vr">vy0</span>) / <span class="vr">vh</span></div>
+            <div><span class="ln">19</span>    <span class="kw">return</span> <span class="fn">cv2_inpaint_telea</span>(<span class="vr">panel_bgr</span>, [<span class="vr">bx0</span>, <span class="vr">by0</span>, ...], radius=<span class="nm">7</span>)</div>
+          </div>
+
+          <div class="code-block" data-section="s4">
+            <div><span class="ln">20</span><span class="cm"># Fase 4: Extracción de Bordes Canny e Inferencia SDXL + ControlNet + LoRA</span></div>
+            <div><span class="ln">21</span><span class="vr">edges</span> = <span class="vr">cv2</span>.<span class="fn">Canny</span>(<span class="vr">cv2</span>.<span class="fn">GaussianBlur</span>(<span class="vr">gray</span>, (<span class="nm">3</span>, <span class="nm">3</span>), <span class="nm">0</span>), <span class="vr">low</span>=<span class="nm">75</span>, <span class="vr">high</span>=<span class="nm">190</span>)</div>
+            <div><span class="ln">22</span><span class="vr">ink_img</span> = <span class="vr">pipe</span>(prompt=<span class="vr">preset_prompt</span>, image=<span class="vr">rgb_pil</span>,</div>
+            <div><span class="ln">23</span>               control_image=<span class="vr">canny_pil</span>, strength=<span class="nm">0.44</span>,</div>
+            <div><span class="ln">24</span>               controlnet_conditioning_scale=<span class="nm">0.74</span>,</div>
+            <div><span class="ln">25</span>               num_inference_steps=<span class="nm">26</span>, guidance_scale=<span class="nm">7.2</span>).<span class="vr">images</span>[<span class="nm">0</span>]</div>
+            <div><span class="ln">26</span><span class="vr">final</span> = <span class="fn">subtle_print_halftone</span>(<span class="vr">ink_img</span>)  <span class="cm"># Guardado a escala CSS 2.5x Q=93</span></div>
+          </div>
+
+          <div class="code-block" data-section="s5">
+            <div><span class="ln">27</span><span class="cm"># Fase 5: Rotulación Vectorial y Doble Salida Bilingüe (ES + EN)</span></div>
+            <div><span class="ln">28</span><span class="kw">for</span> <span class="vr">lang</span> <span class="kw">in</span> (<span class="str">"es"</span>, <span class="str">"en"</span>):</div>
+            <div><span class="ln">29</span>    <span class="vr">html_pages</span> = [<span class="fn">render_page_html</span>(<span class="vr">pg</span>, <span class="vr">lang</span>, <span class="vr">panels_dir</span>) <span class="kw">for</span> <span class="vr">pg</span> <span class="kw">in</span> <span class="vr">sb</span>[<span class="str">"pages"</span>]]</div>
+            <div><span class="ln">30</span>    <span class="fn">chromium_print_pdf</span>(<span class="vr">html_pages</span>, <span class="vr">out_pdf</span>)</div>
+            <div><span class="ln">31</span>    <span class="fn">export_cbz_archive</span>(<span class="vr">out_pdf</span>, <span class="vr">out_cbz</span>, dpi=<span class="nm">150</span>)</div>
+          </div>
+
+          <div class="code-block" data-section="s6">
+            <div><span class="ln">32</span><span class="cm"># Fase 6: Hojas de Contacto QA (Re-render Selectivo Cero Desperdicio)</span></div>
+            <div><span class="ln">33</span><span class="fn">build_qa_contact_sheets</span>(<span class="vr">out_pdf</span>, group_size=<span class="nm">10</span>)  <span class="cm"># qa_es_01..04.jpg</span></div>
+            <div><span class="ln">34</span><span class="cm"># Si se corrigen N viñetas, solo se borran esos N archivos JPG y</span></div>
+            <div><span class="ln">35</span><span class="cm"># el orquestador reutiliza el resto desde caché determinista.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-top">
+          <span>SIMULADOR DEL FLUJO COMPLETO (COLECCIÓN #01–#03)</span>
+          <span class="tab-pill" id="stageCounter">Paso 1 / 6</span>
+        </div>
+        <div class="sim-body">
+          <div class="controls">
+            <button class="primary" id="btnPlay">▶ Ejecutar Simulación</button>
+            <button id="btnStep">⏭ Paso a Paso</button>
+            <button id="btnReset">↺ Reiniciar</button>
+          </div>
+
+          <div class="step-nav" id="stepNav"></div>
+
+          <div class="card">
+            <div class="card-title" id="stageTitle">Fase 1 · Contrato de Storyboard (38 Págs. / 14 Plantillas)</div>
+            <p class="stage-desc" id="stageDesc"></p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-k">Resolución / Escala</div>
+              <div class="metric-v" id="mRes">3840 × 2160 px</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Volumen Colección</div>
+              <div class="metric-v ok" id="mVol">114 págs. · 429 viñetas</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Estética / Acondicionamiento</div>
+              <div class="metric-v" id="mStyle">Nivel B · SDXL + LoRA</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-k">Estado de Verificación</div>
+              <div class="metric-v warn" id="mStatus">Validación lista</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Registro de Ejecución en Vivo</div>
+            <div class="console-log" id="consoleLog"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STAGES = [
+      {
+        id: "s1",
+        chip: "1. Guion",
+        title: "Fase 1 · Orquestación y Contrato Bilingüe de 38 Páginas",
+        desc: "Antigravity Orchestrator (Gemini 4 Neon High) traduce el guion narrativo del mod en un contrato JSON con 14 maquetaciones únicas sin repeticiones consecutivas, anclajes faciales y globos en español e inglés.",
+        res: "38 págs. / 14 plantillas",
+        vol: "errors = 0 (3/3 números)",
+        style: "14/14 maquetaciones únicas",
+        status: "Contrato validado",
+        statusClass: "ok",
+        log: "[orquestador] Plan -> Ejecucion validada\n[validate] #01 Icaro: 38p / 140 panels | 14/14 layouts\n[validate] #02 Canal Muerto: 38p / 144 panels | 14/14 layouts\n[validate] #03 Velo Carmesi: 38p / 145 panels | 14/14 layouts"
+      },
+      {
+        id: "s2",
+        chip: "2. 4K UHD",
+        title: "Fase 2 · Extracción de Fotogramas Maestros 4K desde Mod Vivo",
+        desc: "El extractor abre las grabaciones Bandicam 4K (3840x2160) de la partida real tras publicar el mod en Nexus Mods y extrae cada timestamp exacto en PNG sin compresión destructiva.",
+        res: "3840 × 2160 (PNG)",
+        vol: "429 fotogramas únicos",
+        style: "Fuentes simples o V1+V2",
+        status: "Extracción determinista",
+        statusClass: "ok",
+        log: "[extract] #01 Vuelo 4K -> 140 PNGs 3840x2160\n[extract] #02 Cinturon Kabuki -> 144 PNGs 3840x2160\n[extract] #03 Prologo V1 + Actos V2 -> 145 PNGs 3840x2160"
+      },
+      {
+        id: "s3",
+        chip: "3. Anti-HUD",
+        title: "Fase 3 · Proyección Afín e Inpainting OpenCV Telea Anti-HUD",
+        desc: "Antes de trazar bordes, cada caja rectangular del HUD capturada en 4K ([CEF-GRID], barras de jefe, [UV EMITTER]) se proyecta matemáticamente al recorte aspect-ratio final de la viñeta y se borra con Telea (radio 7 px).",
+        res: "ROI 2.5x + Máscara [0..1]",
+        vol: "Telea radius = 7 px",
+        style: "0 artefactos de interfaz",
+        status: "Lienzo limpio pre-Canny",
+        statusClass: "ok",
+        log: "[telea] raw_box=[0.31, 0.16, 0.70, 0.28] (4K)\n[telea] projected_panel=[0.2442, 0.0625, 0.8706, 0.2500]\n[telea] Banner flotante borrado sin tocar arquitectura del fondo"
+      },
+      {
+        id: "s4",
+        chip: "4. GPU B",
+        title: "Fase 4 · Entintado Nivel B (SDXL 1.0 + ControlNet Canny + LoRA)",
+        desc: "Sobre la RTX 5070 Ti (PyTorch 2.11 + CUDA 12.8) cada viñeta pasa por Canny y difusión SDXL con LoRA Graphic Novel a escala 2.5x, preservando rostros y composición original con tinta sólida de cómic.",
+        res: "~1.1M px SDXL -> 2.5x",
+        vol: "~4.8 s / viñeta en CUDA",
+        style: "ControlNet + LoRA + Trama",
+        status: "Arte Nivel B renderizado",
+        statusClass: "ok",
+        log: "[gpu] Pipeline ready: SDXL 1.0 + ControlNet Canny + LoRA\n[gpu] #02 p29_black_ice (s=0.48, c=0.70) -> 975x1450 en 5.0s\n[gpu] #03 p32_cantor_splash (s=0.44, c=0.74) -> 1985x2978 en 7.6s"
+      },
+      {
+        id: "s5",
+        chip: "5. ES+EN",
+        title: "Fase 5 · Maquetación Vectorial y Compilación Dual PDF + CBZ",
+        desc: "Un único arte entintado alimenta la rotulación vectorial en español e inglés mediante Chromium y PyMuPDF, generando simultáneamente PDF y CBZ de alta resolución con insignias cromáticas por personaje.",
+        res: "A4/Cómic + DPI 150 CBZ",
+        vol: "6 PDF (~237 MB) + 6 CBZ",
+        style: "Vector ES + EN sin re-render",
+        status: "Doble edición compilada",
+        statusClass: "ok",
+        log: "[compile:es] Velo_Carmesi_Comic_Completo_ES.pdf (39.95 MB) + CBZ\n[compile:en] Crimson_Veil_Full_Comic_EN.pdf (39.89 MB) + CBZ\n[zip] testzip() == None en los 12 paquetes de entrega"
+      },
+      {
+        id: "s6",
+        chip: "6. QA",
+        title: "Fase 6 · Auditoría Visual en Hojas de Contacto y Parche Selectivo",
+        desc: "La revisión de las hojas qa_es_01..04 y qa_en_01..04 detecta cualquier recorte tenso o resto de HUD; solo se invalidan esos paneles puntuales y la caché conserva intacto el resto de la colección.",
+        res: "8 hojas QA por número",
+        vol: "228 páginas auditadas",
+        style: "Caché incremental selectiva",
+        status: "100% Colección Publicable",
+        statusClass: "ok",
+        log: "[qa] Revisadas qa_es_01..04.jpg y qa_en_01..04.jpg\n[qa] Re-render quirúrgico selectivo -> 0 errores visuales\n[done] Trilogía #01 #02 #03 verificada y lista para publicar"
+      }
+    ];
+
+    let currentIdx = 0;
+    let timer = null;
+
+    const stepNav = document.getElementById("stepNav");
+    const blocks = Array.from(document.querySelectorAll(".code-block"));
+
+    function renderStep(idx) {
+      currentIdx = idx;
+      const st = STAGES[idx];
+      document.getElementById("stageCounter").textContent = `Paso ${idx + 1} / ${STAGES.length}`;
+      document.getElementById("stageTitle").textContent = st.title;
+      document.getElementById("stageDesc").textContent = st.desc;
+      document.getElementById("mRes").textContent = st.res;
+      document.getElementById("mVol").textContent = st.vol;
+      document.getElementById("mStyle").textContent = st.style;
+      const mStatus = document.getElementById("mStatus");
+      mStatus.textContent = st.status;
+      mStatus.className = "metric-v " + st.statusClass;
+      document.getElementById("consoleLog").textContent = st.log;
+
+      stepNav.innerHTML = "";
+      STAGES.forEach((item, i) => {
+        const chip = document.createElement("div");
+        chip.className = "step-chip" + (i === idx ? " active" : (i < idx ? " done" : ""));
+        chip.textContent = item.chip;
+        chip.onclick = () => { stopAuto(); renderStep(i); };
+        stepNav.appendChild(chip);
+      });
+
+      blocks.forEach((b) => {
+        if (b.dataset.section === st.id) {
+          b.classList.add("spotlight");
+          b.classList.remove("dimmed");
+          b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        } else {
+          b.classList.remove("spotlight");
+          b.classList.add("dimmed");
+        }
+      });
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      document.getElementById("btnPlay").textContent = "▶ Ejecutar Simulación";
+    }
+
+    document.getElementById("btnStep").onclick = () => {
+      stopAuto();
+      renderStep((currentIdx + 1) % STAGES.length);
+    };
+
+    document.getElementById("btnReset").onclick = () => {
+      stopAuto();
+      renderStep(0);
+    };
+
+    document.getElementById("btnPlay").onclick = () => {
+      if (timer) {
+        stopAuto();
+        return;
+      }
+      document.getElementById("btnPlay").textContent = "⏸ Pausar";
+      timer = setInterval(() => {
+        if (currentIdx + 1 >= STAGES.length) {
+          stopAuto();
+          return;
+        }
+        renderStep(currentIdx + 1);
+      }, 2200);
+    };
+
+    renderStep(0);
+  </script>
+</body>
+</html>

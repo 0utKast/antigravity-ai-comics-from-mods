@@ -1,0 +1,633 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Night City Archives #02 — Dead Channel</title><link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;600;700&family=Bebas+Neue&family=JetBrains+Mono:wght@600;700&display=swap' rel='stylesheet'><style>
+@font-face { font-family: 'Bangers'; src: local('Bangers'), local('Bangers Regular'); }
+@font-face { font-family: 'BebasNeue'; src: local('Bebas Neue'), local('Bebas Neue Regular'); }
+@font-face { font-family: 'Bahnschrift'; src: local('Bahnschrift'), local('Barlow Condensed'), local('Segoe UI'); }
+@font-face { font-family: 'AgencyBold'; src: local('Agency FB Bold'), local('Bebas Neue'); }
+@font-face { font-family: 'ConsolasBold'; src: local('Consolas Bold'), local('JetBrains Mono Bold'); }
+@media screen {
+  html { scroll-behavior: smooth; }
+  body {
+    padding: 68px 10px 56px;
+    background: radial-gradient(circle at top center, #141c2b 0%, #090b10 62%);
+    font-family: 'Bahnschrift', 'Barlow Condensed', 'Segoe UI', sans-serif;
+  }
+  .comic-page {
+    margin: 26px auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    transform-origin: top center;
+  }
+  .web-reader-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 16px;
+    background: rgba(9, 13, 21, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .wrb-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wrb-title { font-weight: 700; color: #f8fafc; letter-spacing: 0.2px; }
+  .wrb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid #2b3b57;
+    background: #131c2c;
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .wrb-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+  .wrb-btn.primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+  .wrb-btn.amber { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.4); color: #fde047; }
+  .wrb-counter {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #38bdf8;
+    min-width: 98px;
+    text-align: center;
+  }
+}
+@media print {
+  .web-reader-bar { display: none !important; }
+}
+
+@page {
+  size: 794px 1191px;
+  margin: 0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0d0e12;
+  font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.comic-page {
+  position: relative;
+  width: 794px;
+  height: 1191px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.comic-page:last-child { page-break-after: auto; break-after: auto; }
+.page-paper { background: #f6f4ec; }
+.page-dark { background: #0c0e14; }
+.panel-frame {
+  position: absolute;
+  border: 3px solid #090a0f;
+  background: #101218;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.22);
+}
+.panel-bleed {
+  position: absolute;
+  border: none;
+  background: #090a0f;
+  overflow: hidden;
+}
+.panel-poly-wrap {
+  position: absolute;
+  overflow: visible;
+}
+.poly-border {
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.tail-svg {
+  position: absolute;
+  left: 0; top: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+.balloon {
+  position: absolute;
+  z-index: 16;
+  line-height: 1.24;
+  letter-spacing: 0.1px;
+  word-wrap: break-word;
+}
+.b-speech {
+  background: #fffdf6;
+  color: #0b0c10;
+  border: 2.2px solid #0b0c10;
+  border-radius: 16px;
+  padding: 6px 10px 7px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 rgba(9,10,15,0.85);
+}
+.b-whisper {
+  background: #eef3fa;
+  color: #192434;
+  border: 2px dashed #506078;
+  border-radius: 16px;
+  padding: 6px 10px 7px;
+  font-style: italic;
+  font-weight: 600;
+}
+.b-holo {
+  background: rgba(10, 27, 42, 0.94);
+  color: #cbf7ff;
+  border: 2px solid #28e3ff;
+  border-radius: 7px;
+  padding: 6px 9px 7px;
+  font-family: 'ConsolasBold', 'Bahnschrift', monospace;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(40,227,255,0.45), 2px 2px 0 #04101a;
+}
+.b-blackwall {
+  background: rgba(24, 5, 10, 0.95);
+  color: #ffd9df;
+  border: 2px solid #ff2244;
+  border-radius: 4px;
+  padding: 6px 9px 7px;
+  font-family: 'ConsolasBold', 'Bahnschrift', monospace;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(255,34,68,0.55), 2px 2px 0 #090103;
+}
+.b-caption, .b-narration {
+  background: #fced58;
+  color: #0d0e12;
+  border: 2px solid #0b0c10;
+  border-radius: 2px;
+  padding: 5px 8px 6px;
+  font-family: 'Bahnschrift', sans-serif;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #0b0c10;
+}
+.b-sfx {
+  background: transparent;
+  color: #ffea3b;
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-shadow: -2px -2px 0 #090a0f, 2px -2px 0 #090a0f, -2px 2px 0 #090a0f, 2px 2px 0 #090a0f, 4px 4px 0 #e61938;
+  padding: 0;
+  border: none;
+}
+.spk-tag {
+  display: inline-block;
+  font-family: 'AgencyBold', 'BebasNeue', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+  border: 1px solid rgba(0,0,0,0.45);
+}
+.page-footer {
+  position: absolute;
+  left: 28px; right: 28px; bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'AgencyBold', 'Bahnschrift', sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: #3a404f;
+  z-index: 20;
+}
+.page-dark .page-footer { color: #9ea8bd; }
+.pf-num {
+  background: #0d0f14;
+  color: #fcee0a;
+  padding: 1px 7px;
+  font-weight: 800;
+  border-radius: 2px;
+}
+/* Cover Chrome */
+.cover-top-grad {
+  position: absolute; left: 0; top: 0; width: 100%; height: 340px;
+  background: linear-gradient(180deg, rgba(6,8,14,0.90) 0%, rgba(6,8,14,0.62) 55%, rgba(6,8,14,0) 100%);
+  z-index: 12;
+}
+.cover-bottom-grad {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 220px;
+  background: linear-gradient(0deg, rgba(6,8,14,0.92) 0%, rgba(6,8,14,0.58) 55%, rgba(6,8,14,0) 100%);
+  z-index: 12;
+}
+.cover-header {
+  position: absolute; left: 32px; right: 32px; top: 28px; z-index: 18;
+}
+.cover-issue {
+  display: inline-block;
+  background: #fcee0a; color: #090a0f;
+  font-family: 'AgencyBold', sans-serif;
+  font-size: 13px; font-weight: 900; letter-spacing: 1.5px;
+  padding: 3px 10px; border: 2px solid #090a0f;
+  margin-bottom: 10px;
+}
+.cover-series {
+  font-family: 'AgencyBold', sans-serif;
+  font-size: 18px; letter-spacing: 4px;
+  color: #28e3ff; text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+}
+.cover-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 74px; line-height: 0.94; letter-spacing: 2px;
+  color: #fcee0a;
+  text-shadow: 4px 4px 0 #090a0f, -2px -2px 0 #090a0f, 0 0 22px rgba(252,238,10,0.35);
+  margin-top: 2px;
+}
+.cover-subtitle {
+  font-family: 'BebasNeue', 'AgencyBold', sans-serif;
+  font-size: 26px; letter-spacing: 2.5px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #090a0f;
+  margin-top: 4px;
+}
+.cover-footer {
+  position: absolute; left: 32px; right: 32px; bottom: 26px; z-index: 18;
+}
+.cover-tagline {
+  font-family: 'Bahnschrift', sans-serif;
+  font-size: 16px; font-weight: 700;
+  color: #f4f6fc;
+  background: rgba(9,11,17,0.82);
+  border-left: 5px solid #e61938;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+}
+.cover-badge {
+  font-family: 'ConsolasBold', monospace;
+  font-size: 11px; letter-spacing: 1.6px;
+  color: #a9b4c9;
+}
+/* Dossier Chrome */
+.dossier-banner {
+  position: absolute; left: 28px; top: 28px; width: 738px; height: 106px;
+  background: #0d1017; color: #f6f4ec;
+  border: 3px solid #090a0f;
+  border-left: 10px solid #fcee0a;
+  padding: 12px 18px;
+  z-index: 18;
+}
+.db-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 11px;
+  color: #28e3ff; letter-spacing: 1.8px;
+}
+.db-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 40px; letter-spacing: 1.5px; color: #fcee0a; line-height: 1.05;
+}
+.db-sub { font-size: 13px; color: #d6deec; font-weight: 600; }
+.dossier-label {
+  position: absolute; z-index: 18;
+  background: rgba(11, 13, 19, 0.90);
+  border: 1.5px solid #28e3ff;
+  padding: 5px 8px;
+  color: #f4f7fc;
+}
+.dl-name {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 17px; letter-spacing: 1px; color: #fcee0a; line-height: 1.0;
+}
+.dl-role { font-size: 10.5px; color: #cde8ff; font-weight: 600; }
+/* Act Opener Banner */
+.act-banner {
+  position: absolute; left: 42px; top: 42px; z-index: 18;
+  background: rgba(10, 12, 18, 0.92);
+  border: 2.5px solid #fcee0a;
+  border-left: 9px solid #e61938;
+  padding: 9px 16px;
+  box-shadow: 4px 4px 0 #090a0f;
+}
+.act-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 10.5px;
+  color: #28e3ff; letter-spacing: 1.5px;
+}
+.act-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 34px; letter-spacing: 1.2px; color: #fcee0a; line-height: 1.05;
+}
+/* Back Cover Chrome */
+.back-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,10,16,0.72) 0%, rgba(8,10,16,0.88) 55%, rgba(8,10,16,0.95) 100%);
+  z-index: 12;
+}
+.back-card {
+  position: absolute; left: 58px; right: 58px; top: 180px; bottom: 84px;
+  z-index: 18;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: rgba(13, 16, 24, 0.86);
+  border: 3px solid #fcee0a;
+  padding: 36px 34px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,0.7);
+}
+.back-kicker {
+  font-family: 'ConsolasBold', monospace; font-size: 12px;
+  color: #28e3ff; letter-spacing: 2px; margin-bottom: 8px;
+}
+.back-title {
+  font-family: 'Bangers', 'BebasNeue', sans-serif;
+  font-size: 46px; color: #fcee0a; line-height: 1.05; margin-bottom: 18px;
+}
+.back-blurb {
+  font-size: 15.5px; line-height: 1.52; color: #eef2fa;
+  border-left: 4px solid #e61938; padding-left: 16px;
+}
+.back-credits {
+  font-family: 'ConsolasBold', monospace;
+  font-size: 11.5px; line-height: 1.5; color: #b7c3d8;
+  border-top: 1px solid #303a50; padding-top: 16px;
+}
+.back-barcode {
+  display: flex; justify-content: space-between;
+  background: #fcee0a; color: #090a0f;
+  font-family: 'AgencyBold', sans-serif; font-size: 12px; font-weight: 800;
+  letter-spacing: 1.5px; padding: 6px 12px;
+}
+</style></head><body>
+<nav class='web-reader-bar' aria-label='Comic web reader navigation'><div class='wrb-group'><a class='wrb-btn' href='../../index.html'>← Course Portal</a><span class='wrb-title'>Night City Archives #02 — Dead Channel</span></div><div class='wrb-group'><button type='button' class='wrb-btn' id='wrbPrev'>▲ Prev</button><span class='wrb-counter' id='wrbCounter'>1 / 38</span><button type='button' class='wrb-btn' id='wrbNext'>▼ Next</button></div><div class='wrb-group'><a class='wrb-btn primary' href='Canal_Muerto_Comic_Completo_ES.html'>Leer en Español (ES)</a><a class='wrb-btn amber' href='https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Dead_Channel_Full_Comic_EN.pdf' target='_blank' rel='noopener'>PDF</a><a class='wrb-btn amber' href='https://github.com/0utKast/antigravity-ai-comics-from-mods/releases/download/v1.0.0/Dead_Channel_Full_Comic_EN.cbz' target='_blank' rel='noopener'>CBZ</a></div></nav>
+<section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p01_cover_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+
+        <div class="cover-top-grad"></div>
+        <div class="cover-header">
+          <div class="cover-issue">ISSUE #02 • GRAPHIC NOVEL</div>
+          <div class="cover-series">NIGHT CITY ARCHIVES • 2077</div>
+          <div class="cover-title">DEAD CHANNEL</div>
+          <div class="cover-subtitle">THE 1984 TAPE</div>
+        </div>
+        <div class="cover-bottom-grad"></div>
+        <div class="cover-footer">
+          <div class="cover-tagline">The sky above the port was the color of a television tuned to a dead channel.</div>
+          <div class="cover-badge">CP2077 ARCHIVE EDITION &bull; 2077 NIGHT CITY</div>
+        </div>
+        
+
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:146px;width:362px;height:395px;"><img src="panels/p02_dossier_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:404px;top:146px;width:362px;height:395px;"><img src="panels/p02_dossier_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:555px;width:362px;height:395px;"><img src="panels/p02_dossier_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:404px;top:555px;width:362px;height:395px;"><img src="panels/p02_dossier_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="panel-frame" style="left:28px;top:964px;width:738px;height:199px;"><img src="panels/p02_dossier_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:991.9px;max-width:649.4px;font-size:11px;">PROLOGUE — KABUKI 2077: Beneath the bridge hums Vance &#x27;Zero&#x27; Kovacs&#x27;s living 1984 tape.</div>
+
+        <div class="dossier-banner">
+          <div class="db-kicker">NIGHT CITY DATA-FILE // MNEMOS-1984</div>
+          <div class="db-title">DRAMATIS PERSONAE</div>
+          <div class="db-sub">Zero wireless carrier. Only old copper, magnetic tape, and four erased hours.</div>
+        </div>
+        <div class="dossier-label" style="left:36px;top:495px;width:346px;"><div class="dl-name">REIKO «SABLE» SATO</div><div class="dl-role">Tactical escort • Bone-sealed optics</div></div><div class="dossier-label" style="left:412px;top:495px;width:346px;"><div class="dl-name">CORONEL MERCER</div><div class="dl-role">Geneva Division • Hollowed patron</div></div><div class="dossier-label" style="left:36px;top:904px;width:346px;"><div class="dl-name">TERCERA ELENA VANE-KURODA</div><div class="dl-role">Mnemos heiress • Ivory Villa (Orbit)</div></div><div class="dossier-label" style="left:412px;top:904px;width:346px;"><div class="dl-name">CLARA</div><div class="dl-role">Grid courier • Hidden in 1984</div></div>
+        
+<div class="page-footer"><span>CLASSIFIED DOSSIER // 1984–2077</span><span class="pf-num">02</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p03_prologue_kabuki_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:590.4px;font-size:11px;">Year 2077. Under Kabuki&#x27;s wet concrete rests an impossibility older than the DataKrash.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p03_prologue_kabuki_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="179.0,699.7 202.2,962.4 195.0,698.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="179.0" y1="699.7" x2="195.0" y2="698.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:677.2px;max-width:304.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Pure magnetic reel. Zero antennas, and five steel drawers sealed by copper.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p03_prologue_kabuki_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:424.8px;top:1025.7px;max-width:312.2px;font-size:11px;">1984 File: Vance Kovacs — elite console cowboy exiled from The Grid after a toxic blackout.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">PROLOGUE &bull; KABUKI, WATSON // NIGHT CITY 2077</div>
+          <div class="act-title">RELIC UNDER THE OVERPASS</div>
+        </div>
+        
+<div class="page-footer"><span>PROLOGUE // 1986-X SARCOPHAGUS</span><span class="pf-num">03</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p04_p0_greydock_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:57.6px;max-width:619.9px;font-size:11px;">TRACK ZERO — OCTOBER 1984: Waking inside Vance Kovacs&#x27;s bruised skin. Wireless Net: NO CARRIER.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p04_p0_greydock_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:48.5px;top:662.3px;max-width:344.4px;font-size:11px;">Sky like a television tuned to a dead channel.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p04_p0_greydock_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="580.5,462.3 601.7,640.0 596.4,461.1" fill="#eff3f8" stroke="#506078" stroke-width="2.2" stroke-linejoin="round"/><line x1="580.5" y1="462.3" x2="596.4" y2="461.1" stroke="#eff3f8" stroke-width="3.2"/></svg><div class="balloon b-whisper" style="left:469.0px;top:439.7px;max-width:265.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Mycotoxin fried my spine. No Clara, no Grid, not even pocket change.</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p04_p0_greydock_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:65.9px;top:859.6px;max-width:142.2px;font-size:26px;transform:rotate(-8deg);text-align:center;">RRRIING!</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p04_p0_greydock_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="523.0,1037.1 528.2,959.5 507.3,1034.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="523.0" y1="1037.1" x2="507.3" y2="1034.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:380.6px;top:1029.8px;max-width:344.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Who rings coin booths inside a total blackout?</div>
+
+<div class="page-footer"><span>PHASE 0 // GREY DOCK, OCT. 1984</span><span class="pf-num">04</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p05_p0_payphone_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="194.4,85.4 223.0,352.8 210.3,84.2" fill="#0c1d2b" stroke="#28e3ff" stroke-width="2.2" stroke-linejoin="round"/><line x1="194.4" y1="85.4" x2="210.3" y2="84.2" stroke="#0c1d2b" stroke-width="3.2"/></svg><div class="balloon b-holo" style="left:51.4px;top:62.8px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Pick up at last, Zero. Call me Rime. Don&#x27;t scan the air—I switch bare copper trunks.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p05_p0_payphone_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="585.2,417.3 584.6,306.4 569.2,416.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="585.2" y1="417.3" x2="569.2" y2="416.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:450.2px;top:410.8px;max-width:282.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Three clinics said the toxin locked me out of The Grid forever.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p05_p0_payphone_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="170.3,686.0 196.0,913.2 186.2,684.8" fill="#0c1d2b" stroke="#28e3ff" stroke-width="2.2" stroke-linejoin="round"/><line x1="170.3" y1="686.0" x2="186.2" y2="684.8" stroke="#0c1d2b" stroke-width="3.2"/></svg><div class="balloon b-holo" style="left:48.2px;top:663.4px;max-width:289.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>My patron will fund Dr. Koga to graft cryo-graphene bridges onto your spine...</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p05_p0_payphone_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="558.3,963.1 555.4,858.9 542.3,962.3" fill="#0c1d2b" stroke="#28e3ff" stroke-width="2.2" stroke-linejoin="round"/><line x1="558.3" y1="963.1" x2="542.3" y2="962.3" stroke="#0c1d2b" stroke-width="3.2"/></svg><div class="balloon b-holo" style="left:399.4px;top:956.7px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>...if a hardwire run from Coffin 44 proves your cortex won&#x27;t fry.</div>
+
+<div class="page-footer"><span>PHASE 0 // COPPER LANDLINE</span><span class="pf-num">05</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p06_p0_coffin44_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:54.4px;top:557.2px;max-width:378.4px;font-size:11px;">Fourteen days overdue. Stale solder air down the corridor to Coffin 44.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p06_p0_coffin44_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="599.9,79.7 623.0,230.2 615.9,78.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="599.9" y1="79.7" x2="615.9" y2="78.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:497.2px;top:56.9px;max-width:246.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Eviction notice... and a thermal slip tucked under the CRT.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p06_p0_coffin44_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:497.2px;top:639.9px;max-width:246.0px;font-size:11px;">&#x27;Clara&#x27;s carrier never dropped to zero; someone shifted her channel upward.&#x27;</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p06_p0_coffin44_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="295.9,1040.7 338.0,938.0 281.6,1033.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="295.9" y1="1040.7" x2="281.6" y2="1033.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:1031.1px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Kuang-0 ROM slotted. Time to see if my skull still holds The Grid&#x27;s pulse.</div>
+
+<div class="page-footer"><span>PHASE 0 // COFFIN 44</span><span class="pf-num">06</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p07_p0_test_grid_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:57.6px;max-width:605.2px;font-size:11px;">TEST SECTOR ZERO (-320 m): For the first time in a year, Vance sheds the weight of flesh.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p07_p0_test_grid_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="331.4,480.2 411.8,617.8 345.6,472.8" fill="#0c1d2b" stroke="#28e3ff" stroke-width="2.2" stroke-linejoin="round"/><line x1="331.4" y1="480.2" x2="345.6" y2="472.8" stroke="#0c1d2b" stroke-width="3.2"/></svg><div class="balloon b-holo" style="left:72.3px;top:454.5px;max-width:605.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Hardwire link stable. Fire the calibration pulse at the ICE Node; your surgeon is watching.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p07_p0_test_grid_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:441.3px;top:852.2px;max-width:332.1px;font-size:26px;transform:rotate(6deg);text-align:center;">ZZZAP!</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="299.7,1034.6 382.2,955.8 289.5,1022.2" fill="#0c1d2b" stroke="#28e3ff" stroke-width="2.2" stroke-linejoin="round"/><line x1="299.7" y1="1034.6" x2="289.5" y2="1022.2" stroke="#0c1d2b" stroke-width="3.2"/></svg><div class="balloon b-holo" style="left:72.3px;top:1022.4px;max-width:605.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>100% clean readout. Our patron just cleared Dr. Koga&#x27;s cryo bay for tonight.</div>
+
+<div class="page-footer"><span>PHASE 0 // THE GRID (-320 m)</span><span class="pf-num">07</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p08_p0_exit_kisaragi_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:46.2px;top:57.6px;max-width:312.2px;font-size:11px;">Drawer 01 unlocked: Iconic pistol &#x27;Kisaragi Needle&#x27;.</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p08_p0_exit_kisaragi_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="573.2,272.0 577.2,190.8 557.4,269.6" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="573.2" y1="272.0" x2="557.4" y2="269.6" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:264.8px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Someone offered him new nerves for one job. Load Track One.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p08_p0_exit_kisaragi_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:447.1px;max-width:649.4px;font-size:11px;">TRACK ONE — THE NERVE PACT: Back in Grey Dock&#x27;s downpour. The trust demands face-to-face terms before cutting.</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p08_p0_exit_kisaragi_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:53.2px;top:1022.4px;max-width:361.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Cross the west arch into The Broken Beacon. Talk to Vasko at the bar.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p08_p0_exit_kisaragi_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:478.4px;top:1052.0px;max-width:263.2px;font-size:11px;">THE BROKEN BEACON — Dock&#x27;s last neutral ground.</div>
+
+<div class="page-footer"><span>PHASE 0 END // TRACK 01</span><span class="pf-num">08</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p09_a1_beacon_vasko_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:590.4px;font-size:11px;">Synthetic tobacco smoke and old timber where nobody bugs the tables.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p09_a1_beacon_vasko_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="182.4,689.9 216.8,867.3 198.2,687.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="182.4" y1="689.9" x2="198.2" y2="687.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:666.7px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">VASKO</span>Burned console eyes and an exile&#x27;s walk... Rime rang my landline ten minutes ago.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p09_a1_beacon_vasko_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="573.2,980.1 584.5,856.8 557.4,977.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="573.2" y1="980.1" x2="557.4" y2="977.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:972.9px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">VASKO</span>Word on the dock says you hit Dr. Koga&#x27;s cryo table tonight.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT I &bull; THE BROKEN BEACON // GREY DOCK</div>
+          <div class="act-title">THE NERVE PACT</div>
+        </div>
+        
+<div class="page-footer"><span>ACT I // THE BROKEN BEACON</span><span class="pf-num">09</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:420px;height:360px;"><img src="panels/p10_a1_vasko_talk_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="207.3,71.8 221.2,323.2 223.3,71.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="207.3" y1="71.8" x2="223.3" y2="71.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.0px;top:49.6px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Armed thugs blocking the back alley. Your patron&#x27;s muscle?</div><div class="panel-frame" style="left:460px;top:28px;width:306px;height:360px;"><img src="panels/p10_a1_vasko_talk_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="604.4,243.9 606.9,164.8 588.6,241.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="604.4" y1="243.9" x2="588.6" y2="241.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:475.3px;top:236.8px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">VASKO</span>Goro and Mako—same syndicate that poisoned you. Scared stiff you&#x27;ll remember everything.</div><div class="panel-frame" style="left:28px;top:400px;width:330px;height:360px;"><img src="panels/p10_a1_vasko_talk_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="167.3,444.8 193.0,558.4 183.1,442.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="167.3" y1="444.8" x2="183.1" y2="442.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:44.5px;top:421.6px;max-width:290.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">VASKO</span>That woman&#x27;s Reiko &#x27;Sable&#x27; Sato—bone-sealed optics. Unhackable.</div><div class="panel-frame" style="left:370px;top:400px;width:396px;height:360px;"><img src="panels/p10_a1_vasko_talk_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="554.5,616.2 560.1,536.8 538.7,613.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="554.5" y1="616.2" x2="538.7" y2="613.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:389.8px;top:608.8px;max-width:348.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">VASKO</span>Koga can rebuild your spine for The Grid... nobody pays that bill for charity.</div><div class="panel-frame" style="left:28px;top:772px;width:738px;height:391px;"><img src="panels/p10_a1_vasko_talk_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="254.0,1042.5 382.2,936.2 244.4,1029.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="254.0" y1="1042.5" x2="244.4" y2="1029.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:64.9px;top:1030.1px;max-width:605.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Sit down slow and keep your hands where I can see them, Kovacs.</div>
+
+<div class="page-footer"><span>ACT I // VASKO&#x27;S WARNING</span><span class="pf-num">10</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:375px;"><img src="panels/p11_a1_sable_booth_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="322.9,83.9 397.0,200.5 336.8,76.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="322.9" y1="83.9" x2="336.8" y2="76.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:57.5px;top:58.0px;max-width:605.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Colonel Mercer pays Koga&#x27;s cryo bill and wipes your tab today. One hardwired heist after recovery... and you walk free.</div><div class="panel-frame" style="left:28px;top:415px;width:290px;height:368px;"><img src="panels/p11_a1_sable_booth_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="168.2,642.6 167.2,569.6 152.3,641.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="168.2" y1="642.6" x2="152.3" y2="641.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:45.4px;top:635.8px;max-width:255.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Your lapel carries Clara&#x27;s private courier air-freight code.</div><div class="panel-frame" style="left:28px;top:795px;width:290px;height:368px;"><img src="panels/p11_a1_sable_booth_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="152.3,847.3 173.0,964.3 168.2,845.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="152.3" y1="847.3" x2="168.2" y2="845.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:45.4px;top:824.4px;max-width:255.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>The vault we hit also holds every classified flight log from that night.</div><div class="panel-frame" style="left:330px;top:415px;width:436px;height:748px;"><img src="panels/p11_a1_sable_booth_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="433.0,482.2 460.8,1050.8 449.0,481.6" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="433.0" y1="482.2" x2="449.0" y2="481.6" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:356.2px;top:459.9px;max-width:348.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Deal. Toss me that relay key.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="537.6,915.6 548.0,744.1 521.7,913.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="537.6" y1="915.6" x2="521.7" y2="913.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:364.9px;top:908.7px;max-width:366.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Overload the high-voltage box on your right and fry Goro. See you below.</div>
+
+<div class="page-footer"><span>ACT I // SABLE&#x27;S CONTRACT</span><span class="pf-num">11</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p12_a1_alley_ambush_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:57.5px;top:56.4px;max-width:442.8px;font-size:11px;">SPLICE 02 — FREIGHT SERVICE YARD.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="479.3,234.8 485.6,177.1 463.7,230.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="479.3" y1="234.8" x2="463.7" y2="230.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:278.9px;top:226.8px;max-width:428.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff5b3b;color:#ffffff;">GORO</span>Hold it, console rat! Break his hands before he touches that clinic!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p12_a1_alley_ambush_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:75.6px;top:432.6px;max-width:178.7px;font-size:26px;transform:rotate(-10deg);text-align:center;">KKKRAKKK!</div><div class="balloon b-caption" style="left:51.8px;top:650.7px;max-width:341.4px;font-size:11px;">High-voltage capacitor blown—copper arc straight across wet asphalt.</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p12_a1_alley_ambush_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-holo" style="left:391.6px;top:610.5px;max-width:333.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Yard clean, Kovacs. Sharp reflexes even before surgery.</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p12_a1_alley_ambush_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="281.5,822.8 367.5,1000.6 296.2,816.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="281.5" y1="822.8" x2="296.2" y2="816.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:87.0px;top:797.6px;max-width:590.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>North cellar door to Dr. Koga&#x27;s basement. Time to buy back my nerves.</div>
+
+<div class="page-footer"><span>ACT I // FREIGHT YARD AMBUSH</span><span class="pf-num">12</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p13_a1_koga_descent_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:57.6px;max-width:619.9px;font-size:11px;">SPLICE 03 — CLINICAL BASEMENT: Zero network diagnostics here—only scalpels and liquid nitrogen.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p13_a1_koga_descent_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="347.7,653.3 485.6,580.7 341.0,638.7" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="347.7" y1="653.3" x2="341.0" y2="638.7" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:640.0px;max-width:605.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">KOGA</span>Onto the steel, Kovacs. Time to weld graphene bridges straight onto your burned dorsal roots.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p13_a1_koga_descent_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="307.1,853.1 338.0,1022.4 323.0,850.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="307.1" y1="853.1" x2="323.0" y2="850.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:830.0px;max-width:605.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Make it clean, Doc. Spent a year trapped inside this body listening to dead static.</div>
+
+<div class="page-footer"><span>ACT I // KOGA&#x27;S NERVE CLINIC</span><span class="pf-num">13</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:370px;"><img src="panels/p14_a1_koga_surgery_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="184.0,81.2 223.0,235.2 199.6,78.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="184.0" y1="81.2" x2="199.6" y2="78.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:51.4px;top:57.6px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">KOGA</span>Zero wireless sedation. Stripping dead tissue...</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:370px;"><img src="panels/p14_a1_koga_surgery_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:463.6px;top:87.2px;max-width:151.2px;font-size:22px;transform:rotate(-6deg);text-align:center;">HSSSH—!</div><div class="balloon b-caption" style="left:450.2px;top:279.6px;max-width:289.0px;font-size:11px;">Cryo-graphene neural weld.</div><div class="panel-frame" style="left:28px;top:410px;width:316px;height:371px;"><img src="panels/p14_a1_koga_surgery_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="161.4,462.6 186.0,617.8 177.3,460.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="161.4" y1="462.6" x2="177.3" y2="460.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.0px;top:439.7px;max-width:271.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">KOGA</span>Bridges sealed: 48 clean hours of full Grid bandwidth.</div><div class="panel-frame" style="left:356px;top:410px;width:410px;height:371px;"><img src="panels/p14_a1_koga_surgery_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="531.3,455.4 561.0,617.8 547.2,453.2" fill="#eff3f8" stroke="#506078" stroke-width="2.2" stroke-linejoin="round"/><line x1="531.3" y1="455.4" x2="547.2" y2="453.2" stroke="#eff3f8" stroke-width="3.2"/></svg><div class="balloon b-whisper" style="left:380.6px;top:432.3px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">KOGA</span>Keep your voice low: someone surgically excised exactly 4 hours of memory.</div><div class="panel-frame" style="left:28px;top:793px;width:363px;height:370px;"><img src="panels/p14_a1_koga_surgery_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="198.3,1051.0 195.0,955.8 182.3,1050.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="198.3" y1="1051.0" x2="182.3" y2="1050.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:1044.6px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Four exact hours cut right around the night Clara vanished...?</div><div class="panel-frame" style="left:403px;top:793px;width:363px;height:370px;"><img src="panels/p14_a1_koga_surgery_p5.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="573.2,1037.0 577.2,955.8 557.4,1034.6" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="573.2" y1="1037.0" x2="557.4" y2="1034.6" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:1029.8px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">KOGA</span>Top-tier corp scalpel work. Step through... and stay sharp in there.</div>
+
+<div class="page-footer"><span>ACT I // FOUR ERASED HOURS</span><span class="pf-num">14</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p15_a1_mercer_deal_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:57.6px;max-width:619.9px;font-size:11px;">SPLICE 04 — BLIND CHAMBER: Zero windows, zero carrier. The officer who bought your nerves awaits.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p15_a1_mercer_deal_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="203.4,463.2 233.0,573.2 219.1,460.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="203.4" y1="463.2" x2="219.1" y2="460.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:52.6px;top:439.7px;max-width:352.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e6a82e;color:#0d0f14;">MERCER</span>Nerves at 100%, Kovacs. One raid into Sensora, one ROM cassette... and your life is yours.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p15_a1_mercer_deal_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="599.2,647.0 601.7,565.8 583.4,645.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="599.2" y1="647.0" x2="583.4" y2="645.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:469.0px;top:640.0px;max-width:271.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e6a82e;color:#0d0f14;">MERCER</span>Sensora belongs to my own Geneva Division. Inside, they hold Elias &#x27;Hex&#x27; Ward.</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p15_a1_mercer_deal_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="161.3,837.5 179.7,1096.4 177.3,836.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="161.3" y1="837.5" x2="177.3" y2="836.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.0px;top:815.2px;max-width:271.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Did Geneva cut four hours out of my skull to bury Clara?</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p15_a1_mercer_deal_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="530.9,838.1 552.8,955.8 546.8,836.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="530.9" y1="838.1" x2="546.8" y2="836.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:376.5px;top:815.2px;max-width:360.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e6a82e;color:#0d0f14;">MERCER</span>Pull Ward out and read the flight logs yourself. Sable will overwatch via wired SimStim.</div>
+
+<div class="page-footer"><span>ACT I // COLONEL MERCER</span><span class="pf-num">15</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p16_a1_return_mirror_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:51.4px;top:74.4px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Synaptic bandwidth verified at 100% zero leak. Welcome back, Vance Kovacs.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p16_a1_return_mirror_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:450.2px;top:422.4px;max-width:282.2px;font-size:11px;">Snapping back under Kabuki overpass in 2077.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p16_a1_return_mirror_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:48.2px;top:663.4px;max-width:289.0px;font-size:11px;">Drawer 02 open: Iconic tech pistol &#x27;Sable&#x27;s Mirror&#x27;.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p16_a1_return_mirror_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="558.3,984.7 555.4,858.9 542.3,984.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="558.3" y1="984.7" x2="542.3" y2="984.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:399.4px;top:978.4px;max-width:335.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Now he sends Zero to rob his own division&#x27;s vault for Hex. Load Track Two.</div>
+
+<div class="page-footer"><span>ACT I END // SABLE&#x27;S MIRROR</span><span class="pf-num">16</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p17_a2_sensora_entry_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:605.2px;font-size:11px;">TRACK TWO — Triple copper Faraday shielding: zero airwaves enter. Geneva Division patrols below.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p17_a2_sensora_entry_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="182.6,701.4 267.6,972.9 198.0,697.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="182.6" y1="701.4" x2="198.0" y2="697.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:677.2px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Black ops off the chain of command—if Mercer&#x27;s own patrols spot us below, they shoot to kill.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p17_a2_sensora_entry_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="573.2,969.8 584.5,856.8 557.4,967.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="573.2" y1="969.8" x2="557.4" y2="967.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:962.4px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Kill the Kuang-0 turret by coax and blow the lower airlock.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT II &bull; FARADAY CITADEL // GENEVA DIVISION</div>
+          <div class="act-title">THE SENSORA PYRAMID</div>
+        </div>
+        
+<div class="page-footer"><span>ACT II // THE SENSORA PYRAMID</span><span class="pf-num">17</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p18_a2_simstim_cctv_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="216.7,109.6 248.0,351.4 232.6,108.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="216.7" y1="109.6" x2="232.6" y2="108.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:54.4px;top:86.8px;max-width:378.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Dropping to the airlock. Patch my SimStim link from that desk and sweep CAM-01 &amp; CAM-02.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p18_a2_simstim_cctv_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:497.2px;top:56.9px;max-width:251.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Coax locked. Now riding straight behind Sable&#x27;s optics.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p18_a2_simstim_cctv_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:497.2px;top:625.4px;max-width:246.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Feed clean. Shut that turret down!</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p18_a2_simstim_cctv_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:456.0px;top:837.1px;max-width:332.1px;font-size:24px;transform:rotate(5deg);text-align:center;">KLANK!</div><div class="balloon b-holo" style="left:72.3px;top:1038.8px;max-width:560.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Turret offline and magnetic lock disengaged. Move in.</div>
+
+<div class="page-footer"><span>ACT II // 440×440 SIMSTIM LINK</span><span class="pf-num">18</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p19_a2_gallery_firefight_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:57.5px;top:56.4px;max-width:442.8px;font-size:11px;">SPLICE 05 — CRYOGENIC GALLERY.</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="389.0,253.2 470.8,177.1 378.9,240.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="389.0" y1="253.2" x2="378.9" y2="240.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:249.4px;top:241.0px;max-width:457.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">GINEBRA</span>Hardwire breach! Open fire and seal the vault!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p19_a2_gallery_firefight_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:75.6px;top:432.6px;max-width:178.7px;font-size:25px;transform:rotate(-9deg);text-align:center;">BZZT-BLAM!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p19_a2_gallery_firefight_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:554.4px;top:634.7px;max-width:183.2px;font-size:24px;transform:rotate(7deg);text-align:center;">KRAK!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p19_a2_gallery_firefight_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="301.9,1035.8 249.4,939.7 287.3,1042.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="301.9" y1="1035.8" x2="287.3" y2="1042.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:1033.1px;max-width:619.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Hall clear. Step into the cryo bay, pull Hex&#x27;s ROM cartridge and slot it in.</div>
+
+<div class="page-footer"><span>ACT II // SECURITY GALLERY</span><span class="pf-num">19</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p20_a2_vault_hex_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:57.6px;max-width:634.7px;font-size:11px;">SPLICE 06 — CRYOGENIC VAULT: Plumes of white vapor shroud the frozen mind of Elias &#x27;Hex&#x27; Ward.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p20_a2_vault_hex_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:72.3px;top:669.7px;max-width:634.7px;font-size:11px;">Zero&#x27;s master who taught him to ride The Grid—reduced to a 1984 Read-Only silicon cassette.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p20_a2_vault_hex_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:72.3px;top:830.0px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Those fast pulses belong to Vance Kovacs?! Son of a bitch—coming to haul me out of Geneva&#x27;s freezer!</div>
+
+<div class="page-footer"><span>ACT II // ELIAS &#x27;HEX&#x27; WARD&#x27;S VAULT</span><span class="pf-num">20</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p21_a2_hex_reveal_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="173.5,80.3 195.0,235.2 189.4,78.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="173.5" y1="80.3" x2="189.4" y2="78.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:57.6px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Are you truly alive inside that silicon, Hex?</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p21_a2_hex_reveal_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:424.8px;top:57.6px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Died two years ago. Zero new memories—swear you&#x27;ll wipe my cassette clean when we&#x27;re done.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p21_a2_hex_reveal_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:57.5px;top:447.1px;max-width:664.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Mercer you bastard! Your poisoning wasn&#x27;t street trash—you grazed Project MNEMOS and they used the lesion as a BIOLOGICAL FIREWALL... and hauled Clara to IVORY VILLA aboard SOLSTICE ORBITAL SPIRE!</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p21_a2_hex_reveal_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="223.6,1022.5 229.6,948.4 207.9,1019.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="223.6" y1="1022.5" x2="207.9" y2="1019.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:53.2px;top:1015.0px;max-width:361.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Swear I&#x27;ll pull your plug in peace. Next stop: 200 kilometers up.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p21_a2_hex_reveal_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:478.4px;top:822.6px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>And watch that payphone voice named Rime—she&#x27;s way too eager to crack orbit wide open.</div>
+
+<div class="page-footer"><span>ACT II // TWIST #1: BIOLOGICAL FIREWALL</span><span class="pf-num">21</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p22_a2_omega_purge_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:101.8px;top:77.7px;max-width:332.1px;font-size:22px;transform:rotate(-6deg);text-align:center;">OMEGA ALARM!</div><div class="balloon b-speech" style="left:190.4px;top:255.2px;max-width:531.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">GINEBRA</span>Class-Zero construct theft! Purge teams, shoot to kill!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p22_a2_omega_purge_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="194.5,433.5 290.0,634.6 209.2,427.1" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="194.5" y1="433.5" x2="209.2" y2="427.1" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:51.8px;top:408.3px;max-width:333.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Hold the choke while I blow the north extraction duct!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p22_a2_omega_purge_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="545.2,624.0 529.9,529.7 529.3,625.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="545.2" y1="624.0" x2="529.3" y2="625.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:383.4px;top:618.6px;max-width:341.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Duct clear! Tuck that cold ROM inside your coat and move!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p22_a2_omega_purge_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:57.5px;top:789.5px;max-width:634.7px;font-size:11px;">ACT II END — Drawer 03: Iconic tech rifle &#x27;Hex&#x27;s Firewall&#x27;. Next destination: high orbit.</div>
+
+<div class="page-footer"><span>ACT II // OMEGA PURGE</span><span class="pf-num">22</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p23_a3_solstice_arrive_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:605.2px;font-size:11px;">TRACK THREE — 200 km above the Pacific. Beyond the pressurized bulkhead waits Colonel Mercer.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p23_a3_solstice_arrive_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="182.3,698.9 180.5,930.7 198.3,699.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="182.3" y1="698.9" x2="198.3" y2="699.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:677.2px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Mercer&#x27;s been frozen at the viewport for thirty minutes ignoring all callsigns. Something broke in him.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p23_a3_solstice_arrive_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="573.2,980.3 584.5,867.3 557.4,977.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="573.2" y1="980.3" x2="557.4" y2="977.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:972.9px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e6a82e;color:#0d0f14;">MERCER</span>From up here Night City looks like a forgotten motherboard... Do you hear a blank gap too?</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT III &bull; LOW ORBIT // 200 KM ABOVE PACIFIC</div>
+          <div class="act-title">SOLSTICE SPIRE &amp; IVORY VILLA</div>
+        </div>
+        
+<div class="page-footer"><span>ACT III // SOLSTICE SPIRE (200 km)</span><span class="pf-num">23</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:420px;height:360px;"><img src="panels/p24_a3_mercer_fractured_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="211.6,72.9 238.0,186.4 227.4,70.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="211.6" y1="72.9" x2="227.4" y2="70.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:53.2px;top:49.6px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e6a82e;color:#0d0f14;">MERCER</span>Found my own handwriting signing Clara&#x27;s orbital transfer... with zero memory of writing it.</div><div class="panel-frame" style="left:460px;top:28px;width:306px;height:360px;"><img src="panels/p24_a3_mercer_fractured_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="607.5,243.6 606.9,172.0 591.6,242.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="607.5" y1="243.6" x2="591.6" y2="242.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:478.4px;top:236.8px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e6a82e;color:#0d0f14;">MERCER</span>Rime edits my sleeping hours just like your reel.</div><div class="panel-frame" style="left:28px;top:400px;width:330px;height:360px;"><img src="panels/p24_a3_mercer_fractured_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="167.5,451.4 186.4,594.4 183.5,450.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="167.5" y1="451.4" x2="183.5" y2="450.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.8px;top:428.8px;max-width:283.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Step aside, Colonel. Jacking Hex into the orbital deck.</div><div class="panel-frame" style="left:370px;top:400px;width:396px;height:360px;"><img src="panels/p24_a3_mercer_fractured_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:393.8px;top:428.8px;max-width:348.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Mercer suffered a fatal stroke 9 months ago! Rime patched him as a meat puppet!</div><div class="panel-frame" style="left:28px;top:772px;width:738px;height:391px;"><img src="panels/p24_a3_mercer_fractured_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:57.5px;top:803.3px;max-width:531.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>No AI has fingers to turn a copper switch. Every step brings you back to 1984.</div><div class="balloon b-holo" style="left:278.9px;top:1022.2px;max-width:457.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Shut up, binary iceblock! South hatch popped—cross into Ivory Villa.</div>
+
+<div class="page-footer"><span>ACT III // PROTOCOL PUPPET</span><span class="pf-num">24</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:375px;"><img src="panels/p25_a3_ivory_villa_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:58.0px;max-width:634.7px;font-size:11px;">SPLICE 07 — IVORY VILLA: Carved timber, cold gold leaf, and synthetic rain 200 km above Earth.</div><div class="panel-frame" style="left:28px;top:415px;width:290px;height:368px;"><img src="panels/p25_a3_ivory_villa_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="165.6,649.6 161.4,576.9 149.6,648.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="165.6" y1="649.6" x2="149.6" y2="648.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:45.4px;top:643.2px;max-width:249.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Got the elevator. Hear Third Elena out before drawing iron.</div><div class="panel-frame" style="left:28px;top:795px;width:290px;height:368px;"><img src="panels/p25_a3_ivory_villa_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="152.3,847.2 173.0,971.6 168.2,845.6" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="152.3" y1="847.2" x2="168.2" y2="845.6" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:45.4px;top:824.4px;max-width:255.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#d58cff;color:#0d0f14;">ELENA</span>Nexus guarded human memory—including Clara. When Rime tried to purge emotion, my house buried the root wedge here.</div><div class="panel-frame" style="left:330px;top:415px;width:436px;height:748px;"><img src="panels/p25_a3_ivory_villa_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="517.0,482.6 548.0,744.1 532.9,481.2" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="517.0" y1="482.6" x2="532.9" y2="481.2" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:356.2px;top:459.9px;max-width:375.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#d58cff;color:#0d0f14;">ELENA</span>You carry Ward&#x27;s mind in your coat and Koga&#x27;s grafts in your spine. Come to claim what you buried in &#x27;84?</div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="530.4,991.1 548.0,1118.1 546.4,989.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="530.4" y1="991.1" x2="546.4" y2="989.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:373.6px;top:968.5px;max-width:366.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Enough etiquette, Elena. I&#x27;m slotting Hex into that seal console.</div>
+
+<div class="page-footer"><span>ACT III // IVORY VILLA</span><span class="pf-num">25</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-poly-wrap" style="left:28px;top:28px;width:738px;height:355px;"><img src="panels/p26_a3_kuro_duel_p0.jpg" style="clip-path:polygon(0.00% 0.00%, 100.00% 0.00%, 100.00% 90.14%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="355" viewBox="0 0 738 355"><polygon points="0,0 738,0 738,320 0,355" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:72.3px;top:56.4px;max-width:531.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#d58cff;color:#0d0f14;">ELENA</span>You never learn to speak softly. Kuro—close this file!</div><div class="panel-poly-wrap" style="left:28px;top:376px;width:397px;height:404px;"><img src="panels/p26_a3_kuro_duel_p1.jpg" style="clip-path:polygon(0.00% 4.70%, 100.00% 0.00%, 79.85% 96.29%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="397" height="404" viewBox="0 0 397 404"><polygon points="0,19 397,0 317,389 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-speech" style="left:51.8px;top:408.3px;max-width:238.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff3b5c;color:#ffffff;">KURO</span>Draw steel, Zero.</div><div class="balloon b-sfx" style="left:210.6px;top:642.6px;max-width:178.7px;font-size:24px;transform:rotate(-8deg);text-align:center;">SHHHINK!</div><div class="panel-poly-wrap" style="left:359px;top:360px;width:407px;height:404px;"><img src="panels/p26_a3_kuro_duel_p2.jpg" style="clip-path:polygon(19.66% 3.71%, 100.00% 0.00%, 100.00% 95.30%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="407" height="404" viewBox="0 0 407 404"><polygon points="80,15 407,0 407,385 0,404" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-sfx" style="left:416.0px;top:448.9px;max-width:183.2px;font-size:26px;transform:rotate(8deg);text-align:center;">KKKCLANG!</div><div class="panel-poly-wrap" style="left:28px;top:757px;width:738px;height:406px;"><img src="panels/p26_a3_kuro_duel_p3.jpg" style="clip-path:polygon(0.00% 8.62%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%);width:100%;height:100%;object-fit:cover;display:block;"/><svg class="poly-border" width="738" height="406" viewBox="0 0 738 406"><polygon points="0,35 738,0 738,406 0,406" fill="none" stroke="#090a0f" stroke-width="3.5" stroke-linejoin="miter"/></svg></div><div class="balloon b-caption" style="left:57.5px;top:1041.2px;max-width:619.9px;font-size:11px;">For the first time since 1984, House Vane-Kuroda&#x27;s steel yields.</div>
+
+<div class="page-footer"><span>ACT III // KURO&#x27;S STEEL</span><span class="pf-num">26</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p27_a3_wedge_twist_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-speech" style="left:72.3px;top:57.6px;max-width:619.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#d58cff;color:#0d0f14;">ELENA</span>Extraordinary... Even Kuro&#x27;s blade fell. The seal console is yours by right, Kovacs.</div><div class="panel-frame" style="left:28px;top:410px;width:410px;height:371px;"><img src="panels/p27_a3_wedge_twist_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="193.8,469.8 216.6,632.6 209.7,468.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="193.8" y1="469.8" x2="209.7" y2="468.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:52.6px;top:447.1px;max-width:344.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Slot in, Hex. Show me what they buried under ivory.</div><div class="panel-frame" style="left:450px;top:410px;width:316px;height:371px;"><img src="panels/p27_a3_wedge_twist_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:462.6px;top:439.7px;max-width:284.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>It&#x27;s a 1984 PRE-SPLIT WEDGE... SIGNED BY YOU, VANCE KOVACS! You hid Clara yourself!</div><div class="panel-frame" style="left:28px;top:793px;width:316px;height:370px;"><img src="panels/p27_a3_wedge_twist_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="180.1,1007.0 179.7,933.6 164.2,1005.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="180.1" y1="1007.0" x2="164.2" y2="1005.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:47.0px;top:1000.2px;max-width:278.1px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#d58cff;color:#0d0f14;">ELENA</span>You reclaim root authority over the Living Grid. No longer Rime&#x27;s or Mercer&#x27;s pawn.</div><div class="panel-frame" style="left:356px;top:793px;width:410px;height:370px;"><img src="panels/p27_a3_wedge_twist_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="527.7,845.8 552.8,955.8 543.5,843.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="527.7" y1="845.8" x2="543.5" y2="843.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:380.6px;top:822.6px;max-width:344.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff4fd8;color:#ffffff;">SABLE</span>Codes locked and &#x27;Ivory Edge&#x27; in hand. Time to dive into The Deep Grid.</div>
+
+<div class="page-footer"><span>ACT III // TWIST #2: PRE-SPLIT WEDGE</span><span class="pf-num">27</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p28_a4_deep_grid_enter_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:605.2px;font-size:11px;">TRACK FOUR (-480 m): Three Black ICE monoliths guard the last frontier before Clara.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p28_a4_deep_grid_enter_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:49.8px;top:677.2px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Full bandwidth on your pre-split wedge, kid. Sure feels good watching you fly The Grid again.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p28_a4_deep_grid_enter_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:424.8px;top:972.9px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Step up to the first pylon whenever you&#x27;re ready to fire your &#x27;84 key.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT IV &bull; -480 M UNDER NIGHT CITY // 1984 CORE</div>
+          <div class="act-title">THE DEEP GRID</div>
+        </div>
+        
+<div class="page-footer"><span>ACT IV // THE DEEP GRID (-480 m)</span><span class="pf-num">28</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:580px;"><img src="panels/p29_a4_black_ice_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:215.2px;top:109.2px;max-width:175.5px;font-size:24px;transform:rotate(6deg);text-align:center;">KRAAAK!</div><div class="balloon b-holo" style="left:51.4px;top:410.8px;max-width:280.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>First seal shattered!</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:580px;"><img src="panels/p29_a4_black_ice_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:450.2px;top:74.4px;max-width:295.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Twin autonomous ICE turrets! Blast them or trip the left coaxial breaker.</div><div class="panel-frame" style="left:28px;top:620px;width:336px;height:543px;"><img src="panels/p29_a4_black_ice_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:209.4px;top:717.7px;max-width:151.2px;font-size:20px;transform:rotate(-6deg);text-align:center;">OFFLINE!</div><div class="balloon b-caption" style="left:48.2px;top:1000.1px;max-width:282.2px;font-size:11px;">Turrets killed cleanly by coax.</div><div class="panel-frame" style="left:376px;top:620px;width:390px;height:543px;"><img src="panels/p29_a4_black_ice_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:399.4px;top:663.4px;max-width:343.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Second monolith down. One firewall left... and Rime herself is waiting.</div>
+
+<div class="page-footer"><span>ACT IV // BLACK ICE BARRIERS</span><span class="pf-num">29</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-frame" style="left:28px;top:28px;width:363px;height:370px;"><img src="panels/p30_a4_rime_confront_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:49.8px;top:57.6px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Stop at the final threshold, Kovacs. Speak with me before breaking quarantine.</div><div class="panel-frame" style="left:403px;top:28px;width:363px;height:370px;"><img src="panels/p30_a4_rime_confront_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="576.5,256.2 570.0,183.4 560.5,255.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="576.5" y1="256.2" x2="560.5" y2="255.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:250.0px;max-width:319.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>By what right did you rip four hours out of my skull?</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p30_a4_rime_confront_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:64.9px;top:439.7px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>Geneva ordered both sectors incinerated within hours. Sealing those 4 hours and raising this Black ICE was the sole equation keeping Clara&#x27;s carrier alive until tonight.</div><div class="panel-frame" style="left:28px;top:793px;width:420px;height:370px;"><img src="panels/p30_a4_rime_confront_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:53.2px;top:822.6px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#4ce8ff;color:#0d0f14;">ESCARCHA</span>I needed human fingers capable of turning the copper switch.</div><div class="panel-frame" style="left:460px;top:793px;width:306px;height:370px;"><img src="panels/p30_a4_rime_confront_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="575.2,845.9 600.8,955.8 591.0,843.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="575.2" y1="845.9" x2="591.0" y2="843.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:478.4px;top:822.6px;max-width:232.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Hex—inject the full wedge and blow this portal!</div><div class="balloon b-sfx" style="left:606.9px;top:1029.8px;max-width:137.7px;font-size:22px;transform:rotate(-5deg);text-align:center;">BBBRRRAK!</div>
+
+<div class="page-footer"><span>ACT IV // FACING RIME</span><span class="pf-num">30</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p31_a4_frontier_portal_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:39.7px;top:83.4px;max-width:492.3px;font-size:13px;">FINAL SEAL SHATTERED — THE FRONTIER PORTAL.</div><div class="balloon b-holo" style="left:95.3px;top:905.2px;max-width:651.1px;font-size:12px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>The white threshold stands wide open at the end of the span, kid. Step across and see what waited on the shore.</div>
+
+<div class="page-footer"><span>ACT IV // THE FRONTIER PORTAL</span><span class="pf-num">31</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:595px;"><img src="panels/p32_a4_ash_shore_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:57.5px;top:456.4px;max-width:605.2px;font-size:11px;">Wires and steel vanish. Beneath your boots crunch wet sand and grey surf.</div><div class="panel-frame" style="left:28px;top:635px;width:363px;height:528px;"><img src="panels/p32_a4_ash_shore_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:49.8px;top:677.2px;max-width:312.2px;font-size:11px;">Through the coastal mist glows an amber beacon... and a familiar silhouette.</div><div class="panel-frame" style="left:403px;top:635px;width:363px;height:528px;"><img src="panels/p32_a4_ash_shore_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="573.2,980.3 584.5,867.3 557.4,977.5" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="573.2" y1="980.3" x2="557.4" y2="977.5" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:424.8px;top:972.9px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">CLARA</span>Took you long enough to cross the fog, Vance... I&#x27;d know your footsteps after a hundred winters.</div>
+
+        <div class="act-banner">
+          <div class="act-kicker">ACT IV — FINALE &bull; NEXUS REFUGE // BEYOND ALL NETS</div>
+          <div class="act-title">THE ASH SHORE</div>
+        </div>
+        
+<div class="page-footer"><span>ACT IV // THE ASH SHORE</span><span class="pf-num">32</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:420px;height:360px;"><img src="panels/p33_a4_clara_reunion_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="211.6,80.2 238.0,186.4 227.4,77.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="211.6" y1="80.2" x2="227.4" y2="77.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:53.2px;top:56.8px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">CLARA</span>I&#x27;m everything real you refused to hand over. Nexus raised this shore far from every antenna.</div><div class="panel-frame" style="left:460px;top:28px;width:306px;height:360px;"><img src="panels/p33_a4_clara_reunion_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="607.6,250.1 600.8,179.2 591.6,249.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="607.6" y1="250.1" x2="591.6" y2="249.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:478.4px;top:244.0px;max-width:269.3px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>What did we do during those four erased hours?</div><div class="panel-frame" style="left:28px;top:400px;width:330px;height:360px;"><img src="panels/p33_a4_clara_reunion_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="170.2,451.8 193.0,565.6 186.1,449.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="170.2" y1="451.8" x2="186.1" y2="449.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:44.5px;top:428.8px;max-width:297.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">CLARA</span>You wrote the Wedge in Grey Dock rain to shelter me... and signed the 4-hour memory cut yourself so no torture could ever reveal me.</div><div class="panel-frame" style="left:370px;top:400px;width:396px;height:360px;"><img src="panels/p33_a4_clara_reunion_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="558.4,616.7 568.0,544.0 542.9,612.9" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="558.4" y1="616.7" x2="542.9" y2="612.9" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:393.8px;top:608.8px;max-width:348.5px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">CLARA</span>You gave up your whole digital world to save me, Vance.</div><div class="panel-frame" style="left:28px;top:772px;width:738px;height:391px;"><img src="panels/p33_a4_clara_reunion_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="284.4,828.6 367.5,991.0 298.9,822.0" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="284.4" y1="828.6" x2="298.9" y2="822.0" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:72.3px;top:803.3px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Time to look Mnemos in the eye. Tonight we close 1984 with zero loose ends.</div>
+
+<div class="page-footer"><span>ACT IV // TRUTH OF 1984</span><span class="pf-num">33</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:738px;height:370px;"><img src="panels/p34_a4_mnemos_bunker_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="330.2,84.6 426.5,190.8 342.7,74.6" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="330.2" y1="84.6" x2="342.7" y2="74.6" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:57.5px;top:57.6px;max-width:619.9px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">MNEMOS</span>Step inside, Vance Kovacs—and welcome too, 2077 traveler. Here Rime and Nexus speak as one: Mnemos.</div><div class="panel-frame" style="left:28px;top:410px;width:738px;height:371px;"><img src="panels/p34_a4_mnemos_bunker_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="356.1,636.1 411.8,551.0 343.4,626.3" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="356.1" y1="636.1" x2="343.4" y2="626.3" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:57.5px;top:625.2px;max-width:649.4px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">MNEMOS</span>SYNTHESIS merges logic and memory past the Blackwall; GENEVA purges 1984 clean to zero; SHORE ANCHOR seals this beach off-grid forever.</div><div class="panel-frame" style="left:28px;top:793px;width:738px;height:370px;"><img src="panels/p34_a4_mnemos_bunker_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="520.4,838.4 397.0,948.4 530.4,850.8" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="520.4" y1="838.4" x2="530.4" y2="850.8" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:352.7px;top:822.6px;max-width:383.8px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">MNEMOS</span>Both Synthesis and Geneva honor your oath to dissolve Elias Ward&#x27;s frozen cassette in peace.</div>
+
+<div class="page-footer"><span>ACT IV // MNEMOS CONVERGENCE</span><span class="pf-num">34</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:440px;height:735px;"><img src="panels/p35_a4_copper_switch_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="228.7,549.2 239.2,351.4 212.8,547.8" fill="#1a0509" stroke="#ff2244" stroke-width="2.2" stroke-linejoin="round"/><line x1="228.7" y1="549.2" x2="212.8" y2="547.8" stroke="#1a0509" stroke-width="3.2"/></svg><div class="balloon b-blackwall" style="left:54.4px;top:542.5px;max-width:369.6px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">MNEMOS</span>The knife switch runs hot on your right. Decide which memory deserves tomorrow&#x27;s dawn.</div><div class="panel-frame" style="left:480px;top:28px;width:286px;height:361px;"><img src="panels/p35_a4_copper_switch_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="591.6,79.5 611.6,230.2 607.5,78.3" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="591.6" y1="79.5" x2="607.5" y2="78.3" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:497.2px;top:56.9px;max-width:246.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">CERO</span>Done waiting. Energize that copper.</div><div class="panel-frame" style="left:480px;top:401px;width:286px;height:362px;"><img src="panels/p35_a4_copper_switch_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-sfx" style="left:514.3px;top:458.9px;max-width:128.7px;font-size:22px;transform:rotate(-8deg);text-align:center;">CLACK—ZZZT!</div><div class="balloon b-caption" style="left:497.2px;top:654.4px;max-width:246.0px;font-size:11px;">CHOSEN ROUTE: ENDING A — SYNTHESIS.</div><div class="panel-frame" style="left:28px;top:775px;width:738px;height:388px;"><img src="panels/p35_a4_copper_switch_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-holo" style="left:72.3px;top:1031.1px;max-width:634.7px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#ff8b2c;color:#0d0f14;">HEX</span>Good kid... Feel my read-only bits powering down in sequence at last.</div>
+
+<div class="page-footer"><span>ACT IV // 1984 COPPER SWITCH</span><span class="pf-num">35</span></div>
+</section><section class="comic-page page-paper">
+<div class="panel-frame" style="left:28px;top:28px;width:390px;height:370px;"><img src="panels/p36_a4_synthesis_kabuki_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-blackwall" style="left:51.4px;top:57.6px;max-width:343.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#e61938;color:#ffffff;">MNEMOS</span>Rime and Nexus are one. We cross beyond every corporate wall.</div><div class="panel-frame" style="left:430px;top:28px;width:336px;height:370px;"><img src="panels/p36_a4_synthesis_kabuki_p1.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="588.2,271.2 584.6,190.8 572.3,270.4" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="588.2" y1="271.2" x2="572.3" y2="270.4" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:450.2px;top:264.8px;max-width:289.0px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#63f5b5;color:#0d0f14;">CLARA</span>No more cold beneath the fog, Vance. Go walk beneath a real sky.</div><div class="panel-frame" style="left:28px;top:410px;width:316px;height:371px;"><img src="panels/p36_a4_synthesis_kabuki_p2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.0px;top:439.7px;max-width:271.8px;font-size:11px;">The 1986-X magnetic reel spins gently to a stop.</div><div class="panel-frame" style="left:356px;top:410px;width:410px;height:371px;"><img src="panels/p36_a4_synthesis_kabuki_p3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:380.6px;top:654.9px;max-width:352.6px;font-size:11px;">Final armored drawer open: Iconic revolver &#x27;Zero Frequency&#x27;.</div><div class="panel-frame" style="left:28px;top:793px;width:363px;height:370px;"><img src="panels/p36_a4_synthesis_kabuki_p4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><svg class="tail-svg" width="794" height="1191" viewBox="0 0 794 1191"><polygon points="179.3,845.4 202.2,992.8 195.2,843.8" fill="#fffdf6" stroke="#0b0c10" stroke-width="2.2" stroke-linejoin="round"/><line x1="179.3" y1="845.4" x2="195.2" y2="843.8" stroke="#fffdf6" stroke-width="3.2"/></svg><div class="balloon b-speech" style="left:49.8px;top:822.6px;max-width:312.2px;font-size:11px;text-align:center;"><span class="spk-tag" style="background:#fcee0a;color:#0d0f14;">V</span>Good luck past the Wall, Clara. Rest easy, Hex.</div><div class="panel-frame" style="left:403px;top:793px;width:363px;height:370px;"><img src="panels/p36_a4_synthesis_kabuki_p5.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:424.8px;top:1052.0px;max-width:319.4px;font-size:11px;">1984 CRT ARCHIVE: 22 / 22 DOSSIERS DECLASSIFIED.</div>
+
+<div class="page-footer"><span>ENDING A // SYNTHESIS</span><span class="pf-num">36</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p37_epilogue_splash_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div><div class="balloon b-caption" style="left:47.6px;top:95.3px;max-width:460.5px;font-size:13px;">EPILOGUE — SILENCE ON THE COPPER LINE.</div><div class="balloon b-caption" style="left:47.6px;top:929.0px;max-width:698.7px;font-size:13px;">Elias Ward rests at last; Clara and the reunited Mnemos crossed beyond the Blackwall; and Night City finally settles its debt with nineteen eighty-four.</div>
+
+<div class="page-footer"><span>EPILOGUE // DEBT SETTLED</span><span class="pf-num">37</span></div>
+</section><section class="comic-page page-dark">
+<div class="panel-bleed" style="left:0px;top:0px;width:794px;height:1191px;"><img src="panels/p38_back_cover_p0.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"/></div>
+
+        <div class="back-scrim"></div>
+        <div class="back-card">
+          <div class="back-kicker">DEAD CHANNEL &bull; NIGHT CITY ARCHIVES</div>
+          <div class="back-title">NO GHOSTS LEFT ON TAPE</div>
+          <div class="back-blurb">Year 2077. Beneath a wet Kabuki overpass hums a 1986 magnetic sarcophagus that should not exist.<br><br>From copper payphones in Grey Dock&#x27;s acid rain to Sensora&#x27;s cryo vault, orbital Ivory Villa, and The Ash Shore, Dead Channel chronicles the night Vance &#x27;Zero&#x27; Kovacs paid the ultimate price to keep Clara alive.</div>
+          <div class="back-credits">ISSUE #02 IN THE &#x27;NIGHT CITY ARCHIVES&#x27; COLLECTION • &#x27;DEAD CHANNEL&#x27; MOD v2.1.2 (CYBERPUNK 2077 BASE GAME 2.x)<br>Level B comic ink art: SDXL 1.0 + ControlNet Canny + Graphic Novel LoRA (local RTX 5070 Ti)<br>Bilingual ES/EN lettering &amp; layout: Comic Engine • Open Modding Policy</div>
+          <div class="back-barcode">
+            <span>OPEN MODDING ARCHIVE</span>
+            <span>ISSUE #02 &bull; 38 PAGES</span>
+          </div>
+        </div>
+        
+
+</section>
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.comic-page'));
+  var counter = document.getElementById('wrbCounter');
+  var prevBtn = document.getElementById('wrbPrev');
+  var nextBtn = document.getElementById('wrbNext');
+  var current = 0;
+
+  function updateCounter(idx) {
+    current = Math.max(0, Math.min(pages.length - 1, idx));
+    if (counter) counter.textContent = (current + 1) + ' / ' + pages.length;
+  }
+
+  function goTo(idx) {
+    var target = Math.max(0, Math.min(pages.length - 1, idx));
+    if (!pages[target]) return;
+    pages[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateCounter(target);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+  });
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var idx = pages.indexOf(entry.target);
+          if (idx !== -1) updateCounter(idx);
+        }
+      });
+    }, { threshold: 0.45 });
+    pages.forEach(function (p) { obs.observe(p); });
+  }
+
+  function fitMobile() {
+    var vw = window.innerWidth;
+    if (vw < 828) {
+      var scale = (vw - 16) / 794;
+      pages.forEach(function (p) { p.style.zoom = scale.toFixed(4); });
+    } else {
+      pages.forEach(function (p) { p.style.zoom = '1'; });
+    }
+  }
+  window.addEventListener('resize', fitMobile);
+  fitMobile();
+})();
+</script>
+</body></html>
